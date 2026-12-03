@@ -385,7 +385,6 @@
       .picture.news-on canvas { display: none; }
       .news-head { display: flex; align-items: center; justify-content: center; position: relative; background: #14243d; color: #fff; padding: 1.6cqw 3cqw; }
       .news-hlabel { font-size: 3.4cqw; font-weight: 900; letter-spacing: .3em; text-indent: .3em; text-align: center; }
-      .news-clock { position: absolute; right: 3cqw; font-size: 3cqw; font-weight: 700; font-variant-numeric: tabular-nums; color: #cfe0f5; }
       .news-body { flex: 1 1 auto; display: flex; gap: 3cqw; padding: 3cqw; min-height: 0; transition: opacity .18s ease; }
       .news-body.fade { opacity: 0; }
       .news-photo { flex: 0 0 44%; background: #0c1420; border-radius: 1cqw; overflow: hidden; display: none; }
@@ -426,13 +425,21 @@
       .wxc-row { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; gap: 1.2cqw; }
       .wxc-loc { flex: 0 0 10.8cqw; align-self: center; font-size: 2.35cqw; font-weight: 900; letter-spacing: .04em; white-space: nowrap; }
       .wxc-days { flex: 1 1 auto; display: flex; gap: .6cqw; min-width: 0; }
-      .wxc-day { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .05cqw; background: rgba(255,255,255,.08); border-radius: .7cqw; padding: .3cqw .15cqw; min-width: 0; overflow: hidden; }
-      .wxc-dow { font-size: 1.55cqw; font-weight: 700; color: #bcd6f7; line-height: 1.2; }
-      .wxc-ic { font-size: 2.15cqw; line-height: 1.1; }
-      .wxc-t { font-size: 1.6cqw; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.25; }
+      .wxc-day { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1cqw; background: rgba(255,255,255,.08); border-radius: .7cqw; padding: .25cqw .15cqw; min-width: 0; overflow: hidden; }
+      /* day label + weather icon share one line: as four stacked
+         lines the cell content (~8.7cqw) was taller than the row
+         itself (~6.8cqw on a 6-location page, less on the world
+         pages), so the top and bottom lines were clipped into
+         their neighbours and the text looked crushed together.
+         Three lines (~6.3cqw) fit every weekly row with room to
+         spare. */
+      .wxc-dh { display: flex; align-items: center; gap: .55cqw; }
+      .wxc-dow { font-size: 1.5cqw; font-weight: 700; color: #bcd6f7; line-height: 1.15; }
+      .wxc-ic { font-size: 2cqw; line-height: 1.05; }
+      .wxc-t { font-size: 1.58cqw; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
       .wxc-t b { color: #ff9d8a; font-weight: 900; }
       .wxc-t i { color: #8ec9ff; font-style: normal; font-weight: 900; }
-      .wxc-p { font-size: 1.45cqw; color: #dbe6f7; font-variant-numeric: tabular-nums; line-height: 1.2; }
+      .wxc-p { font-size: 1.4cqw; color: #dbe6f7; font-variant-numeric: tabular-nums; line-height: 1.15; }
       .wxc-msg { font-size: 3cqw; font-weight: 700; text-align: center; margin: auto; }
       .wxc-na { font-size: 2cqw; color: #bcd6f7; align-self: center; }
       .wxc-foot { flex: 0 0 auto; margin-top: .8cqw; font-size: 1.85cqw; font-weight: 500; color: #bcd6f7; letter-spacing: .05em; white-space: nowrap; }
@@ -464,6 +471,119 @@
       .wxc-today-dot.on { background: #ffd94d; }
       .wxc-today-names { display: flex; gap: 1.7cqw; font-size: 1.9cqw; font-weight: 700; color: #8fb0d8; white-space: nowrap; }
       .wxc-today-names .on { color: #fff; }
+      /* ---------- weather channel (地デジ10ch 天気チャンネル) ----------
+         A full-screen weather-only channel: pages of Open-Meteo
+         forecasts (関東 / 全国 / 世界, today cards + weekly grids),
+         the JMA rain radar and the JMA weather charts rotate
+         automatically. It reuses
+         the weather corner's .wxc-* row/day styles for its weekly
+         grids; the header/footer and today-card styles are its own. */
+      .wxch { position: absolute; inset: 0; z-index: 1; display: none; flex-direction: column; background: linear-gradient(180deg, #17457e, #0d2c56); color: #fff; padding: 1.2cqw 2.6cqw 1cqw; overflow: hidden; }
+      /* the clock+weather widget overlays the top-left of the picture
+         on this channel too (like every other terrestrial channel),
+         so the channel's own header starts to the right of it */
+      .wxch .wxc-head { padding-left: 46cqw; padding-bottom: .5cqw; }
+      .picture.wxch-on .wxch { display: flex; }
+      .picture.wxch-on canvas { display: none; }
+      .wxch-body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: .45cqw; min-height: 0; padding-top: .5cqw; }
+      .wxch-body.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; justify-content: stretch; }
+      .wxch-card { background: rgba(255,255,255,.08); border-radius: .8cqw; padding: .8cqw 1.4cqw; display: flex; flex-direction: column; justify-content: center; gap: .15cqw; min-width: 0; overflow: hidden; }
+      .wxch-card .wc-name { font-size: 2.5cqw; font-weight: 900; letter-spacing: .04em; white-space: nowrap; }
+      .wxch-card .wc-main { display: flex; align-items: center; gap: 1.1cqw; }
+      .wxch-card .wc-icon { font-size: 4.4cqw; line-height: 1; }
+      .wxch-card .wc-cond { font-size: 2.4cqw; font-weight: 700; line-height: 1.25; }
+      .wxch-card .wc-cur { font-size: 2.2cqw; font-weight: 700; color: #dbe6f7; font-variant-numeric: tabular-nums; }
+      .wxch-card .wc-vals { font-size: 2.05cqw; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .wxch-card .wc-vals b { color: #ff9d8a; font-weight: 900; }
+      .wxch-card .wc-vals i { color: #8ec9ff; font-style: normal; font-weight: 900; }
+      .wxch-card .wc-vals .wp { color: #dbe6f7; }
+      /* seven today cards (世界の天気, one page of the two-page
+         split): 4 columns × 2 rows at near-standard type — with
+         only 7 cards on the page each card gets roughly double
+         the room of the dense 12-location grid, so the type goes
+         back up and the page is easy to read at a glance */
+      .wxch-body.cards.seven { grid-template-columns: repeat(4, 1fr); }
+      .wxch-body.cards.seven .wxch-card { padding: .7cqw 1.3cqw; gap: .15cqw; }
+      .wxch-body.cards.seven .wc-name { font-size: 2.45cqw; }
+      .wxch-body.cards.seven .wc-main { gap: 1.1cqw; }
+      .wxch-body.cards.seven .wc-icon { font-size: 4.4cqw; }
+      .wxch-body.cards.seven .wc-cond { font-size: 2.35cqw; }
+      .wxch-body.cards.seven .wc-cur { font-size: 2.1cqw; }
+      .wxch-body.cards.seven .wc-vals { font-size: 2cqw; }
+      /* dense today cards (12 locations: 全国): 4 columns ×
+         3 rows with smaller type — at the standard card size 4 rows
+         of cards are ~69cqw tall against a ~45cqw body, so the
+         lower rows ran under the footer and were clipped */
+      .wxch-body.cards.dense { grid-template-columns: repeat(4, 1fr); }
+      .wxch-body.cards.dense .wxch-card { padding: .6cqw 1.1cqw; gap: .1cqw; }
+      .wxch-body.cards.dense .wc-name { font-size: 2.15cqw; }
+      .wxch-body.cards.dense .wc-main { gap: .9cqw; }
+      .wxch-body.cards.dense .wc-icon { font-size: 3.7cqw; }
+      .wxch-body.cards.dense .wc-cond { font-size: 2cqw; }
+      .wxch-body.cards.dense .wc-cur { font-size: 1.85cqw; }
+      .wxch-body.cards.dense .wc-vals { font-size: 1.8cqw; }
+      /* compact weekly rows (全国 12 locations, 世界 7 locations):
+         one day cell is only ~11cqw wide, so the type is sized to
+         fit it — with the single-℃ temperature format set in
+         renderWxChWeek even a sub-zero pair like -5/13℃ stays
+         inside its cell instead of clipping at both ends */
+      .wxch-body.compact .wxc-loc { flex-basis: 12.8cqw; font-size: 1.95cqw; }
+      .wxch-body.compact .wxc-days { gap: .45cqw; }
+      .wxch-body.compact .wxc-day { flex-direction: row; align-items: center; justify-content: center; gap: .32cqw; padding: .2cqw .05cqw; }
+      .wxch-body.compact .wxc-dow { font-size: 1.3cqw; }
+      .wxch-body.compact .wxc-ic { font-size: 1.7cqw; }
+      .wxch-body.compact .wxc-t { font-size: 1.38cqw; }
+      .wxch-body.compact .wxc-p { display: none; }
+      .wxch-chart { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8cqw; min-height: 0; }
+      .wxch-chart img { max-width: 100%; max-height: 100%; flex: 1 1 auto; min-height: 0; object-fit: contain; background: #fff; border-radius: .6cqw; }
+      .wxch-chart-cap { flex: 0 0 auto; font-size: 2.2cqw; font-weight: 700; color: #dbe6f7; letter-spacing: .05em; }
+      /* rain radar page: a Japan-wide map composited from JMA
+         nowcast tiles (GSI pale base map + the hrpns rain layer on
+         top) at zoom 6 — 4 columns × 6 rows of tiles cover
+         Hokkaido down to Okinawa. The map is portrait, so it is
+         centred with the caption underneath, like the chart pages */
+      .wxch-rain { position: relative; flex: 1 1 auto; min-height: 0; }
+      .wxch-rain-map {
+        position: absolute; top: 0; bottom: 3.2cqw; left: 50%; transform: translateX(-50%);
+        aspect-ratio: 4 / 6; max-width: 100%;
+        display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr);
+        background: #e8eef4; border-radius: .6cqw; overflow: hidden;
+      }
+      .wxch-rain-cell { position: relative; min-width: 0; min-height: 0; }
+      .wxch-rain-cell img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .wxch-rain-cap { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-size: 2.2cqw; font-weight: 700; color: #dbe6f7; letter-spacing: .05em; white-space: nowrap; }
+      .wxch-foot { flex: 0 0 auto; margin-top: .5cqw; display: flex; align-items: center; gap: 2cqw; font-size: 1.85cqw; font-weight: 500; color: #bcd6f7; letter-spacing: .05em; white-space: nowrap; }
+      .wxch-dots { margin-left: auto; display: flex; gap: .8cqw; }
+      .wxch-dot { width: 1.4cqw; height: 1.4cqw; min-width: 6px; min-height: 6px; border-radius: 50%; background: rgba(255,255,255,.28); }
+      .wxch-dot.on { background: #ffd94d; }
+      /* ---------- stock channel (地デジ4ch 株チャンネル) ----------
+         A full-screen stock-only channel built like the weather
+         channel: pages of live quotes (主要指標 and 為替 as separate
+         big-card pages, 日本株 / 米国株 / 商品・暗号資産 as lists)
+         rotate every 12 seconds. Foreign prices are shown converted
+         to yen (metals per gram, oil per litre). Up moves are red
+         and down moves are blue, the Japanese market convention. */
+      .stk { position: absolute; inset: 0; z-index: 1; display: none; flex-direction: column; background: linear-gradient(180deg, #10233c, #081426); color: #fff; padding: 1.2cqw 2.6cqw 1cqw; overflow: hidden; }
+      .stk .wxc-head { padding-left: 46cqw; padding-bottom: .5cqw; }
+      .picture.stk-on .stk { display: flex; }
+      .picture.stk-on canvas { display: none; }
+      .stk-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: .35cqw; min-height: 0; padding-top: .5cqw; }
+      .stk-body.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1cqw; }
+      .stk-card { background: rgba(255,255,255,.07); border-radius: .8cqw; padding: .9cqw 1.3cqw; display: flex; flex-direction: column; justify-content: center; gap: .25cqw; min-width: 0; overflow: hidden; }
+      .stk-card .sk-name { font-size: 2.25cqw; font-weight: 900; letter-spacing: .03em; white-space: nowrap; }
+      .stk-card .sk-price { font-size: 3.7cqw; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+      .stk-card .sk-chg { font-size: 1.95cqw; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stk-row { flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 2cqw; background: rgba(255,255,255,.05); border-radius: .6cqw; padding: 0 1.6cqw; }
+      .stk-row .sk-name { flex: 1 1 auto; min-width: 0; font-size: 2.05cqw; font-weight: 900; white-space: nowrap; overflow: hidden; }
+      .stk-row .sk-name .sk-code { font-size: 1.55cqw; font-weight: 700; color: #9db4d6; margin-left: .8cqw; }
+      .stk-row .sk-price { font-size: 2.3cqw; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stk-row .sk-chg { flex: 0 0 16cqw; text-align: right; font-size: 1.95cqw; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stk-row .sk-pct { flex: 0 0 11cqw; text-align: right; font-size: 1.95cqw; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stk .up { color: #ff7a6b; }
+      .stk .down { color: #62a9ff; }
+      .stk .flat { color: #b9c6d8; }
+      .stk-msg { font-size: 3cqw; font-weight: 700; text-align: center; margin: auto; }
+      .stk-foot { flex: 0 0 auto; margin-top: .5cqw; display: flex; align-items: center; gap: 2cqw; font-size: 1.85cqw; font-weight: 500; color: #bcd6f7; letter-spacing: .05em; white-space: nowrap; }
       /* ---------- program guide (番組表): 地デジ-style grid like a real
          TV guide — channel columns across the top, hours down the left.
          For now only 総合テレビ / 教育テレビ are listed and every
@@ -482,7 +602,7 @@
       .epg-title { font-size: 3.5cqw; font-weight: 900; letter-spacing: .16em; }
       .epg-date { margin-left: auto; font-size: 2.7cqw; font-weight: 700; color: #cfe0f5; font-variant-numeric: tabular-nums; }
       .epg-scroll { flex: 1 1 auto; overflow-y: auto; min-height: 0; }
-      .epg-grid { display: grid; grid-template-columns: 10cqw 1fr 1fr; }
+      .epg-grid { display: grid; grid-template-columns: 10cqw 1fr 1fr 1fr 1fr; }
       .epg-corner {
         position: sticky; top: 0; z-index: 3;
         background: #16294c; color: #cfe0f5;
@@ -548,6 +668,87 @@
       .epg-key { width: 2.4cqw; height: 2.4cqw; border-radius: .5cqw; display: inline-block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
       .k-blue { background: #2273c4; }
       .k-red { background: #c2332b; }
+      /* ---------- modern TV (最新型テレビ) ----------
+         The third TV form in 設定 → テレビの種類, alongside the
+         2015 flat TV and the CRT: an ultra-thin-bezel smart TV.
+         The body frame shrinks to a few pixels, the stand becomes
+         a low wide bar, a dedicated minimal stick remote replaces
+         the other remotes, and a smart-TV home screen (below)
+         opens on power-on. Broadcast behaviour is exactly the
+         flat TV's — only the body, the remote and the home
+         screen are new. */
+      body.modern .tv {
+        background: linear-gradient(180deg, #26282c, #0a0b0d);
+        border-radius: 8px;
+        padding: 5px 5px 0;
+        box-shadow: 0 18px 42px rgba(0,0,0,.5), 0 3px 9px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.16);
+      }
+      body.modern .screen { border-radius: 3px; box-shadow: inset 0 0 0 1px #000, inset 0 0 14px rgba(0,0,0,.4); }
+      body.modern .bezel { padding: 4px 5px 7px; }
+      body.modern .bezel .model { letter-spacing: .2em; }
+      body.modern .stand .neck { display: none; }
+      body.modern .stand .base {
+        width: min(430px, 80%); height: 9px; margin-top: 4px;
+        border-radius: 5px;
+        background: linear-gradient(180deg, #33363b, #0e0f11);
+        box-shadow: 0 9px 20px rgba(0,0,0,.42);
+      }
+      /* ---------- smart-TV home screen (最新型のみ) ----------
+         A full-picture home menu shown on power-on in modern
+         form (and from the remote's ホーム button): tiles jump
+         straight to the existing features — live TV, the news /
+         sports / weather channels, the EPG and d-data.
+         Arrow keys move the highlight, 決定 launches, 戻る closes. */
+      .home-view { position: absolute; inset: 0; z-index: 6; display: none; flex-direction: column; background: linear-gradient(155deg, #181d29 0%, #0a0d13 72%); color: #fff; padding: 3.2cqw 4cqw 2.4cqw; }
+      .home-view.show { display: flex; }
+      .home-head { display: flex; align-items: baseline; gap: 2.4cqw; }
+      .home-title { font-size: 4.6cqw; font-weight: 900; letter-spacing: .14em; line-height: 1.1; }
+      .home-sub { font-size: 2.2cqw; font-weight: 700; color: #9db4d6; }
+      .home-clock { margin-left: auto; font-size: 3.6cqw; font-weight: 700; font-variant-numeric: tabular-nums; color: #dbe6f7; }
+      .home-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqw; align-content: center; padding: 1.2cqw 0; }
+      .home-tile {
+        appearance: none; cursor: pointer; font-family: inherit; color: #fff; text-align: left;
+        border: 2px solid transparent; border-radius: 1.4cqw;
+        padding: 1.5cqw 1.7cqw; min-height: 12.5cqw;
+        display: flex; flex-direction: column; justify-content: flex-end; gap: .35cqw;
+        transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      }
+      .home-tile .ht-name { font-size: 3cqw; font-weight: 900; line-height: 1.25; }
+      .home-tile .ht-sub { font-size: 1.85cqw; font-weight: 700; color: rgba(255,255,255,.78); line-height: 1.3; }
+      .home-tile.sel { border-color: #ffd94d; box-shadow: 0 0 0 2px rgba(255,217,77,.35), 0 8px 20px rgba(0,0,0,.5); transform: scale(1.035); }
+      @media (prefers-reduced-motion: reduce) { .home-tile { transition: none; } .home-tile.sel { transform: none; } }
+      .home-tile.t-tv { background: linear-gradient(150deg, #39445e, #1c2333); }
+      .home-tile.t-news { background: linear-gradient(150deg, #932626, #571111); }
+      .home-tile.t-sports { background: linear-gradient(150deg, #1f74c9, #0e4276); }
+      .home-tile.t-weather { background: linear-gradient(150deg, #31a3d4, #146284); }
+      .home-tile.t-epg { background: linear-gradient(150deg, #273d6e, #121e3a); }
+      .home-tile.t-data { background: linear-gradient(150deg, #3587e6, #1a4c8c); }
+      .home-foot { font-size: 1.95cqw; font-weight: 700; color: #8fa3c0; letter-spacing: .05em; }
+      /* ---------- modern remote (最新型専用リモコン) ----------
+         A slim, minimal stick remote: no number pad (channels
+         change with the rocker, the EPG and the home screen),
+         big rounded buttons, shown only in modern form — it
+         replaces both other remotes while modern is selected. */
+      .xremote { display: none; }
+      body.modern .remote, body.modern .mremote, body.modern.mremote-on .mremote { display: none; }
+      body.modern .xremote { display: block; }
+      body.modern.mremote-on main { flex-direction: row; align-items: flex-start; }
+      body.modern.mremote-on .stage { width: auto; }
+      body.modern.mremote-on .remote-wrap { width: auto; }
+      .xremote {
+        width: 176px;
+        background: linear-gradient(180deg, #2e3036, #121316);
+        border-radius: 32px;
+        padding: 16px 13px 15px;
+        box-shadow: 0 18px 38px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 6px rgba(0,0,0,.6);
+        color: var(--btn-ink);
+        position: relative;
+      }
+      .xremote .r-sec { margin-bottom: 9px; }
+      .xremote .rbtn { border-radius: 999px; }
+      .xremote .cross { width: 128px; }
+      .xremote .cross .rbtn { border-radius: 10px; }
+      .xremote .cross .ok { border-radius: 50%; }
       /* ---------- page-top bar (設定ボタン) ---------- */
       .page-bar { max-width: 1020px; margin: 0 auto; padding: 10px clamp(8px, 2vw, 18px) 0; display: flex; justify-content: flex-end; gap: 8px; }
       /* ---------- fullscreen (画面だけ表示) ----------
@@ -914,8 +1115,7 @@
               <div class="crt-noise" id="crtNoise" aria-hidden="true"><canvas id="crtNoiseCv" width="240" height="135"></canvas></div>
               <div class="news-view" id="newsView" aria-hidden="true">
                 <div class="news-head">
-                  <span class="news-hlabel">ニュース</span>
-                  <span class="news-clock" id="newsClock">--:--</span>
+                  <span class="news-hlabel" id="newsHlabel">ニュース</span>
                 </div>
                 <div class="news-body" id="newsBody">
                   <div class="news-photo" id="newsPhoto"><img id="newsImg" alt="" /></div>
@@ -949,6 +1149,28 @@
                 <div class="wxc-body" id="wxcBody"></div>
                 <div class="wxc-foot" id="wxcFoot">関東6地点の今日の天気（Open-Meteoより取得）</div>
               </div>
+              <div class="wxch" id="wxCh" aria-hidden="true">
+                <div class="wxc-head">
+                  <span class="wxc-title">天気予報</span>
+                  <span class="wxc-sub" id="wxChSub">関東の天気</span>
+                </div>
+                <div class="wxch-body" id="wxChBody"></div>
+                <div class="wxch-foot">
+                  <span id="wxChFoot">天気情報を受信中…</span>
+                  <span class="wxch-dots" id="wxChDots"></span>
+                </div>
+              </div>
+              <div class="stk" id="stkView" aria-hidden="true">
+                <div class="wxc-head">
+                  <span class="wxc-title">株価</span>
+                  <span class="wxc-sub" id="stkSub">主要指標</span>
+                </div>
+                <div class="stk-body" id="stkBody"></div>
+                <div class="stk-foot">
+                  <span id="stkFoot">株価情報を受信中…</span>
+                  <span class="wxch-dots" id="stkDots"></span>
+                </div>
+              </div>
               <div class="epg" id="epg" aria-hidden="true">
                 <div class="epg-head">
                   <span class="epg-tuner">地デジ</span>
@@ -959,12 +1181,28 @@
                   <div class="epg-grid" id="epgGrid"></div>
                 </div>
                 <div class="epg-foot">
-                  <span class="epg-pg">▲▼ ページ切換</span>
+                  <span class="epg-pg">▲▼ ページ切換　◀▶ チャンネル移動</span>
                   <span class="epg-hints">
                     <span class="epg-hint"><i class="epg-key k-blue"></i>日時切換</span>
                     <span class="epg-hint"><i class="epg-key k-red"></i>文字サイズ変更</span>
                   </span>
                 </div>
+              </div>
+              <div class="home-view" id="homeView" aria-hidden="true">
+                <div class="home-head">
+                  <span class="home-title">ホーム</span>
+                  <span class="home-sub">見たいものを選んでください</span>
+                  <span class="home-clock" id="homeClock">--:--</span>
+                </div>
+                <div class="home-grid" id="homeGrid">
+                  <button type="button" class="home-tile t-tv" data-tile="tv"><span class="ht-name">テレビ</span><span class="ht-sub">放送を見る</span></button>
+                  <button type="button" class="home-tile t-news" data-tile="news"><span class="ht-name">ニュース</span><span class="ht-sub">総合テレビ（1ch）</span></button>
+                  <button type="button" class="home-tile t-sports" data-tile="sports"><span class="ht-name">スポーツ</span><span class="ht-sub">スポーツテレビ（3ch）</span></button>
+                  <button type="button" class="home-tile t-weather" data-tile="weather"><span class="ht-name">天気チャンネル</span><span class="ht-sub">天気予報（10ch）</span></button>
+                  <button type="button" class="home-tile t-epg" data-tile="epg"><span class="ht-name">番組表</span><span class="ht-sub">地デジ番組表</span></button>
+                  <button type="button" class="home-tile t-data" data-tile="data"><span class="ht-name">データ放送</span><span class="ht-sub">天気・地震情報</span></button>
+                </div>
+                <div class="home-foot">方向キーで選んで「決定」を押してください（戻るでテレビに戻ります）</div>
               </div>
               <div class="osd-banner" id="banner" aria-hidden="true">
                 <div class="osd-mark" id="bMark">総</div>
@@ -1061,13 +1299,14 @@
                 <div class="set-opts">
                   <button type="button" class="set-opt sel" data-setmode="flat">薄型テレビ<span>通常モード（約10年前）</span></button>
                   <button type="button" class="set-opt" data-setmode="crt">ブラウン管テレビ<span>ブラウン管モード（2000年代）</span></button>
+                  <button type="button" class="set-opt" data-setmode="modern">最新型テレビ<span>スマートテレビ風（最新モデル）</span></button>
                 </div>
                 <div class="set-label more">リモコンの形</div>
                 <div class="set-opts">
                   <button type="button" class="set-opt sel" data-setremote="classic">標準リモコン<span>今までのテレビリモコン</span></button>
                   <button type="button" class="set-opt" data-setremote="mobile">スマホ向け<span>大きなボタンでタップしやすい</span></button>
                 </div>
-                <p class="set-note">ブラウン管モードでは、データ放送（dボタン）は使えません。チャンネル表示は右上に番号だけの緑色ドット文字になり、リモコンからは色ボタンと地デジ／BS／CSボタンが消えて、数字ボタンで直接選局する当時風の構成になります。</p>
+                <p class="set-note">ブラウン管モードでは、データ放送（dボタン）は使えません。チャンネル表示は右上に番号だけの緑色ドット文字になり、リモコンからは色ボタンと地デジ／BS／CSボタンが消えて、数字ボタンで直接選局する当時風の構成になります。最新型テレビでは、極薄ベゼルの本体と専用のシンプルなリモコンに切り替わり、電源を入れるとスマートTV風のホーム画面が開きます（チャンネル・ニュース・天気などの放送の機能は薄型テレビと同じです）。</p>
                 <button type="button" class="set-close" id="setClose">閉じる</button>
               </div>
             </div>
@@ -1230,6 +1469,78 @@
 
           <div class="r-foot">RM-K100　スマホリモコン</div>
         </div>
+        <div class="xremote" id="xremote" aria-label="最新型テレビ用リモコン">
+          <div class="r-led" id="xrled"></div>
+
+          <div class="r-sec r-row">
+            <button type="button" class="rbtn power" data-act="power">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+              電源
+            </button>
+            <button type="button" class="rbtn" data-act="home">ホーム</button>
+          </div>
+
+          <div class="r-sec r-row">
+            <button type="button" class="rbtn small" data-act="tuner">地デジ</button>
+            <button type="button" class="rbtn small" data-act="bs">BS</button>
+            <button type="button" class="rbtn small" data-act="cs">CS</button>
+          </div>
+
+          <div class="r-sec r-row">
+            <button type="button" class="rbtn small" data-act="input">入力切換</button>
+            <button type="button" class="rbtn small" data-act="mute">消音</button>
+          </div>
+
+          <div class="r-sec r-rockers">
+            <div class="rocker">
+              <button type="button" class="rbtn" data-act="vol+">＋</button>
+              <div class="cap">音量</div>
+              <button type="button" class="rbtn" data-act="vol-">−</button>
+            </div>
+            <div class="rocker">
+              <button type="button" class="rbtn" data-act="ch+">∧</button>
+              <div class="cap">選局</div>
+              <button type="button" class="rbtn" data-act="ch-">∨</button>
+            </div>
+          </div>
+
+          <div class="r-sec">
+            <div class="cross">
+              <span class="sp"></span>
+              <button type="button" class="rbtn" data-act="arrow" data-dir="up" aria-label="上">▲</button>
+              <span class="sp"></span>
+              <button type="button" class="rbtn" data-act="arrow" data-dir="left" aria-label="左">◀</button>
+              <button type="button" class="rbtn ok" data-act="ok">決定</button>
+              <button type="button" class="rbtn" data-act="arrow" data-dir="right" aria-label="右">▶</button>
+              <span class="sp"></span>
+              <button type="button" class="rbtn" data-act="arrow" data-dir="down" aria-label="下">▼</button>
+              <span class="sp"></span>
+            </div>
+          </div>
+
+          <div class="r-sec r-row">
+            <button type="button" class="rbtn small" data-act="back">戻る</button>
+            <button type="button" class="rbtn small" data-act="epg">番組表</button>
+          </div>
+
+          <div class="r-sec">
+            <button type="button" class="rbtn d-btn" data-act="data"><span class="dmark">d</span>データ放送</button>
+          </div>
+
+          <div class="r-sec r-row colors">
+            <button type="button" class="rbtn cbtn c-blue" data-act="color" data-color="blue">青</button>
+            <button type="button" class="rbtn cbtn c-red" data-act="color" data-color="red">赤</button>
+            <button type="button" class="rbtn cbtn c-green" data-act="color" data-color="green">緑</button>
+            <button type="button" class="rbtn cbtn c-yellow" data-act="color" data-color="yellow">黄</button>
+          </div>
+
+          <div class="r-sec r-row">
+            <button type="button" class="rbtn small" data-act="display">画面表示</button>
+            <button type="button" class="rbtn small" data-act="subtitle">字幕</button>
+          </div>
+
+          <div class="r-foot">XR-K200　スマートリモコン</div>
+        </div>
         <p class="hint">リモコンのボタンで操作できます</p>
       </aside>
     </main>
@@ -1243,28 +1554,28 @@
            msg: バナー2行目の文言 / sound: hiss=ノイズ音 / tone=1kHz / silent=無音 */
         var GROUPS = {
           tdt: { label: "地デジ", prefix: "", channels: [
-            { n: 1,  name: "総合テレビ",     mark: "総", color: "#d92323", pic: "noise",    osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "hiss"   },
+            { n: 1,  name: "総合テレビ",     mark: "総", color: "#d92323", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 2,  name: "教育テレビ", mark: "教", color: "#1d9e57", pic: "bars",     osd: true,  wx: true,  msg: "放送休止中です",               sound: "tone"   },
-            { n: 3,  name: "テレビ港",       mark: "港", color: "#1c6fc4", pic: "bars",     osd: true,  wx: false, msg: "番組情報を受信できません",       sound: "tone"   },
-            { n: 4,  name: "さくらテレビ",   mark: "桜", color: "#e2709e", pic: "weak",     osd: true,  wx: true,  msg: "電波が弱くなっています",         sound: "hiss"   },
-            { n: 5,  name: "テレビ中央",     mark: "中", color: "#ef8f1d", pic: "noise",    osd: false, wx: false, msg: "",                               sound: "hiss"   },
-            { n: 6,  name: "ひまわりテレビ", mark: "向", color: "#d9a40a", pic: "color",    osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "hiss"   },
+            { n: 3,  name: "スポーツテレビ", mark: "ス", color: "#1c6fc4", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
+            { n: 4,  name: "株チャンネル",   mark: "株", color: "#0b7a43", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 5,  name: "テレビ中央",     mark: "中", color: "#ef8f1d", pic: "bars",     osd: true,  wx: true,  msg: "",                               sound: "tone"   },
+            { n: 6,  name: "ひまわりテレビ", mark: "向", color: "#d9a40a", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 7,  name: "テレビ首都",     mark: "首", color: "#0e9aa7", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 8,  name: "ゆうひテレビ",   mark: "夕", color: "#e2703a", pic: "black",    osd: true,  wx: false, msg: "信号がありません",               sound: "silent" },
-            { n: 9,  name: "みらいテレビ",   mark: "未", color: "#3f7fbf", pic: "noise",    osd: false, wx: true,  msg: "",                               sound: "hiss"   },
-            { n: 10, name: "テレビあおぞら", mark: "青", color: "#2d9bcb", pic: "blue",     osd: true,  wx: true,  msg: "このチャンネルは放送していません", sound: "silent", e202: false },
-            { n: 11, name: "テレビはるかぜ", mark: "春", color: "#2e9e6b", pic: "bars",     osd: false, wx: false, msg: "",                               sound: "tone"   },
-            { n: 12, name: "ほしぞらテレビ", mark: "星", color: "#3a4a8c", pic: "weak",     osd: true,  wx: false, msg: "深夜のため放送休止中です",       sound: "hiss"   }
+            { n: 9,  name: "みらいテレビ",   mark: "未", color: "#3f7fbf", pic: "bars",     osd: false, wx: true,  msg: "",                               sound: "tone"   },
+            { n: 10, name: "天気チャンネル", mark: "天", color: "#2d9bcb", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 11, name: "テレビはるかぜ", mark: "春", color: "#2e9e6b", pic: "bars",     osd: true,  wx: true,  msg: "",                               sound: "tone"   },
+            { n: 12, name: "ほしぞらテレビ", mark: "星", color: "#3a4a8c", pic: "bars",     osd: true,  wx: false, msg: "深夜のため放送休止中です",       sound: "tone"   }
           ] },
           bs: { label: "BS", prefix: "BS", channels: [
             { n: 1, name: "BS小池",           mark: "B", color: "#5a6068", pic: "bars",  osd: true,  wx: true,  msg: "番組情報を受信できません", sound: "tone"   },
-            { n: 2, name: "BS小池プレミアム", mark: "B", color: "#33373d", pic: "weak",  osd: true,  wx: false, msg: "BS放送を受信できません",   sound: "hiss"   },
+            { n: 2, name: "BS小池プレミアム", mark: "B", color: "#33373d", pic: "bars",  osd: true,  wx: false, msg: "BS放送を受信できません",   sound: "tone"   },
             { n: 3, name: "BSはるかぜ",       mark: "B", color: "#2e9e6b", pic: "black", osd: false, wx: false, msg: "",                         sound: "silent" }
           ] },
           cs: { label: "CS", prefix: "CS", channels: [
-            { n: 1, name: "CS小池チャンネル", mark: "C", color: "#7a4fa0", pic: "scramble", osd: true,  wx: true,  msg: "契約されていないチャンネルです", sound: "hiss" },
+            { n: 1, name: "CS小池チャンネル", mark: "C", color: "#7a4fa0", pic: "bars",     osd: true,  wx: true,  msg: "契約されていないチャンネルです", sound: "tone" },
             { n: 2, name: "CSスポーツ小池",   mark: "C", color: "#c0392b", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",     sound: "tone" },
-            { n: 3, name: "CSシネマ小池",     mark: "C", color: "#2c3e70", pic: "noise",    osd: false, wx: false, msg: "",                             sound: "hiss" }
+            { n: 3, name: "CSシネマ小池",     mark: "C", color: "#2c3e70", pic: "bars",     osd: false, wx: false, msg: "",                             sound: "tone" }
           ] }
         };
         /* clock design per station (applied to the frameless clock text) */
@@ -1279,7 +1590,7 @@
           { id: "hdmi2", label: "HDMI2",  mark: "H" },
           { id: "video", label: "ビデオ入力", mark: "V" }
         ];
-        var state = { power: false, tuner: "tdt", chBy: { tdt: 1, bs: 1, cs: 1 }, vol: 15, muted: false, dmode: false, inputIdx: 0, crt: false, remote: "classic" };
+        var state = { power: false, tuner: "tdt", chBy: { tdt: 1, bs: 1, cs: 1 }, vol: 15, muted: false, dmode: false, inputIdx: 0, crt: false, form: "flat", remote: "classic" };
         var MAXVOL = 30;
 
         var screenEl = document.getElementById("screen");
@@ -1303,6 +1614,7 @@
         var led = document.getElementById("led");
         var rled = document.getElementById("rled");
         var mrled = document.getElementById("mrled");
+        var xrled = document.getElementById("xrled");
         var blackoutEl = document.getElementById("blackout");
         var crtNoiseEl = document.getElementById("crtNoise");
         var crtNoiseCv = document.getElementById("crtNoiseCv");
@@ -1411,6 +1723,10 @@
           var wxOn = state.power && !booting && input().id === "tv" && state.tuner === "tdt" && ch().wx !== false;
           wxWidget.classList.toggle("show", wxOn);
           picture.classList.toggle("news-on", newsActive());
+          picture.classList.toggle("wxch-on", wxChActive());
+          syncWxCh();
+          picture.classList.toggle("stk-on", stkChActive());
+          syncStk();
           if (input().id === "tv") {
             var clkMap = CLK_STYLES[state.tuner] || {};
             wwTime.className = "ww-time " + (clkMap[curChNum()] || "clk-plain");
@@ -1869,6 +2185,7 @@
           /* the weather corner's today-only view uses the current
              conditions too: refresh it when this data lands mid-view */
           if (typeof wxCornerOn !== "undefined" && wxCornerOn && typeof wxCornerMode !== "undefined" && wxCornerMode === "today" && typeof renderWxCorner === "function") renderWxCorner();
+          if (typeof wxChOn !== "undefined" && wxChOn && typeof renderWxCh === "function") renderWxCh();
         }
         function fetchWx() {
           var lats = WX_LOCS.map(function (l) { return l.lat; }).join(",");
@@ -1894,6 +2211,7 @@
           var d = new Date();
           var t = clockText();
           wwTime.textContent = t;
+          if (homeOpen && homeClockEl) homeClockEl.textContent = t;
           dClock.textContent = t;
           dDate.textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）";
           if (epgOpen) refreshEpgNow();
@@ -1962,7 +2280,7 @@
           crtNoiseTimer = setTimeout(stopCrtNoise, CRT_NOISE_MS);
         }
 
-        /* ---------- news (総合テレビ 1ch=一般 / 教育テレビ 2ch=教育・スポーツ) ----------
+        /* ---------- news (総合テレビ 1ch=一般 / 教育テレビ 2ch=教育・スポーツ / スポーツテレビ 3ch=スポーツ) ----------
            Headlines + photos are fetched live at view time from key-free
            sources. The feed XML is fetched directly (or via a raw-bytes
            CORS proxy) and decoded in-page from its declared charset —
@@ -1977,6 +2295,16 @@
                             viewer's request (headline-only, unusable).
              edu (2ch)    : リセマム + ICT教育ニュース (education only)
                             + NHK スポーツ (cat7, sports only)
+             sports (3ch) : 朝日新聞スポーツ + THE ANSWER + NHK
+                            スポーツ (cat7). NHK's cat7 was the only
+                            source at first, but it has been serving
+                            August 2026 items since then, so the 48-hour
+                            freshness rule dropped every story and the
+                            channel received nothing; the two added
+                            feeds were verified live and fresh (items
+                            minutes old) on 2026-12-04. NHK stays in the
+                            list and contributes again if it ever serves
+                            fresh stories.
            朝日新聞 / 日本経済新聞 feeds carry no body text in RSS at
            all (empty description), so those stories fetch their
            article body + photo afterwards (see the story archive /
@@ -2012,6 +2340,11 @@
             { url: "https://resemom.jp/rss20/index.rdf", source: "リセマム" },
             { url: "https://ict-enews.net/feed/", source: "ICT教育ニュース" },
             { url: "https://www3.nhk.or.jp/rss/news/cat7.xml", source: "NHKニュース" }
+          ],
+          sports: [
+            { url: "https://rss.asahi.com/rss/asahi/sports.rdf", source: "朝日新聞スポーツ" },
+            { url: "https://the-ans.jp/feed/", source: "THE ANSWER" },
+            { url: "https://www3.nhk.or.jp/rss/news/cat7.xml", source: "NHKスポーツ" }
           ]
         };
         var NEWS_ROTATE_MS = 15000;
@@ -2036,7 +2369,7 @@
         function makeNewsCtx() {
           return { state: "idle", queue: [], current: null, shown: {}, shownCount: 0, loading: false, fetchedAt: 0, attemptAt: 0 };
         }
-        var newsCtx = { general: makeNewsCtx(), edu: makeNewsCtx() };
+        var newsCtx = { general: makeNewsCtx(), edu: makeNewsCtx(), sports: makeNewsCtx() };
         var newsLastKind = null;
         var newsItemElapsed = 0;
         /* wall-clock insert schedule: the 10-minute block index of the
@@ -2057,16 +2390,18 @@
         var newsMeta = document.getElementById("newsMeta");
         var newsCount = document.getElementById("newsCount");
         var newsProgFill = document.getElementById("newsProgFill");
-        var newsClockEl = document.getElementById("newsClock");
+        var newsHlabel = document.getElementById("newsHlabel");
         var sponsorEl = document.getElementById("sponsor");
         if (newsImg) newsImg.onerror = function () { newsPhoto.classList.remove("has"); };
 
         /* which news the current channel carries: 1ch = general news,
-           2ch (教育テレビ) = education + sports news only */
+           2ch (教育テレビ) = education + sports news only,
+           3ch (スポーツテレビ) = sports news only */
         function newsKind() {
           if (state.tuner !== "tdt" || input().id !== "tv") return null;
           if (curChNum() === 1) return "general";
           if (curChNum() === 2) return "edu";
+          if (curChNum() === 3) return "sports";
           return null;
         }
         function newsActive() {
@@ -2514,13 +2849,14 @@
             if (dNewsMode === "list") renderDNewsList();
           });
         }
-        /* background preload of BOTH news line-ups (feeds + article
+        /* background preload of ALL news line-ups (feeds + article
            bodies), run from page load and power-on so the news —
            bodies included — is already loaded before the viewer
            tunes to a news channel */
         function preloadNewsFeeds() {
           if (newsCtx.general.state === "idle") fetchNews("general");
           if (newsCtx.edu.state === "idle") fetchNews("edu");
+          if (newsCtx.sports.state === "idle") fetchNews("sports");
           /* archive stories that arrived earlier without a body
              (e.g. via the other line-up) get preloaded too */
           newsArchive.forEach(function (it) { if (needsBody(it)) enrichItem(it, false); });
@@ -2558,6 +2894,7 @@
         });
         function fillNews() {
           if (!newsHeadline) return;
+          if (newsHlabel) newsHlabel.textContent = newsKind() === "sports" ? "スポーツニュース" : "ニュース";
           var ctx = curNewsCtx();
           newsPhoto.classList.remove("has");
           resetNewsScroll();
@@ -2712,9 +3049,11 @@
             wxWeek = Array.isArray(j) ? j : [j];
             wxWeekState = "ok"; wxWeekFetchedAt = Date.now(); wxWeekLoading = false;
             if (wxCornerOn) renderWxCorner();
+            if (typeof wxChOn !== "undefined" && wxChOn && typeof renderWxCh === "function") renderWxCh();
           }).catch(function () {
             wxWeekState = "err"; wxWeekLoading = false;
             if (wxCornerOn) renderWxCorner();
+            if (typeof wxChOn !== "undefined" && wxChOn && typeof renderWxCh === "function") renderWxCh();
           });
         }
         function renderWxCorner() {
@@ -2873,7 +3212,12 @@
                 tp.appendChild(mn);
                 var pp = document.createElement("span");
                 pp.className = "wxc-p"; pp.textContent = "☂ " + popText(d.daily.precipitation_probability_max[i]);
-                cell.appendChild(dow); cell.appendChild(ic); cell.appendChild(tp); cell.appendChild(pp);
+                /* day label + icon share one line (.wxc-dh) so the
+                   cell is three lines tall and fits its row */
+                var dh = document.createElement("span");
+                dh.className = "wxc-dh";
+                dh.appendChild(dow); dh.appendChild(ic);
+                cell.appendChild(dh); cell.appendChild(tp); cell.appendChild(pp);
                 days.appendChild(cell);
               }
             }
@@ -2940,7 +3284,6 @@
           var dt = now - newsLastTick;
           newsLastTick = now;
           if (dt > 2000) dt = 2000;
-          if (newsClockEl && newsActive()) newsClockEl.textContent = clockText();
           if (wxCornerOn) {
             if (wxcClock) wxcClock.textContent = clockText();
             if (!newsActive()) hideWxCorner();
@@ -2994,15 +3337,21 @@
         /* ---------- program guide (番組表) ----------
            A 地デジ-style EPG like a real TV's: channel columns across
            the top, hours down the left side, one programme per cell.
-           For now only the two news channels are listed — 総合テレビ
-           (1ch) and 教育テレビ (2ch) — and every programme is
-           ニュース, all day. The broadcast day runs 5:00–29:00 and the
-           cell for the current hour is highlighted as 放送中.
-           While the guide is open: ▲▼ (or ◀▶) scroll a page, the 青
-           button switches the day （今日 → 明日 → … → 7日後 → 今日）,
-           the 赤 button toggles a larger text size, and 戻る / 番組表
-           closes it. Changing channel or tuner closes it too, like
-           d-data does. */
+           Five channels are listed — 総合テレビ (1ch) and 教育テレビ
+           (2ch), whose programmes are ニュース all day, スポーツテレビ
+           (3ch), whose programmes are スポーツニュース all day,
+           株チャンネル (4ch), whose programmes are 株価情報 all day, and
+           天気チャンネル (10ch), whose programmes are 天気予報 all day.
+           The broadcast day runs 5:00–29:00 and the cell for the
+           current hour is highlighted as 放送中.
+           The grid shows a window of EPG_CH_WIN channel columns at a
+           time: while the guide is open ▲▼ scroll a page and ◀▶
+           slides the channel window one channel per press, so the
+           guide stays readable however many channels get listed.
+           The 青 button switches the day （今日 → 明日 → … → 7日後 →
+           今日）, the 赤 button toggles a larger text size, and
+           戻る / 番組表 closes it. Changing channel or tuner closes
+           it too, like d-data does. */
         var epgEl = document.getElementById("epg");
         var epgGrid = document.getElementById("epgGrid");
         var epgScroll = document.getElementById("epgScroll");
@@ -3010,9 +3359,32 @@
         var epgOpen = false;
         var epgDayOffset = 0;
         var epgBig = false;
+        /* channel-column window: at most EPG_CH_WIN channel columns
+           are shown at once and ◀▶ slides the window (epgChOffset is
+           the index of the first visible channel) */
+        var epgChOffset = 0;
+        var EPG_CH_WIN = 4;
+        function epgVisibleChs() {
+          var maxOff = Math.max(0, EPG_CHS.length - EPG_CH_WIN);
+          if (epgChOffset > maxOff) epgChOffset = maxOff;
+          if (epgChOffset < 0) epgChOffset = 0;
+          return EPG_CHS.slice(epgChOffset, epgChOffset + EPG_CH_WIN);
+        }
+        function shiftEpgCh(d) {
+          var maxOff = Math.max(0, EPG_CHS.length - EPG_CH_WIN);
+          var next = Math.min(maxOff, Math.max(0, epgChOffset + d));
+          if (next === epgChOffset) return;
+          epgChOffset = next;
+          var st = epgScroll.scrollTop;
+          buildEpg();
+          epgScroll.scrollTop = st;
+        }
         var EPG_CHS = [
-          { ch: GROUPS.tdt.channels[0], code: "011" },
-          { ch: GROUPS.tdt.channels[1], code: "021" }
+          { ch: GROUPS.tdt.channels[0], code: "011", title: "ニュース" },
+          { ch: GROUPS.tdt.channels[1], code: "021", title: "ニュース" },
+          { ch: GROUPS.tdt.channels[2], code: "031", title: "スポーツニュース" },
+          { ch: GROUPS.tdt.channels[3], code: "041", title: "株価情報" },
+          { ch: GROUPS.tdt.channels[9], code: "101", title: "天気予報" }
         ];
         function epgBaseDate() {
           var now = new Date();
@@ -3026,12 +3398,14 @@
           var base = epgBaseDate();
           var dayLabel = (base.getMonth() + 1) + "月" + base.getDate() + "日（" + WD[base.getDay()] + "）";
           epgDateEl.textContent = dayLabel + (epgDayOffset === 0 ? "　今日" : epgDayOffset === 1 ? "　明日" : "　" + epgDayOffset + "日後");
+          var visChs = epgVisibleChs();
+          epgGrid.style.gridTemplateColumns = "10cqw repeat(" + visChs.length + ", 1fr)";
           epgGrid.innerHTML = "";
           var corner = document.createElement("div");
           corner.className = "epg-corner";
           corner.textContent = (base.getMonth() + 1) + "/" + base.getDate() + "（" + WD[base.getDay()] + "）";
           epgGrid.appendChild(corner);
-          EPG_CHS.forEach(function (e) {
+          visChs.forEach(function (e) {
             var h = document.createElement("div");
             h.className = "epg-chhead" + (state.tuner === "tdt" && curChNum() === e.ch.n ? " cur" : "");
             var top = document.createElement("div");
@@ -3069,14 +3443,14 @@
             hh.className = "et-h"; hh.textContent = h24 % 12;
             t.appendChild(ap); t.appendChild(hh);
             epgGrid.appendChild(t);
-            EPG_CHS.forEach(function (e) {
+            visChs.forEach(function (e) {
               var c = document.createElement("div");
               c.className = "epg-cell";
               c.setAttribute("data-start", start.getTime());
               c.setAttribute("data-ch", e.ch.n);
               var ttl = document.createElement("div");
               ttl.className = "ec-title";
-              ttl.appendChild(document.createTextNode("ニュース"));
+              ttl.appendChild(document.createTextNode(e.title));
               var badge = document.createElement("span");
               badge.className = "ec-now"; badge.textContent = "放送中"; badge.style.display = "none";
               ttl.appendChild(badge);
@@ -3111,9 +3485,11 @@
         }
         function openEpg() {
           if (state.dmode) setDataMode(false);
+          closeHome();
           hideSponsor(); hideWxCorner();
           epgOpen = true;
           epgDayOffset = 0;
+          epgChOffset = 0;
           buildEpg();
           epgEl.classList.add("show");
           requestAnimationFrame(scrollEpgToNow);
@@ -3124,10 +3500,765 @@
           epgEl.classList.remove("show");
         }
 
+        /* ---------- weather channel (地デジ10ch 天気チャンネル) ----------
+           Terrestrial 10ch is a weather-only channel. Full-screen
+           pages rotate automatically: 関東 (today cards + weekly
+           grid, reusing the corner widget's fetches), 全国 (today
+           cards + weekly grids, fetched for this channel), the JMA
+           rain radar over Japan, 世界 — 14 famous world cities,
+           split into two pages of 7 (today cards, then weekly
+           grids) so no page is crowded — and the JMA weather
+           charts — 実況 / 24時間予想 / 48時間予想. Pages normally
+           stay up 12 seconds; the world pages stay 10 seconds each
+           (see the ms field in WXCH_PAGES). All forecast data comes
+           from Open-Meteo (multi-location fetches, same pattern as
+           fetchWx); the charts come from the Japan Meteorological
+           Agency's public weather-map data: list.json (served with
+           CORS *) names the latest PNG files under
+           .../weather_map/data/png/, shown here as <img>. The rain
+           radar is composited from JMA nowcast tiles: the latest
+           basetime comes from .../jmatile/data/nowc/
+           targetTimes_N1.json (UTC), and each tile is the GSI pale
+           base map (https://www.jma.go.jp/tile/gsi/pale/) with the
+           hrpns rain layer (.../surf/hrpns/) on top — both verified
+           fetchable as plain <img> on 2026-12-04. */
+        var WX_JAPAN = [
+          { name: "札幌",   lat: 43.0618, lon: 141.3545 },
+          { name: "仙台",   lat: 38.2682, lon: 140.8694 },
+          { name: "新潟",   lat: 37.9026, lon: 139.0236 },
+          { name: "金沢",   lat: 36.5944, lon: 136.6256 },
+          { name: "東京",   lat: 35.6762, lon: 139.6503 },
+          { name: "名古屋", lat: 35.1815, lon: 136.9066 },
+          { name: "大阪",   lat: 34.6937, lon: 135.5023 },
+          { name: "広島",   lat: 34.3853, lon: 132.4553 },
+          { name: "高知",   lat: 33.5597, lon: 133.5311 },
+          { name: "福岡",   lat: 33.5904, lon: 130.4017 },
+          { name: "鹿児島", lat: 31.5602, lon: 130.5581 },
+          { name: "那覇",   lat: 26.2124, lon: 127.6809 }
+        ];
+        /* 14 famous world cities, west to east; the channel shows
+           them 7 to a page (see WXCH_PAGES), never all at once */
+        var WX_WORLD = [
+          { name: "ニューヨーク", lat: 40.7128,  lon: -74.0060 },
+          { name: "ロサンゼルス", lat: 34.0522,  lon: -118.2437 },
+          { name: "ホノルル",     lat: 21.3099,  lon: -157.8581 },
+          { name: "ロンドン",     lat: 51.5074,  lon: -0.1278 },
+          { name: "パリ",         lat: 48.8566,  lon: 2.3522 },
+          { name: "ローマ",       lat: 41.9028,  lon: 12.4964 },
+          { name: "モスクワ",     lat: 55.7558,  lon: 37.6173 },
+          { name: "ドバイ",       lat: 25.2048,  lon: 55.2708 },
+          { name: "シンガポール", lat: 1.3521,   lon: 103.8198 },
+          { name: "バンコク",     lat: 13.7563,  lon: 100.5018 },
+          { name: "香港",         lat: 22.3193,  lon: 114.1694 },
+          { name: "北京",         lat: 39.9042,  lon: 116.4074 },
+          { name: "ソウル",       lat: 37.5665,  lon: 126.9780 },
+          { name: "シドニー",     lat: -33.8688, lon: 151.2093 }
+        ];
+        function wxChActive() {
+          return state.power && !booting && input().id === "tv" && state.tuner === "tdt" && curChNum() === 10;
+        }
+        var wxChBody = document.getElementById("wxChBody");
+        var wxChSub = document.getElementById("wxChSub");
+        var wxChFootEl = document.getElementById("wxChFoot");
+        var wxChDotsEl = document.getElementById("wxChDots");
+        var wxChOn = false;
+        var wxChPage = 0;
+        var WXCH_PAGE_MS = 12000;
+        var WXCH_PAGES = [
+          { id: "kanto-today", sub: "関東の天気",       foot: "関東6地点の現在の天気と今日の予報（Open-Meteoより取得）" },
+          { id: "kanto-week",  sub: "関東の週間予報",   foot: "関東6地点の週間予報（Open-Meteoより取得）" },
+          { id: "japan-today", sub: "全国の天気",       foot: "全国12地点の現在の天気と今日の予報（Open-Meteoより取得）" },
+          { id: "japan-week",  sub: "全国の週間予報",   foot: "全国12地点の週間予報（Open-Meteoより取得）" },
+          { id: "rain-now",    sub: "日本の雨雲レーダー", foot: "気象庁の降水ナウキャスト（雨雲の動き）" },
+          { id: "world-today-1", sub: "世界の天気（1／2）",     foot: "世界14地点の現在の天気と今日の予報（Open-Meteoより取得）", ms: 10000 },
+          { id: "world-today-2", sub: "世界の天気（2／2）",     foot: "世界14地点の現在の天気と今日の予報（Open-Meteoより取得）", ms: 10000 },
+          { id: "world-week-1",  sub: "世界の週間予報（1／2）", foot: "世界14地点の週間予報（Open-Meteoより取得）", ms: 10000 },
+          { id: "world-week-2",  sub: "世界の週間予報（2／2）", foot: "世界14地点の週間予報（Open-Meteoより取得）", ms: 10000 },
+          { id: "chart-now",   sub: "天気図（実況）",       foot: "気象庁の実況天気図" },
+          { id: "chart-ft24",  sub: "天気図（24時間予想）", foot: "気象庁の予想天気図（24時間先）" },
+          { id: "chart-ft48",  sub: "天気図（48時間予想）", foot: "気象庁の予想天気図（48時間先）" }
+        ];
+        function makeWxSet() { return { data: null, state: "idle", at: 0, loading: false }; }
+        var wxJapan = makeWxSet(), wxWorld = makeWxSet();
+        function fetchWxSet(set, locs, tz) {
+          if (set.loading) return;
+          set.loading = true;
+          if (set.state !== "ok") set.state = "loading";
+          var lats = locs.map(function (l) { return l.lat; }).join(",");
+          var lons = locs.map(function (l) { return l.lon; }).join(",");
+          var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lats + "&longitude=" + lons +
+            "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+            "&timezone=" + tz + "&forecast_days=7";
+          fetch(url).then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          }).then(function (j) {
+            set.data = Array.isArray(j) ? j : [j];
+            set.state = "ok"; set.at = Date.now(); set.loading = false;
+            if (wxChOn) renderWxCh();
+          }).catch(function () {
+            set.state = "err"; set.loading = false;
+            if (wxChOn) renderWxCh();
+          });
+        }
+        /* JMA weather charts: list.json names the latest chart PNGs */
+        var JMA_CHART_BASE = "https://www.jma.go.jp/bosai/weather_map/data/png/";
+        var wxChart = { state: "idle", at: 0, loading: false, now: null, ft24: null, ft48: null };
+        function fetchWxChart() {
+          if (wxChart.loading) return;
+          wxChart.loading = true;
+          if (wxChart.state !== "ok") wxChart.state = "loading";
+          fetch("https://www.jma.go.jp/bosai/weather_map/data/list.json").then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          }).then(function (j) {
+            var pick = function (a) { return (a && a.length) ? a[a.length - 1] : null; };
+            wxChart.now = pick(j.near && j.near.now);
+            wxChart.ft24 = pick(j.near && j.near.ft24);
+            wxChart.ft48 = pick(j.near && j.near.ft48);
+            wxChart.state = wxChart.now ? "ok" : "err";
+            wxChart.at = Date.now(); wxChart.loading = false;
+            if (wxChOn) renderWxCh();
+          }).catch(function () {
+            wxChart.state = "err"; wxChart.loading = false;
+            if (wxChOn) renderWxCh();
+          });
+        }
+        /* JMA rain radar （雨雲の動き / 降水ナウキャスト): the
+           target-times list (newest first, times in UTC) names the
+           latest radar frame; the map itself is composited in
+           renderWxChRain from zoom-6 tiles — GSI pale base tiles
+           with the hrpns rain tiles over them, x 54–57 × y 22–27
+           covering Japan from Hokkaido to Okinawa */
+        var wxRain = { state: "idle", at: 0, loading: false, bt: null, vt: null };
+        function fetchWxRain() {
+          if (wxRain.loading) return;
+          wxRain.loading = true;
+          if (wxRain.state !== "ok") wxRain.state = "loading";
+          fetch("https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N1.json").then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          }).then(function (j) {
+            var e = (j && j.length) ? j[0] : null;
+            if (!e || !e.basetime) throw new Error("empty");
+            wxRain.bt = e.basetime;
+            wxRain.vt = e.validtime || e.basetime;
+            wxRain.state = "ok"; wxRain.at = Date.now(); wxRain.loading = false;
+            if (wxChOn) renderWxCh();
+          }).catch(function () {
+            wxRain.state = "err"; wxRain.loading = false;
+            if (wxChOn) renderWxCh();
+          });
+        }
+        /* the radar frame time is UTC (YYYYMMDDHHmmss): show it in
+           Japan time, like the weather-chart captions */
+        function rainTimeLabel() {
+          var m = /(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/.exec(wxRain.bt || "");
+          if (!m) return "";
+          var jst = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) + 9 * 3600000);
+          var mm = jst.getUTCMinutes();
+          return (jst.getUTCMonth() + 1) + "月" + jst.getUTCDate() + "日 " + jst.getUTCHours() + "時" + (mm < 10 ? "0" : "") + mm + "分（日本時間）";
+        }
+        function renderWxChRain() {
+          wxChBody.className = "wxch-body";
+          if (wxRain.state === "loading" || wxRain.state === "idle") { wxChMsg("雨雲レーダーを受信中…"); return; }
+          if (wxRain.state === "err" || !wxRain.bt) { wxChMsg("雨雲レーダーを受信できません"); return; }
+          var wrap = document.createElement("div");
+          wrap.className = "wxch-rain";
+          var map = document.createElement("div");
+          map.className = "wxch-rain-map";
+          map.setAttribute("role", "img");
+          map.setAttribute("aria-label", "日本全国の雨雲レーダー");
+          for (var y = 22; y <= 27; y++) {
+            for (var x = 54; x <= 57; x++) {
+              var cell = document.createElement("div");
+              cell.className = "wxch-rain-cell";
+              var base = document.createElement("img");
+              base.alt = "";
+              base.src = "https://www.jma.go.jp/tile/gsi/pale/6/" + x + "/" + y + ".png";
+              var rain = document.createElement("img");
+              rain.alt = "";
+              rain.src = "https://www.jma.go.jp/bosai/jmatile/data/nowc/" + wxRain.bt + "/none/" + wxRain.vt + "/surf/hrpns/6/" + x + "/" + y + ".png";
+              cell.appendChild(base); cell.appendChild(rain);
+              map.appendChild(cell);
+            }
+          }
+          var cap = document.createElement("div");
+          cap.className = "wxch-rain-cap";
+          var when = rainTimeLabel();
+          cap.textContent = "雨雲レーダー（降水ナウキャスト）" + (when ? "　" + when + "時点" : "") + "　（気象庁・地理院地図）";
+          wrap.appendChild(map); wrap.appendChild(cap);
+          wxChBody.appendChild(wrap);
+        }
+        /* the chart filename carries its valid time in UTC
+           (..._010000_YYYYMMDDHHmmss_...): show it in Japan time */
+        function chartTimeLabel(file) {
+          var m = /010000_(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/.exec(file || "");
+          if (!m) return "";
+          var jst = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) + 9 * 3600000);
+          return (jst.getUTCMonth() + 1) + "月" + jst.getUTCDate() + "日 " + jst.getUTCHours() + "時（日本時間）";
+        }
+        function wxChMsg(text) {
+          var st = document.createElement("div");
+          st.className = "wxc-msg"; st.textContent = text;
+          wxChBody.appendChild(st);
+        }
+        /* today cards: one card per location — condition, current
+           temperature, today's high / low and rain chance */
+        function renderWxChToday(locs, data, stateStr) {
+          /* 12-location pages (全国) use the dense 4×3 grid so every
+             card fits inside the picture; a 7-location page (世界,
+             one half of the split) uses the roomier "seven" grid */
+          wxChBody.className = "wxch-body cards" + (locs.length === 7 ? " seven" : locs.length > 6 ? " dense" : "");
+          if (stateStr === "loading" || stateStr === "idle") { wxChMsg("天気情報を受信中…"); return; }
+          if (stateStr === "err" || !data) { wxChMsg("天気情報を受信できません"); return; }
+          locs.forEach(function (loc, i) {
+            var d = data[i];
+            var card = document.createElement("div");
+            card.className = "wxch-card";
+            var nm = document.createElement("div");
+            nm.className = "wc-name"; nm.textContent = loc.name;
+            card.appendChild(nm);
+            if (!d || !d.daily || !d.current) {
+              var na = document.createElement("div");
+              na.className = "wc-cond"; na.textContent = "受信できません";
+              card.appendChild(na);
+              wxChBody.appendChild(card);
+              return;
+            }
+            var main = document.createElement("div");
+            main.className = "wc-main";
+            var ic = document.createElement("span");
+            ic.className = "wc-icon"; ic.textContent = wxInfo(d.current.weather_code).emoji;
+            var tx = document.createElement("div");
+            var cond = document.createElement("div");
+            cond.className = "wc-cond"; cond.textContent = wxCondText(d.current.weather_code, d.daily.weather_code[0]);
+            var cur = document.createElement("div");
+            cur.className = "wc-cur"; cur.textContent = "現在 " + Math.round(d.current.temperature_2m) + "℃";
+            tx.appendChild(cond); tx.appendChild(cur);
+            main.appendChild(ic); main.appendChild(tx);
+            card.appendChild(main);
+            var vals = document.createElement("div");
+            vals.className = "wc-vals";
+            var mx = document.createElement("b"); mx.textContent = Math.round(d.daily.temperature_2m_max[0]) + "℃";
+            var mn = document.createElement("i"); mn.textContent = Math.round(d.daily.temperature_2m_min[0]) + "℃";
+            var wp = document.createElement("span"); wp.className = "wp"; wp.textContent = "☂ " + popText(d.daily.precipitation_probability_max[0]);
+            vals.appendChild(mx);
+            vals.appendChild(document.createTextNode(" / "));
+            vals.appendChild(mn);
+            vals.appendChild(document.createTextNode("　"));
+            vals.appendChild(wp);
+            card.appendChild(vals);
+            wxChBody.appendChild(card);
+          });
+        }
+        /* weekly grid: one row per location with 7 day cells — the
+           same layout as the weather corner's weekly view */
+        function renderWxChWeek(locs, data, stateStr, compact) {
+          wxChBody.className = "wxch-body" + (compact ? " compact" : "");
+          if (stateStr === "loading" || stateStr === "idle") { wxChMsg("天気情報を受信中…"); return; }
+          if (stateStr === "err" || !data) { wxChMsg("天気情報を受信できません"); return; }
+          locs.forEach(function (loc, li) {
+            var d = data[li];
+            var row = document.createElement("div");
+            row.className = "wxc-row";
+            var ln = document.createElement("span");
+            ln.className = "wxc-loc"; ln.textContent = loc.name;
+            row.appendChild(ln);
+            var days = document.createElement("div");
+            days.className = "wxc-days";
+            if (!d || !d.daily || !d.daily.time) {
+              var na = document.createElement("span");
+              na.className = "wxc-na"; na.textContent = "受信できません";
+              days.appendChild(na);
+            } else {
+              for (var i = 0; i < 7 && i < d.daily.time.length; i++) {
+                var cell = document.createElement("div");
+                cell.className = "wxc-day";
+                var dow = document.createElement("span");
+                dow.className = "wxc-dow";
+                if (i === 0) dow.textContent = "今日";
+                else if (i === 1) dow.textContent = "明日";
+                else {
+                  var dd = new Date(d.daily.time[i] + "T00:00:00");
+                  dow.textContent = isNaN(dd.getTime()) ? "" : WD[dd.getDay()] + "曜";
+                }
+                var ic = document.createElement("span");
+                ic.className = "wxc-ic"; ic.textContent = wxInfo(d.daily.weather_code[i]).emoji;
+                var tp = document.createElement("span");
+                tp.className = "wxc-t";
+                var mx = document.createElement("b");
+                /* compact rows are too narrow for 25℃/17℃, so they use
+                   the single-℃ form 25/17℃ to keep both values inside
+                   the cell */
+                mx.textContent = Math.round(d.daily.temperature_2m_max[i]) + (compact ? "" : "℃");
+                var mn = document.createElement("i");
+                mn.textContent = Math.round(d.daily.temperature_2m_min[i]) + "℃";
+                tp.appendChild(mx);
+                tp.appendChild(document.createTextNode("/"));
+                tp.appendChild(mn);
+                var pp = document.createElement("span");
+                pp.className = "wxc-p"; pp.textContent = "☂ " + popText(d.daily.precipitation_probability_max[i]);
+                /* day label + icon share one line (.wxc-dh) so the
+                   cell is three lines tall and fits its row */
+                var dh = document.createElement("span");
+                dh.className = "wxc-dh";
+                dh.appendChild(dow); dh.appendChild(ic);
+                cell.appendChild(dh); cell.appendChild(tp); cell.appendChild(pp);
+                days.appendChild(cell);
+              }
+            }
+            row.appendChild(days);
+            wxChBody.appendChild(row);
+          });
+        }
+        function renderWxChChart(kind) {
+          wxChBody.className = "wxch-body";
+          if (wxChart.state === "loading" || wxChart.state === "idle") { wxChMsg("天気図を受信中…"); return; }
+          var file = kind === "ft24" ? wxChart.ft24 : kind === "ft48" ? wxChart.ft48 : wxChart.now;
+          if (wxChart.state === "err" || !file) { wxChMsg("天気図を受信できません"); return; }
+          var wrap = document.createElement("div");
+          wrap.className = "wxch-chart";
+          var img = document.createElement("img");
+          img.alt = "気象庁 天気図";
+          img.src = JMA_CHART_BASE + file;
+          var cap = document.createElement("div");
+          cap.className = "wxch-chart-cap";
+          var when = chartTimeLabel(file);
+          cap.textContent = (kind === "now" ? "実況天気図" : kind === "ft24" ? "予想天気図（24時間先）" : "予想天気図（48時間先）") + (when ? "　" + when + "時点" : "") + "　（気象庁）";
+          wrap.appendChild(img); wrap.appendChild(cap);
+          wxChBody.appendChild(wrap);
+        }
+        /* one half of the world line-up: 7 cities and their data
+           rows (part 0 = cities 1–7, part 1 = cities 8–14) */
+        function wxWorldPart(part) {
+          var from = part * 7;
+          return {
+            locs: WX_WORLD.slice(from, from + 7),
+            data: wxWorld.data ? wxWorld.data.slice(from, from + 7) : wxWorld.data
+          };
+        }
+        function renderWxCh() {
+          if (!wxChBody) return;
+          var page = WXCH_PAGES[wxChPage];
+          if (wxChSub) wxChSub.textContent = page.sub;
+          if (wxChFootEl) wxChFootEl.textContent = page.foot;
+          if (wxChDotsEl) {
+            wxChDotsEl.innerHTML = "";
+            WXCH_PAGES.forEach(function (p, i) {
+              var dEl = document.createElement("span");
+              dEl.className = "wxch-dot" + (i === wxChPage ? " on" : "");
+              wxChDotsEl.appendChild(dEl);
+            });
+          }
+          wxChBody.innerHTML = "";
+          wxChBody.className = "wxch-body";
+          if (page.id === "kanto-today") renderWxChToday(WX_LOCS, wxData, wxState);
+          else if (page.id === "kanto-week") renderWxChWeek(WX_LOCS, wxWeek, wxWeekState, false);
+          else if (page.id === "japan-today") renderWxChToday(WX_JAPAN, wxJapan.data, wxJapan.state);
+          else if (page.id === "japan-week") renderWxChWeek(WX_JAPAN, wxJapan.data, wxJapan.state, true);
+          else if (page.id === "rain-now") renderWxChRain();
+          else if (page.id === "world-today-1" || page.id === "world-today-2") { var wp = wxWorldPart(page.id === "world-today-2" ? 1 : 0); renderWxChToday(wp.locs, wp.data, wxWorld.state); }
+          /* world weekly pages use the compact one-line cells
+             (like 全国）: with 7 location rows the full four-line
+             cell was taller than its row and the text clipped
+             into the neighbouring lines */
+          else if (page.id === "world-week-1" || page.id === "world-week-2") { var wq = wxWorldPart(page.id === "world-week-2" ? 1 : 0); renderWxChWeek(wq.locs, wq.data, wxWorld.state, true); }
+          else if (page.id === "chart-now") renderWxChChart("now");
+          else if (page.id === "chart-ft24") renderWxChChart("ft24");
+          else if (page.id === "chart-ft48") renderWxChChart("ft48");
+        }
+        function ensureWxChData() {
+          var now = Date.now();
+          if (wxState !== "ok" || now - wxFetchedAt > 1800000) fetchWx();
+          if (wxWeekState !== "ok" || now - wxWeekFetchedAt > 1800000) fetchWxWeek();
+          if (wxJapan.state !== "ok" || now - wxJapan.at > 1800000) fetchWxSet(wxJapan, WX_JAPAN, "Asia%2FTokyo");
+          if (wxWorld.state !== "ok" || now - wxWorld.at > 1800000) fetchWxSet(wxWorld, WX_WORLD, "auto");
+          if (wxRain.state !== "ok" || now - wxRain.at > 600000) fetchWxRain();
+          if (wxChart.state !== "ok" || now - wxChart.at > 1800000) fetchWxChart();
+        }
+        function syncWxCh() {
+          var active = wxChActive();
+          if (active && !wxChOn) {
+            wxChOn = true;
+            wxChPage = 0;
+            ensureWxChData();
+            renderWxCh();
+            scheduleWxChPage();
+          } else if (!active && wxChOn) {
+            wxChOn = false;
+            if (wxChTimer) { clearTimeout(wxChTimer); wxChTimer = null; }
+          }
+        }
+        /* while the weather channel is on, its pages rotate on a
+           per-page schedule: 12 seconds each, except the world
+           pages, which stay 10 seconds each so the two halves of
+           the 7-city split follow each other promptly */
+        var wxChTimer = null;
+        function scheduleWxChPage() {
+          if (wxChTimer) { clearTimeout(wxChTimer); wxChTimer = null; }
+          if (!wxChOn) return;
+          var p = WXCH_PAGES[wxChPage];
+          wxChTimer = setTimeout(function () {
+            wxChTimer = null;
+            if (!wxChOn) return;
+            wxChPage = (wxChPage + 1) % WXCH_PAGES.length;
+            ensureWxChData();
+            renderWxCh();
+            scheduleWxChPage();
+          }, (p && p.ms) ? p.ms : WXCH_PAGE_MS);
+        }
+
+        /* ---------- stock channel (地デジ4ch 株チャンネル) ----------
+           A full-screen stock-only channel, built like the weather
+           channel (10ch): eight pages — 主要指標 (big cards), 為替
+           (its own big-card corner, separate from the stocks),
+           日本の株式 ×3, アメリカの株式 ×2, 商品・暗号資産 (lists) —
+           rotate every 12 seconds. Quotes come from Yahoo Finance's
+           key-free spark API (current price plus change vs the
+           previous close for up to 20 symbols per request), fetched
+           through the same public CORS relays as the news article
+           bodies because Yahoo sends no CORS header of its own.
+           Foreign prices are displayed in Japanese yen, converted
+           with the live ドル/円 rate: US stocks and crypto at face
+           value, precious metals per gram (金・銀・プラチナ), crude
+           oil per litre, copper per kilogram. Prices may be delayed
+           depending on the exchange; the footer says so and shows
+           the data time. Up moves are red and down moves are blue,
+           the Japanese market convention. */
+        function stkChActive() {
+          return state.power && !booting && input().id === "tv" && state.tuner === "tdt" && curChNum() === 4;
+        }
+        var stkBody = document.getElementById("stkBody");
+        var stkSub = document.getElementById("stkSub");
+        var stkFootEl = document.getElementById("stkFoot");
+        var stkDotsEl = document.getElementById("stkDots");
+        var STK_IDX = [
+          { s: "^N225", name: "日経平均", dec: 2 },
+          { s: "^DJI", name: "NYダウ", dec: 2 },
+          { s: "^GSPC", name: "S&P500", dec: 2 },
+          { s: "^IXIC", name: "ナスダック総合", dec: 2 },
+          { s: "^FTSE", name: "FTSE100", dec: 2 },
+          { s: "^GDAXI", name: "DAX", dec: 2 },
+          { s: "^HSI", name: "ハンセン指数", dec: 2 },
+          { s: "^SSEC", name: "上海総合", dec: 2 }
+        ];
+        /* 為替 is its own corner, separate from the stock pages:
+           every pair is quoted against the yen, so the numbers are
+           already Japanese-yen prices. */
+        var STK_FX = [
+          { s: "USDJPY=X", name: "ドル/円", dec: 2 },
+          { s: "EURJPY=X", name: "ユーロ/円", dec: 2 },
+          { s: "GBPJPY=X", name: "ポンド/円", dec: 2 },
+          { s: "AUDJPY=X", name: "豪ドル/円", dec: 2 },
+          { s: "CHFJPY=X", name: "スイスフラン/円", dec: 2 },
+          { s: "CADJPY=X", name: "カナダドル/円", dec: 2 },
+          { s: "NZDJPY=X", name: "NZドル/円", dec: 2 },
+          { s: "CNYJPY=X", name: "人民元/円", dec: 2 }
+        ];
+        var STK_JP = [
+          { s: "7203.T", name: "トヨタ自動車", code: "7203" },
+          { s: "6758.T", name: "ソニーグループ", code: "6758" },
+          { s: "9984.T", name: "ソフトバンクグループ", code: "9984" },
+          { s: "8306.T", name: "三菱UFJ", code: "8306" },
+          { s: "9432.T", name: "NTT", code: "9432" },
+          { s: "7974.T", name: "任天堂", code: "7974" },
+          { s: "6861.T", name: "キーエンス", code: "6861" },
+          { s: "8035.T", name: "東京エレクトロン", code: "8035" },
+          { s: "4063.T", name: "信越化学工業", code: "4063" },
+          { s: "6501.T", name: "日立製作所", code: "6501" },
+          { s: "9983.T", name: "ファーストリテイリング", code: "9983" },
+          { s: "7267.T", name: "ホンダ", code: "7267" },
+          { s: "9433.T", name: "KDDI", code: "9433" },
+          { s: "4502.T", name: "武田薬品工業", code: "4502" },
+          { s: "6098.T", name: "リクルート", code: "6098" },
+          { s: "8058.T", name: "三菱商事", code: "8058" },
+          { s: "2914.T", name: "JT", code: "2914" },
+          { s: "8411.T", name: "みずほFG", code: "8411" },
+          { s: "8766.T", name: "東京海上HD", code: "8766" },
+          { s: "4568.T", name: "第一三共", code: "4568" },
+          { s: "6981.T", name: "村田製作所", code: "6981" },
+          { s: "7011.T", name: "三菱重工業", code: "7011" },
+          { s: "8316.T", name: "三井住友FG", code: "8316" },
+          { s: "6752.T", name: "パナソニックHD", code: "6752" },
+          { s: "7741.T", name: "HOYA", code: "7741" },
+          { s: "5108.T", name: "ブリヂストン", code: "5108" },
+          { s: "3382.T", name: "セブン＆アイHD", code: "3382" },
+          { s: "9020.T", name: "JR東日本", code: "9020" },
+          { s: "6503.T", name: "三菱電機", code: "6503" },
+          { s: "7201.T", name: "日産自動車", code: "7201" }
+        ];
+        /* usd: true — the quote is in US dollars and is shown
+           converted to yen (see stkDisp). */
+        var STK_US = [
+          { s: "AAPL", name: "アップル", dec: 2, usd: true },
+          { s: "MSFT", name: "マイクロソフト", dec: 2, usd: true },
+          { s: "NVDA", name: "エヌビディア", dec: 2, usd: true },
+          { s: "AMZN", name: "アマゾン", dec: 2, usd: true },
+          { s: "GOOGL", name: "アルファベット", dec: 2, usd: true },
+          { s: "META", name: "メタ", dec: 2, usd: true },
+          { s: "TSLA", name: "テスラ", dec: 2, usd: true },
+          { s: "AVGO", name: "ブロードコム", dec: 2, usd: true },
+          { s: "AMD", name: "AMD", dec: 2, usd: true },
+          { s: "NFLX", name: "ネットフリックス", dec: 2, usd: true },
+          { s: "BRK-B", name: "バークシャー・ハサウェイ", dec: 2, usd: true },
+          { s: "JPM", name: "JPモルガン", dec: 2, usd: true },
+          { s: "V", name: "ビザ", dec: 2, usd: true },
+          { s: "WMT", name: "ウォルマート", dec: 2, usd: true },
+          { s: "XOM", name: "エクソンモービル", dec: 2, usd: true },
+          { s: "COST", name: "コストコ", dec: 2, usd: true },
+          { s: "ORCL", name: "オラクル", dec: 2, usd: true },
+          { s: "CRM", name: "セールスフォース", dec: 2, usd: true },
+          { s: "BAC", name: "バンク・オブ・アメリカ", dec: 2, usd: true },
+          { s: "DIS", name: "ディズニー", dec: 2, usd: true }
+        ];
+        /* conv converts a dollar quote into a yen price per the
+           unit Japanese coverage uses: precious metals are quoted
+           per troy ounce (31.1035 g) → 円/g, crude oil per barrel
+           (158.987 L) → 円/L, copper per pound → 円/kg (×2.20462),
+           natural gas and the cryptocurrencies at face value → 円.
+           Without a live ドル/円 rate the raw dollar quote is shown
+           instead (unit "$", the item's own dec). */
+        var STK_CMD = [
+          { s: "GC=F", name: "金", dec: 2, unit: "$", conv: { per: 31.1035, dec: 0, unit: "円/g" } },
+          { s: "SI=F", name: "銀", dec: 2, unit: "$", conv: { per: 31.1035, dec: 1, unit: "円/g" } },
+          { s: "PL=F", name: "プラチナ", dec: 2, unit: "$", conv: { per: 31.1035, dec: 0, unit: "円/g" } },
+          { s: "CL=F", name: "原油（WTI）", dec: 2, unit: "$", conv: { per: 158.987, dec: 1, unit: "円/L" } },
+          { s: "BZ=F", name: "原油（ブレント）", dec: 2, unit: "$", conv: { per: 158.987, dec: 1, unit: "円/L" } },
+          { s: "HG=F", name: "銅", dec: 3, unit: "$", conv: { mul: 2.20462, dec: 0, unit: "円/kg" } },
+          { s: "NG=F", name: "天然ガス", dec: 3, unit: "$", conv: { dec: 0, unit: "円" } },
+          { s: "BTC-USD", name: "ビットコイン", dec: 0, unit: "$", conv: { dec: 0, unit: "円" } },
+          { s: "ETH-USD", name: "イーサリアム", dec: 2, unit: "$", conv: { dec: 0, unit: "円" } }
+        ];
+        var STK_PAGES = [
+          { id: "idx", sub: "主要指標", kind: "cards", items: STK_IDX },
+          { id: "fx", sub: "為替", kind: "cards", items: STK_FX },
+          { id: "jp1", sub: "日本の株式（1／3）", kind: "list", items: STK_JP.slice(0, 10) },
+          { id: "jp2", sub: "日本の株式（2／3）", kind: "list", items: STK_JP.slice(10, 20) },
+          { id: "jp3", sub: "日本の株式（3／3）", kind: "list", items: STK_JP.slice(20) },
+          { id: "us1", sub: "アメリカの株式（円換算）（1／2）", kind: "list", items: STK_US.slice(0, 10) },
+          { id: "us2", sub: "アメリカの株式（円換算）（2／2）", kind: "list", items: STK_US.slice(10) },
+          { id: "cmd", sub: "商品・暗号資産（円換算）", kind: "list", items: STK_CMD }
+        ];
+        var STK_PAGE_MS = 12000;
+        var stkOn = false;
+        var stkPage = 0;
+        var stkTimer = null;
+        var stkData = {};
+        var stkState = "idle";
+        var stkAt = 0;
+        var stkLoading = false;
+        function stkDec(it, v) {
+          if (it.dec != null) return it.dec;
+          /* Japanese stocks: whole yen when the value is integral,
+             one decimal otherwise (0.1 / 0.5 yen ticks) */
+          return (Math.round(v * 10) % 10 === 0) ? 0 : 1;
+        }
+        function stkFmt(v, dec) {
+          if (v == null || isNaN(v)) return "―";
+          return v.toLocaleString("ja-JP", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        }
+        /* The live ドル/円 rate used to convert foreign prices. */
+        function stkRate() {
+          var fx = stkData["USDJPY=X"];
+          return fx && fx.price ? fx.price : null;
+        }
+        /* Display values for one quote: price / change already
+           converted when the item asks for it (usd stocks and the
+           conv commodities), with the unit split into a prefix
+           ("$" while unconverted) and a suffix (円, 円/g, 円/L …).
+           Falls back to the raw quote when no rate is available. */
+        function stkDisp(it, m) {
+          var rate = stkRate();
+          if (it.conv && rate) {
+            var f = rate * (it.conv.mul || 1) / (it.conv.per || 1);
+            return {
+              price: m.price * f,
+              chg: m.chg == null ? null : m.chg * f,
+              decP: it.conv.dec, decC: it.conv.dec,
+              pre: "", post: it.conv.unit
+            };
+          }
+          if (it.usd && rate) {
+            return {
+              price: m.price * rate,
+              chg: m.chg == null ? null : m.chg * rate,
+              decP: 0, decC: 0,
+              pre: "", post: "円"
+            };
+          }
+          return {
+            price: m.price, chg: m.chg,
+            decP: stkDec(it, m.price), decC: stkDec(it, m.chg),
+            pre: it.usd ? "$" : (it.unit || ""), post: ""
+          };
+        }
+        function stkDir(m) {
+          if (!m || m.chg == null || isNaN(m.chg)) return "flat";
+          return m.chg > 0 ? "up" : m.chg < 0 ? "down" : "flat";
+        }
+        function stkArrow(m) {
+          var d = stkDir(m);
+          return d === "up" ? "▲" : d === "down" ? "▼" : "―";
+        }
+        function fetchStkChunk(symbols) {
+          var raw = "https://query1.finance.yahoo.com/v7/finance/spark?symbols=" +
+            symbols.map(function (s) { return encodeURIComponent(s); }).join(",") +
+            "&range=1d&interval=5m";
+          var enc = encodeURIComponent(raw);
+          return firstOkBytes([
+            function () { return fetchBytesT("https://proxy.cors.dev/" + raw, 12000); },
+            function () { return fetchBytesT("https://api.allorigins.win/raw?url=" + enc, 12000); }
+          ]).then(function (buf) {
+            var j = JSON.parse(decodeBytes(buf));
+            var res = j && j.spark && j.spark.result;
+            if (!res) throw new Error("bad spark response");
+            var map = {};
+            res.forEach(function (r) {
+              var m = r && r.response && r.response[0] && r.response[0].meta;
+              if (m && m.regularMarketPrice != null) {
+                map[r.symbol] = {
+                  price: m.regularMarketPrice,
+                  chg: (m.fulldayChange != null ? m.fulldayChange : null),
+                  pct: (m.fulldayChangePercent != null ? m.fulldayChangePercent : null),
+                  time: m.regularMarketTime || 0
+                };
+              }
+            });
+            return map;
+          });
+        }
+        function fetchStk() {
+          if (stkLoading) return;
+          stkLoading = true;
+          if (stkState !== "ok") { stkState = "loading"; if (stkOn) renderStk(); }
+          var all = STK_IDX.concat(STK_FX, STK_JP, STK_US, STK_CMD).map(function (it) { return it.s; });
+          var chunks = [];
+          for (var i = 0; i < all.length; i += 20) chunks.push(all.slice(i, i + 20));
+          var left = chunks.length, got = 0;
+          chunks.forEach(function (symbols) {
+            fetchStkChunk(symbols).then(function (map) {
+              Object.keys(map).forEach(function (k) { stkData[k] = map[k]; });
+              got++;
+            }).catch(function () { /* a failed chunk just leaves its rows blank */ }).then(function () {
+              left--;
+              if (left) return;
+              stkLoading = false;
+              if (got > 0) { stkState = "ok"; stkAt = Date.now(); }
+              else if (stkState !== "ok") stkState = "err";
+              if (stkOn) renderStk();
+            });
+          });
+        }
+        function ensureStkData() {
+          if (stkState !== "ok" || Date.now() - stkAt > 300000) fetchStk();
+        }
+        function stkMsg(text) {
+          var st = document.createElement("div");
+          st.className = "stk-msg";
+          st.textContent = text;
+          stkBody.appendChild(st);
+        }
+        function renderStk() {
+          if (!stkBody) return;
+          var page = STK_PAGES[stkPage];
+          if (stkSub) stkSub.textContent = page.sub;
+          if (stkDotsEl) {
+            stkDotsEl.innerHTML = "";
+            STK_PAGES.forEach(function (p, i) {
+              var dEl = document.createElement("span");
+              dEl.className = "wxch-dot" + (i === stkPage ? " on" : "");
+              stkDotsEl.appendChild(dEl);
+            });
+          }
+          stkBody.innerHTML = "";
+          stkBody.className = "stk-body" + (page.kind === "cards" ? " cards" : "");
+          if (stkState === "loading" || stkState === "idle") {
+            if (stkFootEl) stkFootEl.textContent = "株価情報を受信中…";
+            stkMsg("株価情報を受信中…");
+            return;
+          }
+          if (stkState === "err") {
+            if (stkFootEl) stkFootEl.textContent = "株価情報を受信できません";
+            stkMsg("株価情報を受信できません");
+            return;
+          }
+          var maxTime = 0;
+          Object.keys(stkData).forEach(function (k) { if (stkData[k].time > maxTime) maxTime = stkData[k].time; });
+          if (stkFootEl) {
+            stkFootEl.textContent = maxTime ?
+              new Date(maxTime * 1000).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) +
+              " 時点のデータ（Yahoo Financeより取得・遅延の場合があります）" :
+              "Yahoo Financeより取得（遅延の場合があります）";
+          }
+          page.items.forEach(function (it) {
+            var m = stkData[it.s];
+            var d = m ? stkDisp(it, m) : null;
+            var dir = stkDir(m);
+            var chgTxt = d && d.chg != null ? stkArrow(m) + " " + (d.chg > 0 ? "+" : "") + stkFmt(d.chg, d.decC) : "―";
+            var pctTxt = m && m.pct != null ? (m.pct > 0 ? "+" : "") + m.pct.toFixed(2) + "%" : "―";
+            if (page.kind === "cards") {
+              var card = document.createElement("div");
+              card.className = "stk-card";
+              var nm = document.createElement("div");
+              nm.className = "sk-name"; nm.textContent = it.name;
+              var pr = document.createElement("div");
+              pr.className = "sk-price"; pr.textContent = d ? stkFmt(d.price, d.decP) : "―";
+              var cg = document.createElement("div");
+              cg.className = "sk-chg " + dir; cg.textContent = m ? chgTxt + "（" + pctTxt + "）" : "―";
+              card.appendChild(nm); card.appendChild(pr); card.appendChild(cg);
+              stkBody.appendChild(card);
+            } else {
+              var row = document.createElement("div");
+              row.className = "stk-row";
+              var nm2 = document.createElement("span");
+              nm2.className = "sk-name"; nm2.textContent = it.name;
+              if (it.code) {
+                var cd = document.createElement("span");
+                cd.className = "sk-code"; cd.textContent = it.code;
+                nm2.appendChild(cd);
+              }
+              var pr2 = document.createElement("span");
+              pr2.className = "sk-price"; pr2.textContent = d ? d.pre + stkFmt(d.price, d.decP) + d.post : "―";
+              var cg2 = document.createElement("span");
+              cg2.className = "sk-chg " + dir; cg2.textContent = chgTxt;
+              var pc2 = document.createElement("span");
+              pc2.className = "sk-pct " + dir; pc2.textContent = pctTxt;
+              row.appendChild(nm2); row.appendChild(pr2); row.appendChild(cg2); row.appendChild(pc2);
+              stkBody.appendChild(row);
+            }
+          });
+        }
+        function syncStk() {
+          var active = stkChActive();
+          if (active && !stkOn) {
+            stkOn = true;
+            stkPage = 0;
+            ensureStkData();
+            renderStk();
+            scheduleStkPage();
+          } else if (!active && stkOn) {
+            stkOn = false;
+            if (stkTimer) { clearTimeout(stkTimer); stkTimer = null; }
+          }
+        }
+        function scheduleStkPage() {
+          if (stkTimer) { clearTimeout(stkTimer); stkTimer = null; }
+          if (!stkOn) return;
+          stkTimer = setTimeout(function () {
+            stkTimer = null;
+            if (!stkOn) return;
+            stkPage = (stkPage + 1) % STK_PAGES.length;
+            ensureStkData();
+            renderStk();
+            scheduleStkPage();
+          }, STK_PAGE_MS);
+        }
+
         /* ---------- d-data news list (青ボタン) ----------
            Inside d-data, pressing the blue button loads the news and
            lists every story loaded so far this session (the archive
-           built by fetchNews — both the general and the education /
+           built by fetchNews — the general, education / sports and
            sports line-ups, aired or not). ▲▼ move the selection
            (with the move sound), 決定 opens the selected story's
            detail — headline, body text, photo, source and date —
@@ -3162,9 +4293,10 @@
           setDNewsMode("list");
           if (!newsArchive.length) {
             /* nothing loaded yet (e.g. d-data opened before any news
-               channel was watched): load both line-ups now */
+               channel was watched): load all line-ups now */
             fetchNews("general");
             fetchNews("edu");
+            fetchNews("sports");
           } else {
             /* bodies were preloaded when the feeds arrived; make
                sure any archive story still missing one is queued
@@ -3397,9 +4529,85 @@
           dPanel.classList.remove("dquake");
         }
 
+        /* ---------- smart-TV home screen (最新型テレビ) ----------
+           Modern form only: opens by itself when the power-on
+           sequence finishes (like a real smart TV booting to its
+           home screen) and from the modern remote's ホーム button.
+           The tiles are shortcuts into the existing features —
+           live TV, the news (1ch) / sports (3ch) / weather (10ch)
+           channels, the EPG and d-data. (No settings tile: settings
+           open from the page-top 設定 button, as on the other TVs.)
+           While it is open the arrow keys move the highlight,
+           決定 launches the tile, 戻る (or ホーム again) closes it,
+           and channel / tuner / input / EPG / d-data buttons close
+           it and do their usual job (handled in doAction). */
+        var homeView = document.getElementById("homeView");
+        var homeClockEl = document.getElementById("homeClock");
+        var homeTiles = document.querySelectorAll(".home-tile");
+        var homeOpen = false;
+        var homeSel = 0;
+        /* taps on the home screen select/launch tiles — they must
+           not fall through to the screen's click handler (which
+           leaves fullscreen while it is active) */
+        if (homeView) homeView.addEventListener("click", function (e) { e.stopPropagation(); });
+        homeTiles.forEach(function (t, i) {
+          t.addEventListener("click", function () {
+            homeSel = i;
+            renderHomeSel();
+            launchHomeTile();
+          });
+        });
+        function renderHomeSel() {
+          homeTiles.forEach(function (t, i) { t.classList.toggle("sel", i === homeSel); });
+        }
+        function openHome() {
+          if (homeOpen || state.form !== "modern" || !state.power || booting) return;
+          if (input().id !== "tv" || state.dmode) return;
+          closeEpg();
+          homeOpen = true;
+          homeSel = 0;
+          renderHomeSel();
+          if (homeClockEl) homeClockEl.textContent = clockText();
+          homeView.classList.add("show");
+        }
+        function closeHome() {
+          if (!homeOpen) return;
+          homeOpen = false;
+          homeView.classList.remove("show");
+        }
+        function moveHomeSel(dir) {
+          var n = homeTiles.length;
+          if (!n) return;
+          var cols = 4, s = homeSel;
+          if (dir === "left") { if (s % cols !== 0) s -= 1; }
+          else if (dir === "right") { if (s % cols !== cols - 1 && s !== n - 1) s += 1; }
+          else if (dir === "up") { if (s - cols >= 0) s -= cols; }
+          else if (dir === "down") { if (s + cols <= n - 1) s += cols; }
+          if (s !== homeSel) { homeSel = s; renderHomeSel(); playDDataMoveSound(); }
+        }
+        /* jump straight to a terrestrial channel (used by the
+           home tiles): switch the tuner back to 地デジ first when
+           coming from BS/CS */
+        function gotoCh(n) {
+          if (state.tuner !== "tdt") state.tuner = "tdt";
+          setChannel(n);
+        }
+        function launchHomeTile() {
+          var t = homeTiles[homeSel];
+          if (!t) return;
+          var id = t.getAttribute("data-tile");
+          closeHome();
+          if (id === "tv") return;
+          if (id === "news") gotoCh(1);
+          else if (id === "sports") gotoCh(3);
+          else if (id === "weather") gotoCh(10);
+          else if (id === "epg") openEpg();
+          else if (id === "data") { if (input().id === "tv") setDataMode(true); }
+        }
+
         /* ---------- actions ---------- */
         function flashLed() {
-          [rled, mrled].forEach(function (el) {
+          [rled, mrled, xrled].forEach(function (el) {
             if (!el) return;
             el.classList.add("flash");
             setTimeout(function () { el.classList.remove("flash"); }, 130);
@@ -3409,25 +4617,49 @@
            "mobile" swaps in the big-button smartphone remote. Both
            remotes carry the same data-act buttons, so every function
            works identically in either style. */
+        /* The smartphone remote's stacked, full-viewport layout
+           (body.mremote-on) is built for the flat / CRT layout.
+           The modern form has its own slim remote and keeps the
+           side-by-side layout, so the class must never be applied
+           while modern is selected — otherwise the mremote-on rules
+           (100dvh height, overflow hidden, the stage width meant
+           for the stacked layout) push the TV and the modern remote
+           off-screen and clip them. The スマホ向け choice itself is
+           kept in state.remote and takes effect again as soon as
+           the form switches back to flat / CRT. */
+        function applyRemoteLayout() {
+          document.body.classList.toggle("mremote-on", state.remote === "mobile" && state.form !== "modern");
+        }
         function setRemoteStyle(style) {
           state.remote = style;
-          document.body.classList.toggle("mremote-on", style === "mobile");
+          applyRemoteLayout();
           document.querySelectorAll("[data-setremote]").forEach(function (b) {
             b.classList.toggle("sel", b.getAttribute("data-setremote") === style);
           });
         }
-        function setCrt(on) {
-          state.crt = on;
-          document.body.classList.toggle("crt", on);
+        /* TV form （テレビの種類）: "flat" = the 2015 thin TV,
+           "crt" = the 2000s CRT, "modern" = the latest smart TV.
+           state.crt stays as the CRT flag the broadcast logic
+           checks; modern behaves exactly like flat for everything
+           except the body skin, the remote and the home screen. */
+        function setTvForm(form) {
+          state.form = form;
+          state.crt = form === "crt";
+          document.body.classList.toggle("crt", state.crt);
+          document.body.classList.toggle("modern", form === "modern");
+          applyRemoteLayout();
           document.querySelectorAll("[data-setmode]").forEach(function (b) {
-            b.classList.toggle("sel", (b.getAttribute("data-setmode") === "crt") === on);
+            b.classList.toggle("sel", b.getAttribute("data-setmode") === form);
           });
+          if (form !== "modern") closeHome();
           cancelBoot();
           cancelBlackout(); stopCrtNoise();
-          if (on && state.dmode) setDataMode(false);
-          if (on && state.tuner !== "tdt") { state.tuner = "tdt"; state.inputIdx = 0; }
+          if (state.crt && state.dmode) setDataMode(false);
+          if (state.crt && state.tuner !== "tdt") { state.tuner = "tdt"; state.inputIdx = 0; }
           /* CRT mode has no HDMI: if an HDMI input was selected, fall back to TV */
-          if (on && input().id !== "tv" && input().id !== "video") state.inputIdx = 0;
+          if (state.crt && input().id !== "tv" && input().id !== "video") state.inputIdx = 0;
+          var mdl = document.querySelector(".bezel .model");
+          if (mdl) mdl.textContent = form === "modern" ? "XRJ-55K200" : "KDL-32K100";
           hideBanner(); hideCrtNum();
           renderPicture();
           if (state.power) showBanner();
@@ -3457,7 +4689,7 @@
              to the full-screen broadcast picture — silently: the d-data
              close sound does NOT play on a channel change */
           cancelBoot();
-          closeEpg();
+          closeEpg(); closeHome();
           if (state.dmode) setDataMode(false, true);
           state.inputIdx = 0;
           var len = group().channels.length;
@@ -3472,7 +4704,7 @@
         }
         function setTuner(t) {
           cancelBoot();
-          closeEpg();
+          closeEpg(); closeHome();
           if (state.dmode) setDataMode(false, true);
           state.tuner = t;
           state.inputIdx = 0;
@@ -3500,13 +4732,15 @@
                 bootTimer2 = setTimeout(function () {
                   booting = false;
                   renderPicture(); updateAudio();
+                  /* the modern TV boots to its home screen */
+                  if (state.form === "modern") openHome();
                 }, 3000);
               }, 5000);
             } else {
               state.power = false;
               led.classList.toggle("on", false);
               cancelBoot(); hideSponsor(); hideWxCorner();
-              closeEpg();
+              closeEpg(); closeHome();
               cancelBlackout(); stopCrtNoise();
               setDataMode(false, true);
               settingsEl.classList.remove("open");
@@ -3516,7 +4750,26 @@
             return;
           }
           if (!state.power) return;
+          /* while the smart-TV home screen is open, the remote
+             drives the home menu first: arrows move the highlight,
+             決定 launches, 戻る / ホーム close it, and the broadcast
+             buttons (channel, tuner, input, EPG, d-data) close it
+             and fall through to their usual action */
+          if (homeOpen) {
+            if (act === "arrow") { moveHomeSel(arg); return; }
+            if (act === "ok") { launchHomeTile(); return; }
+            if (act === "back" || act === "home") { closeHome(); return; }
+            if (act === "epg" || act === "data" || act === "input" || act === "tuner" || act === "bs" || act === "cs" ||
+                act === "num" || act === "ch+" || act === "ch-") closeHome();
+            else if (act !== "vol+" && act !== "vol-" && act !== "mute" && act !== "display") return;
+          }
           switch (act) {
+            case "home":
+              if (state.form === "modern" && !state.dmode) {
+                if (epgOpen) closeEpg();
+                if (homeOpen) closeHome(); else openHome();
+              }
+              break;
             case "num":
               if (arg >= 1 && arg <= group().channels.length) setChannel(arg);
               else toast("このチャンネルはありません");
@@ -3580,9 +4833,9 @@
                 /* d-data: 青 opens the news list (stories loaded so
                    far) with the cursor sound — the same sound as 決定;
                    pressed again in the list it re-loads the latest
-                   news from both line-ups */
+                   news from all line-ups */
                 if (dNewsMode === "") { openDNewsList(); playDDataCursorSound(); }
-                else if (dNewsMode === "list") { fetchNews("general"); fetchNews("edu"); renderDNewsList(); }
+                else if (dNewsMode === "list") { fetchNews("general"); fetchNews("edu"); fetchNews("sports"); renderDNewsList(); }
               } else if (state.dmode && arg === "red") {
                 /* d-data: 赤 opens the earthquake view (the latest
                    three quakes from P2P地震情報) with the cursor
@@ -3595,8 +4848,15 @@
               break;
             case "arrow":
               if (epgOpen) {
-                var pg = epgScroll.clientHeight * 0.85;
-                epgScroll.scrollBy({ top: (arg === "up" || arg === "left") ? -pg : pg, behavior: "smooth" });
+                if (arg === "left" || arg === "right") {
+                  /* ◀▶ slides the channel-column window one channel
+                     per press (see EPG_CH_WIN), so the guide stays
+                     readable as more channels are listed */
+                  shiftEpgCh(arg === "right" ? 1 : -1);
+                } else {
+                  var pg = epgScroll.clientHeight * 0.85;
+                  epgScroll.scrollBy({ top: arg === "up" ? -pg : pg, behavior: "smooth" });
+                }
               } else if (dNewsMode === "list" && (arg === "up" || arg === "down")) {
                 moveDNewsSel(arg === "up" ? -1 : 1);
                 playDDataMoveSound();
@@ -3649,6 +4909,7 @@
         }
         document.getElementById("remote").addEventListener("click", onRemoteClick);
         document.getElementById("mremote").addEventListener("click", onRemoteClick);
+        document.getElementById("xremote").addEventListener("click", onRemoteClick);
         document.querySelectorAll("[data-tvk]").forEach(function (b) {
           b.addEventListener("click", function () {
             var k = b.getAttribute("data-tvk");
@@ -3658,6 +4919,15 @@
         });
         window.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && fsActive()) { exitFullscreen(); return; }
+          /* while the smart-TV home screen is open, the keyboard
+             arrows and Enter drive the home menu */
+          if (homeOpen) {
+            if (e.key === "ArrowUp") { doAction("arrow", "up"); return; }
+            if (e.key === "ArrowDown") { doAction("arrow", "down"); return; }
+            if (e.key === "ArrowLeft") { doAction("arrow", "left"); return; }
+            if (e.key === "ArrowRight") { doAction("arrow", "right"); return; }
+            if (e.key === "Enter") { doAction("ok"); return; }
+          }
           /* while d-data is open (weather page, news list/detail or
              the earthquake view), the keyboard arrows and Enter drive
              d-data instead of channel/volume — on the weather page
@@ -3680,7 +4950,7 @@
         });
 
         document.querySelectorAll("[data-setmode]").forEach(function (b) {
-          b.addEventListener("click", function () { setCrt(b.getAttribute("data-setmode") === "crt"); });
+          b.addEventListener("click", function () { setTvForm(b.getAttribute("data-setmode")); });
         });
         document.querySelectorAll("[data-setremote]").forEach(function (b) {
           b.addEventListener("click", function () { setRemoteStyle(b.getAttribute("data-setremote")); });
