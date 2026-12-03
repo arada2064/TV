@@ -143,8 +143,10 @@
       }
       /* channel UI is at the top-right; the clock+weather is at the top-left.
          Only the layering differs: the channel UI is frontmost and the
-         clock+weather is rearmost (see the z-index values) */
-      .picture.crtnum-on .wx-widget { display: none; }
+         clock+weather is rearmost (see the z-index values). They sit in
+         opposite corners, so both stay on screen together — in CRT mode
+         the dot-matrix channel number (also top-right, frontmost) likewise
+         does NOT hide the clock+weather while it is shown. */
       /* CRT mode channel display: number only, big green dot font, top-right.
          Also a channel display, so it shares the frontmost layer */
       .osd-crtnum {
@@ -195,6 +197,10 @@
         box-shadow: 0 2px 10px rgba(0,0,0,.10);
         padding: 1.2cqw 1.6cqw; display: flex; flex-direction: column; gap: .8cqw;
         overflow: hidden;
+        /* the panel itself takes pointer input (the .ddata wrapper stays
+           pointer-events:none) so the weather page inside it can be
+           scrolled with the mouse wheel and by touch drag */
+        pointer-events: auto;
       }
       .d-head {
         display: flex; align-items: center; gap: 1.2cqw;
@@ -223,6 +229,7 @@
       .d-guide { display: flex; align-items: center; gap: .8cqw; margin-bottom: .5cqw; font-weight: 700; color: #3c434c; }
       .d-key { display: inline-block; border-radius: 3px; padding: 0 .9cqw; line-height: 1.5; color: #fff; font-weight: 900; }
       .d-key-blue { background: #1c63c4; }
+      .d-key-red { background: #d23c2e; }
       .d-note {
         position: absolute; left: 3.5%; top: 50%; width: 40%;
         font-size: 2.2cqw; color: #6a7178; line-height: 1.6;
@@ -267,6 +274,45 @@
       .d-nd-photo.has { display: block; }
       .d-nd-photo img { width: 100%; height: 20cqw; object-fit: cover; display: block; }
       .d-nd-body { margin-top: 1cqw; font-size: 2.25cqw; line-height: 1.75; color: #3c4654; white-space: pre-wrap; }
+      /* ---------- d-data earthquake info (赤ボタン / P2P地震情報) ----------
+         The weather view carries a compact 最新3件 section under the
+         weather list (inside the scrollable .d-wx-wrap); the red
+         button opens the dedicated .d-quake view with the same three
+         quakes in larger rows. Each entry shows the maximum seismic
+         intensity (badge), the hypocenter name, the magnitude and
+         the depth, plus the time the quake struck. */
+      /* the weather page is ONE scrollable page: 各地の天気 first, then
+         最近の地震情報 below it, then the guide footer — whatever does
+         not fit in the panel is reached by scrolling inside the page
+         (mouse wheel / touch drag / remote ▲▼). Children never shrink,
+         so tall content overflows into the scroll range instead of
+         being clipped. */
+      .d-wx-wrap { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: .8cqw; touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-right: .4cqw; }
+      .d-wx-wrap > * { flex: 0 0 auto; }
+      .d-wx-wrap .d-foot { margin-top: .4cqw; }
+      /* every scrollable area inside d-data gets the same treatment:
+         touch scrolling works and a thin scrollbar shows there is
+         more below */
+      .d-wx-wrap, .d-news-list, .d-eq-list, .d-nd-scroll { scrollbar-width: thin; scrollbar-color: #aeb8c4 transparent; }
+      .d-news-list, .d-eq-list, .d-nd-scroll { touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+      .d-wx-wrap::-webkit-scrollbar, .d-news-list::-webkit-scrollbar, .d-eq-list::-webkit-scrollbar, .d-nd-scroll::-webkit-scrollbar { width: 6px; }
+      .d-wx-wrap::-webkit-scrollbar-thumb, .d-news-list::-webkit-scrollbar-thumb, .d-eq-list::-webkit-scrollbar-thumb, .d-nd-scroll::-webkit-scrollbar-thumb { background: #aeb8c4; border-radius: 3px; }
+      .d-wx-wrap::-webkit-scrollbar-track, .d-news-list::-webkit-scrollbar-track, .d-eq-list::-webkit-scrollbar-track, .d-nd-scroll::-webkit-scrollbar-track { background: transparent; }
+      .d-quake { display: none; flex: 1 1 auto; flex-direction: column; gap: .8cqw; min-height: 0; }
+      .d-panel.dquake .d-quake { display: flex; }
+      .d-panel.dquake .d-wx-sec, .d-panel.dquake .d-foot { display: none; }
+      .d-eq-list { flex: 1 1 auto; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: .6cqw; }
+      .d-eq-row { display: flex; align-items: center; gap: 1.2cqw; background: #f2f5f8; border-radius: 4px; padding: 1cqw 1.2cqw; }
+      .d-eq-badge { flex: 0 0 auto; min-width: 4.8cqw; text-align: center; color: #fff; font-weight: 900; font-size: 2.6cqw; border-radius: 4px; padding: .4cqw .6cqw; font-variant-numeric: tabular-nums; }
+      .d-eq-main { flex: 1 1 auto; min-width: 0; }
+      .d-eq-name { font-size: 2.5cqw; font-weight: 900; color: #20242a; line-height: 1.35; }
+      .d-eq-meta { font-size: 2cqw; color: #3c434c; font-weight: 700; margin-top: .25cqw; font-variant-numeric: tabular-nums; }
+      .d-eq-mini { display: flex; flex-direction: column; gap: .5cqw; }
+      .d-eq-mini-row { display: flex; align-items: center; gap: .9cqw; background: #f2f5f8; border-radius: 4px; padding: .5cqw .9cqw; font-size: 1.85cqw; white-space: nowrap; }
+      .d-eq-mini-row .d-eq-badge { min-width: 3.6cqw; font-size: 1.9cqw; padding: .2cqw .4cqw; }
+      .d-eq-mini-row .en { font-weight: 900; color: #20242a; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .d-eq-mini-row .em { color: #3c434c; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .d-eq-msg { font-size: 2cqw; color: #7a828c; font-weight: 700; padding: .4cqw; }
       /* weather widget on the broadcast screen: top-left, same row as the
          channel UI at the top-right. Rearmost layer: when it overlaps any
          other display, the clock+weather sits behind all of them */
@@ -978,8 +1024,13 @@
                   <span class="d-date" id="dDate">--月--日（-）</span>
                   <span class="d-clock" id="dClock">--:--</span>
                 </div>
-                <div class="d-sec-title d-wx-sec">各地の天気</div>
-                <div class="d-wx-list d-wx-sec" id="dWxList"></div>
+                <div class="d-wx-wrap d-wx-sec" id="dWxWrap">
+                  <div class="d-sec-title">各地の天気</div>
+                  <div class="d-wx-list" id="dWxList"></div>
+                  <div class="d-sec-title">最近の地震情報</div>
+                  <div class="d-eq-mini" id="dEqMini"></div>
+                  <div class="d-foot"><div class="d-guide">▲▼／画面を上下に動かしてスクロールできます（地震情報の下にも続きがあります）</div><div class="d-guide"><span class="d-key d-key-blue">青</span>：ニュース（これまでに読み込んだニュースの一覧が開きます）</div><div class="d-guide"><span class="d-key d-key-red">赤</span>：地震情報（最近の地震3件が開きます）</div>天気は Open-Meteo より取得しています。気温は現在の気温と今日の最高／最低気温、降水確率は今日の値です。地震情報は P2P地震情報より取得しています。</div>
+                </div>
                 <div class="d-news" id="dNews">
                   <div class="d-sec-title">ニュース一覧 <span class="d-news-count" id="dNewsCount"></span></div>
                   <div class="d-news-list" id="dNewsList"></div>
@@ -995,7 +1046,11 @@
                   </div>
                   <div class="d-news-hint">▲▼でスクロール／戻るで一覧に戻ります</div>
                 </div>
-                <div class="d-foot"><div class="d-guide"><span class="d-key d-key-blue">青</span>：ニュース（これまでに読み込んだニュースの一覧が開きます）</div>天気は Open-Meteo より取得しています。気温は現在の気温と今日の最高／最低気温、降水確率は今日の値です。</div>
+                <div class="d-quake" id="dQuake">
+                  <div class="d-sec-title">地震情報 <span class="d-news-count" id="dEqCount"></span></div>
+                  <div class="d-eq-list" id="dEqList"></div>
+                  <div class="d-news-hint">▲▼でスクロール／戻るで天気に戻ります（赤ボタンで最新の地震情報を読み直します）</div>
+                </div>
               </div>
               <div class="d-note"><b>データ放送</b><br />放送画面は左上に縮小表示されています。「戻る」ボタンで全画面に戻ります。</div>
             </div>
@@ -3080,6 +3135,11 @@
            Stories whose feeds carry no body text fetch it here too,
            via the same enrichment used by the broadcast news. */
         var dPanel = document.getElementById("dPanel");
+        var dWxWrap = document.getElementById("dWxWrap");
+        /* taps on the panel are for scrolling it — they must not fall
+           through to the screen's click handler (which leaves
+           fullscreen while it is active) */
+        if (dPanel) dPanel.addEventListener("click", function (e) { e.stopPropagation(); });
         var dNewsListEl = document.getElementById("dNewsList");
         var dNewsCountEl = document.getElementById("dNewsCount");
         var dNdScroll = document.getElementById("dNdScroll");
@@ -3098,6 +3158,7 @@
           dPanel.classList.toggle("dnews-detail", m === "detail");
         }
         function openDNewsList() {
+          closeDEq();
           setDNewsMode("list");
           if (!newsArchive.length) {
             /* nothing loaded yet (e.g. d-data opened before any news
@@ -3187,6 +3248,155 @@
           dNdScroll.scrollTop = st;
         }
 
+        /* ---------- d-data earthquake info (赤ボタン / P2P地震情報) ----------
+           Recent earthquakes come from the P2P地震情報 API
+           (api.p2pquake.net, free, no key, CORS-open): history code
+           551 is the JMA earthquake information feed. The latest
+           three distinct quakes are kept — the same quake can be
+           reported several times (速報 then 詳細), so entries are
+           de-duplicated by origin time + hypocenter name. They are
+           shown two ways inside d-data: a compact section under the
+           weather list in the weather view, and a dedicated view
+           opened with the red button (戻る returns to the weather
+           view, with the d-data start sound — the same back-step
+           sound as the news views). Each entry shows the maximum
+           seismic intensity, the hypocenter name, the magnitude,
+           the depth, and the time the quake struck. */
+        var dEqMiniEl = document.getElementById("dEqMini");
+        var dEqListEl = document.getElementById("dEqList");
+        var dEqCountEl = document.getElementById("dEqCount");
+        var dEqOpen = false;
+        var eqData = [], eqState = "loading", eqFetchedAt = 0, eqLoading = false;
+        function eqScaleInfo(s) {
+          switch (s) {
+            case 10: return { t: "1", c: "#7a828c" };
+            case 20: return { t: "2", c: "#2273c4" };
+            case 30: return { t: "3", c: "#1f9d63" };
+            case 40: return { t: "4", c: "#d9a400" };
+            case 45: return { t: "5弱", c: "#e07b1f" };
+            case 50: return { t: "5強", c: "#e05a1f" };
+            case 55: return { t: "6弱", c: "#d23c2e" };
+            case 60: return { t: "6強", c: "#b3271e" };
+            case 70: return { t: "7", c: "#8e44ad" };
+            default: return { t: "不明", c: "#7a828c" };
+          }
+        }
+        function eqTimeText(t) {
+          /* "2026/12/03 18:59:00" → "12月3日 18:59" */
+          var m = /^(\d{4})\/(\d{1,2})\/(\d{1,2}) (\d{1,2}:\d{2})/.exec(t || "");
+          if (!m) return "";
+          return parseInt(m[2], 10) + "月" + parseInt(m[3], 10) + "日 " + m[4];
+        }
+        function eqMagText(v) {
+          return (v === null || v === undefined || isNaN(v) || v < 0) ? "M―" : "M" + Number(v).toFixed(1);
+        }
+        function eqDepthText(v) {
+          if (v === null || v === undefined || isNaN(v) || v < 0) return "深さ不明";
+          if (v === 0) return "深さごく浅い";
+          return "深さ" + v + "km";
+        }
+        function fetchQuakes() {
+          if (eqLoading) return;
+          eqLoading = true;
+          if (eqState !== "ok") { eqState = "loading"; renderEq(); }
+          fetch("https://api.p2pquake.net/v2/history?codes=551&limit=10").then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          }).then(function (arr) {
+            var seen = {}, out = [];
+            (Array.isArray(arr) ? arr : []).forEach(function (it) {
+              if (!it || !it.earthquake || !it.earthquake.hypocenter) return;
+              var key = it.earthquake.time + "|" + it.earthquake.hypocenter.name;
+              if (seen[key]) return;
+              seen[key] = 1;
+              out.push(it.earthquake);
+            });
+            eqData = out.slice(0, 3);
+            eqState = "ok"; eqFetchedAt = Date.now(); eqLoading = false;
+            renderEq();
+          }).catch(function () {
+            eqState = "err"; eqLoading = false;
+            renderEq();
+          });
+        }
+        function eqBadge(scale) {
+          var info = eqScaleInfo(scale);
+          var b = document.createElement("span");
+          b.className = "d-eq-badge";
+          b.style.background = info.c;
+          b.textContent = info.t;
+          return b;
+        }
+        function renderEq() {
+          [dEqMiniEl, dEqListEl].forEach(function (box, bi) {
+            if (!box) return;
+            box.innerHTML = "";
+            if (eqState === "loading") {
+              var ld = document.createElement("div");
+              ld.className = "d-eq-msg";
+              ld.textContent = "地震情報を受信中…";
+              box.appendChild(ld);
+              return;
+            }
+            if (eqState === "err") {
+              var er = document.createElement("div");
+              er.className = "d-eq-msg";
+              er.textContent = bi === 0 ? "地震情報を受信できませんでした" : "地震情報を受信できませんでした。時間をおいて赤ボタンでもう一度読み込めます。";
+              box.appendChild(er);
+              return;
+            }
+            if (!eqData.length) {
+              var no = document.createElement("div");
+              no.className = "d-eq-msg";
+              no.textContent = "最近の地震情報はありません";
+              box.appendChild(no);
+              return;
+            }
+            eqData.forEach(function (q) {
+              var hc = q.hypocenter || {};
+              if (bi === 0) {
+                var row = document.createElement("div");
+                row.className = "d-eq-mini-row";
+                row.appendChild(eqBadge(q.maxScale));
+                var en = document.createElement("span");
+                en.className = "en"; en.textContent = hc.name || "震源不明";
+                var em = document.createElement("span");
+                em.className = "em";
+                em.textContent = eqMagText(hc.magnitude) + "　" + eqDepthText(hc.depth) + "　" + eqTimeText(q.time);
+                row.appendChild(en); row.appendChild(em);
+                box.appendChild(row);
+              } else {
+                var row2 = document.createElement("div");
+                row2.className = "d-eq-row";
+                row2.appendChild(eqBadge(q.maxScale));
+                var main = document.createElement("div");
+                main.className = "d-eq-main";
+                var nm = document.createElement("div");
+                nm.className = "d-eq-name"; nm.textContent = hc.name || "震源不明";
+                var mt = document.createElement("div");
+                mt.className = "d-eq-meta";
+                mt.textContent = eqTimeText(q.time) + "発生　最大震度" + eqScaleInfo(q.maxScale).t + "　" + eqMagText(hc.magnitude) + "　" + eqDepthText(hc.depth);
+                main.appendChild(nm); main.appendChild(mt);
+                row2.appendChild(main);
+                box.appendChild(row2);
+              }
+            });
+          });
+          if (dEqCountEl) dEqCountEl.textContent = eqState === "ok" && eqData.length ? "最新" + eqData.length + "件" : "";
+        }
+        function openDEq() {
+          closeDNews();
+          dEqOpen = true;
+          dPanel.classList.add("dquake");
+          if (eqState === "err" || Date.now() - eqFetchedAt > 300000) fetchQuakes();
+          renderEq();
+        }
+        function closeDEq() {
+          if (!dEqOpen) return;
+          dEqOpen = false;
+          dPanel.classList.remove("dquake");
+        }
+
         /* ---------- actions ---------- */
         function flashLed() {
           [rled, mrled].forEach(function (el) {
@@ -3224,7 +3434,7 @@
         }
         function setDataMode(on, silentClose) {
           if (on) closeEpg();
-          if (!on) closeDNews();
+          if (!on) { closeDNews(); closeDEq(); }
           var wasOn = state.dmode;
           state.dmode = on;
           screenEl.classList.toggle("dmode", on);
@@ -3235,7 +3445,11 @@
           else if (wasOn && !silentClose) playDDataStartSound();
           if (on) {
             tickClock();
+            /* the weather page always opens at the top; the earthquake
+               section below the weather is reached by scrolling */
+            if (dWxWrap) dWxWrap.scrollTop = 0;
             if (wxState === "err" || Date.now() - wxFetchedAt > 600000) fetchWx();
+            if (eqState === "err" || Date.now() - eqFetchedAt > 300000) fetchQuakes();
           }
         }
         function setChannel(n) {
@@ -3336,9 +3550,15 @@
               break;
             case "settings": /* リモコンの設定ボタンは無効（設定はページ上部のボタンから開きます） */ break;
             case "back":
+              /* stepping back inside d-data (quake view → weather,
+                 news detail → list, news list → weather) plays the
+                 d-data start sound as the back sound, so the press
+                 is always answered audibly as well as visually;
+                 leaving d-data altogether plays it via setDataMode */
               if (epgOpen) closeEpg();
-              else if (dNewsMode === "detail") setDNewsMode("list");
-              else if (dNewsMode === "list") closeDNews();
+              else if (dEqOpen) { closeDEq(); playDDataStartSound(); }
+              else if (dNewsMode === "detail") { setDNewsMode("list"); playDDataStartSound(); }
+              else if (dNewsMode === "list") { closeDNews(); playDDataStartSound(); }
               else if (settingsEl.classList.contains("open")) settingsEl.classList.remove("open");
               else if (state.dmode) setDataMode(false);
               break;
@@ -3363,6 +3583,14 @@
                    news from both line-ups */
                 if (dNewsMode === "") { openDNewsList(); playDDataCursorSound(); }
                 else if (dNewsMode === "list") { fetchNews("general"); fetchNews("edu"); renderDNewsList(); }
+              } else if (state.dmode && arg === "red") {
+                /* d-data: 赤 opens the earthquake view (the latest
+                   three quakes from P2P地震情報) with the cursor
+                   sound — the same sound as 青; pressed again while
+                   the quake view is open it re-loads the latest
+                   information */
+                if (dEqOpen) fetchQuakes();
+                else if (dNewsMode === "") { openDEq(); playDDataCursorSound(); }
               } else if (!state.dmode) toast("データ放送は「d」ボタンで表示します");
               break;
             case "arrow":
@@ -3374,6 +3602,19 @@
                 playDDataMoveSound();
               } else if (dNewsMode === "detail" && (arg === "up" || arg === "down")) {
                 dNdScroll.scrollBy({ top: arg === "up" ? -140 : 140, behavior: "smooth" });
+                playDDataMoveSound();
+              } else if (state.dmode && dEqOpen && (arg === "up" || arg === "down")) {
+                /* earthquake view (赤ボタン): ▲▼ scroll the list */
+                var eqPg = Math.max(90, dEqListEl.clientHeight * 0.6);
+                dEqListEl.scrollBy({ top: arg === "up" ? -eqPg : eqPg, behavior: "smooth" });
+                playDDataMoveSound();
+              } else if (state.dmode && dNewsMode === "" && (arg === "up" || arg === "down")) {
+                /* weather page: ▲▼ scroll the whole page — the weather
+                   list first, then the earthquake section below it —
+                   so everything on the page can be read even when it
+                   does not fit in the panel at once */
+                var wxPg = Math.max(90, dWxWrap.clientHeight * 0.6);
+                dWxWrap.scrollBy({ top: arg === "up" ? -wxPg : wxPg, behavior: "smooth" });
                 playDDataMoveSound();
               }
               break;
@@ -3417,9 +3658,11 @@
         });
         window.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && fsActive()) { exitFullscreen(); return; }
-          /* while the d-data news list/detail is open, the keyboard
-             arrows and Enter drive it instead of channel/volume */
-          if (dNewsMode) {
+          /* while d-data is open (weather page, news list/detail or
+             the earthquake view), the keyboard arrows and Enter drive
+             d-data instead of channel/volume — on the weather page
+             ▲▼ scroll the page */
+          if (state.dmode || dNewsMode) {
             if (e.key === "ArrowUp") { doAction("arrow", "up"); return; }
             if (e.key === "ArrowDown") { doAction("arrow", "down"); return; }
             if (e.key === "Enter") { doAction("ok"); return; }
@@ -3494,6 +3737,7 @@
         });
         renderWx();
         fetchWx();
+        fetchQuakes();
         /* preload the news feeds + all article bodies in the
            background from page load, so opening a news channel (or
            the d-data news list) does not have to wait for body
