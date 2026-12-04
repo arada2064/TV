@@ -584,6 +584,79 @@
       .stk .flat { color: #b9c6d8; }
       .stk-msg { font-size: 3cqw; font-weight: 700; text-align: center; margin: auto; }
       .stk-foot { flex: 0 0 auto; margin-top: .5cqw; display: flex; align-items: center; gap: 2cqw; font-size: 1.85cqw; font-weight: 500; color: #bcd6f7; letter-spacing: .05em; white-space: nowrap; }
+      /* ---------- earthquake channel (地デジ5ch 地震チャンネル) ----------
+         A full-screen earthquake-only channel built like the stock
+         channel: 最新の地震 (newest quake, large) / 各地の震度 (the
+         areas that felt it) / 最近の地震 (recent list) pages rotate
+         every 12 seconds, fed by the P2P地震情報 history that
+         d-data already fetches (気象庁発表). Intensity badges take
+         the JMA colours from eqScaleInfo. */
+      .eqch { position: absolute; inset: 0; z-index: 1; display: none; flex-direction: column; background: linear-gradient(180deg, #2b2320, #17110e); color: #fff; padding: 1.2cqw 2.6cqw 1cqw; overflow: hidden; }
+      .eqch .wxc-head { padding-left: 46cqw; padding-bottom: .5cqw; }
+      .picture.eqch-on .eqch { display: flex; }
+      .picture.eqch-on canvas { display: none; }
+      .eqch-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: .5cqw; min-height: 0; padding-top: .6cqw; }
+      .eqch-badge { flex: 0 0 auto; min-width: 5.4cqw; text-align: center; color: #fff; font-weight: 900; font-size: 2.9cqw; border-radius: .5cqw; padding: .45cqw .7cqw; font-variant-numeric: tabular-nums; line-height: 1.15; }
+      .eqch-badge.big { min-width: 13cqw; font-size: 7.5cqw; padding: 1.2cqw 1.6cqw; border-radius: 1cqw; }
+      .eqch-badge.sm { min-width: 4.2cqw; font-size: 2.1cqw; padding: .3cqw .5cqw; }
+      .eqch-latest { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 1.6cqw; min-height: 0; }
+      .eqch-latest-top { display: flex; align-items: center; gap: 2.6cqw; }
+      .eqch-latest-names { display: flex; flex-direction: column; gap: .5cqw; min-width: 0; }
+      .eqch-latest-name { font-size: 6.2cqw; font-weight: 900; letter-spacing: .03em; line-height: 1.15; }
+      .eqch-latest-scale { font-size: 3.4cqw; font-weight: 900; color: #ffd9a8; }
+      .eqch-latest-meta { font-size: 3.1cqw; font-weight: 700; color: #e8ded6; font-variant-numeric: tabular-nums; }
+      .eqch-tsunami { align-self: flex-start; font-size: 2.6cqw; font-weight: 900; color: #ffe9b0; background: rgba(255, 190, 60, .16); border: 1px solid rgba(255, 190, 60, .55); border-radius: .6cqw; padding: .6cqw 1.4cqw; }
+      .eqch-areas-head { flex: 0 0 auto; font-size: 2.5cqw; font-weight: 900; color: #e8ded6; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+      .eqch-areas { flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: .7cqw; align-content: start; min-height: 0; overflow: hidden; }
+      .eqch-area { display: flex; align-items: center; gap: .9cqw; background: rgba(255,255,255,.06); border-radius: .6cqw; padding: .55cqw 1cqw; min-width: 0; }
+      .eqch-area .ea-name { font-size: 2cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      /* recent-quake list page: the ten rows share the body
+         height equally, so the type is sized to fit inside one
+         row — name + meta at these sizes and line-heights total
+         ~4.2cqw against a ~4.3cqw row on the 16:9 picture (the
+         4:3 CRT picture has far more room). overflow:hidden on
+         the row keeps any residual spill inside its own row
+         instead of printing over the neighbouring rows */
+      .eqch-list { flex: 1 1 auto; display: flex; flex-direction: column; gap: .35cqw; min-height: 0; }
+      .eqch-row { flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 1.4cqw; background: rgba(255,255,255,.05); border-radius: .6cqw; padding: .2cqw 1.4cqw; overflow: hidden; }
+      .eqch-row-main { flex: 1 1 auto; min-width: 0; }
+      .eqch-row-name { font-size: 1.95cqw; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .eqch-row-meta { font-size: 1.62cqw; font-weight: 700; color: #cfc4ba; margin-top: .08cqw; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .eqch-msg { font-size: 3cqw; font-weight: 700; text-align: center; margin: auto; }
+      .eqch-foot { flex: 0 0 auto; margin-top: .5cqw; display: flex; align-items: center; gap: 2cqw; font-size: 1.85cqw; font-weight: 500; color: #cfc4ba; letter-spacing: .05em; white-space: nowrap; }
+      /* earthquake map page (震度分布マップ): the map of the
+         featured quake as it was when it struck — a Japan map
+         composited from the same GSI pale tiles as the weather
+         channel's rain radar (zoom 6, x 54–57 × y 22–27), with
+         the hypocenter marked × and one dot per prefecture that
+         felt it, coloured and sized by the strongest intensity
+         observed in that prefecture, plus that quake's details
+         and a scale legend beside the map */
+      .eqch-map-wrap { flex: 1 1 auto; display: flex; gap: 2cqw; min-height: 0; }
+      /* the map keeps the tile window's own 4:6 shape exactly:
+         no max-width clamp (a clamped width with height:100%
+         would stretch the window and put every mark in the
+         wrong place). Tiles sit in min-0 cell divs with the img
+         absolutely positioned, like the weather radar's map —
+         a bare img as a grid item cannot shrink below its
+         intrinsic 256px, which blew the grid up to six 256px
+         rows and shoved the tiles out of alignment with the
+         marks layer */
+      .eqch-map { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 4 / 6; background: #e8eef4; border-radius: .6cqw; overflow: hidden; }
+      .eqch-map-tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); }
+      .eqch-map-cell { position: relative; min-width: 0; min-height: 0; }
+      .eqch-map-cell img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .eqch-map-marks { position: absolute; inset: 0; }
+      .eqch-epi { position: absolute; transform: translate(-50%, -50%); font-size: 5.2cqw; font-weight: 900; line-height: 1; color: #e60012; text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff; z-index: 4; pointer-events: none; }
+      .eqch-dot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(255,255,255,.95); color: #fff; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,.5); z-index: 2; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+      .eqch-map-side { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1.1cqw; min-height: 0; }
+      .eqch-map-top { flex: 0 0 auto; display: flex; align-items: center; gap: 1.8cqw; }
+      .eqch-map-name { font-size: 4.4cqw; font-weight: 900; line-height: 1.2; letter-spacing: .02em; }
+      .eqch-map-meta { flex: 0 0 auto; font-size: 2.6cqw; font-weight: 700; color: #e8ded6; font-variant-numeric: tabular-nums; line-height: 1.5; }
+      .eqch-map-note { flex: 0 0 auto; font-size: 1.95cqw; font-weight: 700; color: #cfc4ba; line-height: 1.45; }
+      .eqch-legend { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: .7cqw 1.4cqw; align-items: center; }
+      .eqch-legend .lg-item { display: flex; align-items: center; gap: .5cqw; font-size: 1.9cqw; font-weight: 700; color: #e8ded6; white-space: nowrap; }
+      .eqch-legend .lg-dot { width: 2.1cqw; height: 2.1cqw; min-width: 11px; min-height: 11px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); display: inline-block; flex: 0 0 auto; }
       /* ---------- program guide (番組表): 地デジ-style grid like a real
          TV guide — channel columns across the top, hours down the left.
          For now only 総合テレビ / 教育テレビ are listed and every
@@ -749,6 +822,34 @@
       .xremote .cross { width: 128px; }
       .xremote .cross .rbtn { border-radius: 10px; }
       .xremote .cross .ok { border-radius: 50%; }
+      /* ---------- modern smartphone remote (最新型×スマホ向け) ----------
+         The smartphone remote for the modern form: the modern
+         stick remote's button set (電源 / ホーム, tuners, rockers
+         as steppers, cross, d-data, colours) rebuilt with the
+         smartphone remote's big touch targets and dark modern
+         styling. It takes the stick remote's place only while
+         the form is 最新型 AND リモコンの形 is スマホ向け
+         (body.xm-on); the flat / CRT smartphone remote above is
+         a separate element and is never shown in modern form. */
+      .xmremote { display: none; }
+      body.xm-on .xremote { display: none; }
+      body.xm-on .xmremote { display: block; }
+      .xmremote {
+        width: min(560px, 98vw);
+        background: linear-gradient(180deg, #2e3036, #121316);
+        border-radius: 24px;
+        padding: 10px 12px 8px;
+        box-shadow: 0 18px 38px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 6px rgba(0,0,0,.6);
+        color: var(--btn-ink);
+        position: relative;
+      }
+      .xmremote .mbtn { border-radius: 999px; }
+      .xmremote .d-btn { background: linear-gradient(180deg, #2f7fe0, #1c63c4); min-height: 2.6rem; font-size: 15px; border-radius: 999px; }
+      .xmremote .cbtn { min-height: 2.35rem; font-size: 14px; border-radius: 999px; }
+      .xmremote .c-blue { background: linear-gradient(180deg, #3a8dde, #2273c4); }
+      .xmremote .c-red { background: linear-gradient(180deg, #e0524a, #c2332b); }
+      .xmremote .c-green { background: linear-gradient(180deg, #4cb050, #35963c); }
+      .xmremote .c-yellow { background: linear-gradient(180deg, #f2c531, #dfae12); color: #4a3a00; text-shadow: none; }
       /* ---------- page-top bar (設定ボタン) ---------- */
       .page-bar { max-width: 1020px; margin: 0 auto; padding: 10px clamp(8px, 2vw, 18px) 0; display: flex; justify-content: flex-end; gap: 8px; }
       /* ---------- fullscreen (画面だけ表示) ----------
@@ -1013,6 +1114,49 @@
       body.mremote-on .mremote .m-cross .ok { aspect-ratio: auto; }
       body.mremote-on .mremote .r-foot { flex: 0 0 auto; }
       body.mremote-on .hint { display: none; }
+      /* ---------- modern smartphone remote: one-screen layout ----------
+         The same stacked, no-scroll fit as the smartphone remote
+         above, for the modern form: the page is exactly the
+         viewport height, the TV keeps its 16:9 picture (the
+         modern set is always 16:9, so the stage width formula
+         uses 16/9 only), and the modern smartphone remote fills
+         the height that is left, its sections sharing that
+         height out between themselves. body.modern's side-by-side
+         rules never apply here because the class is xm-on, not
+         mremote-on. */
+      body.xm-on { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+      body.xm-on .page-bar { flex: 0 0 auto; padding-top: 6px; }
+      body.xm-on main {
+        flex: 1 1 auto; min-height: 0; width: 100%;
+        padding-top: 6px; padding-bottom: 6px; gap: 6px;
+        flex-direction: column; align-items: center;
+      }
+      body.xm-on .stage { flex: 0 0 auto; margin: 0 auto; width: min(100%, max(230px, calc((100dvh - 350px) * 16 / 9))); }
+      body.xm-on .tv { width: 100%; }
+      body.xm-on .stand { display: none; }
+      body.xm-on .remote-wrap { flex: 1 1 auto; min-height: 0; width: 100%; }
+      body.xm-on .xmremote {
+        display: flex; flex-direction: column;
+        flex: 1 1 auto; min-height: 0; max-height: 620px;
+        margin: 0 auto;
+        padding-top: 8px; padding-bottom: 6px;
+      }
+      body.xm-on .xmremote .m-sec { flex: 1 1 0; min-height: 0; margin-bottom: 5px; }
+      body.xm-on .xmremote .m-stack { display: flex; flex-direction: column; flex: 2 1 0; }
+      body.xm-on .xmremote .m-cross-sec { flex: 2.7 1 0; }
+      body.xm-on .xmremote .m-step { flex: 1 1 0; min-height: 0; margin-bottom: 5px; }
+      body.xm-on .xmremote .m-step:last-child { margin-bottom: 0; }
+      body.xm-on .xmremote .mbtn { min-height: 0; padding-top: 3px; padding-bottom: 3px; }
+      body.xm-on .xmremote .d-btn { min-height: 0; height: 100%; }
+      body.xm-on .xmremote .cbtn { min-height: 0; }
+      body.xm-on .xmremote .m-cross {
+        flex: 1 1 auto; min-height: 0; align-self: center;
+        grid-template-rows: repeat(3, 1fr); margin-top: 0;
+      }
+      body.xm-on .xmremote .m-cross .mbtn { min-height: 0; }
+      body.xm-on .xmremote .m-cross .ok { aspect-ratio: auto; }
+      body.xm-on .xmremote .r-foot { flex: 0 0 auto; }
+      body.xm-on .hint { display: none; }
       /* ---------- settings overlay ---------- */
       .settings {
         position: absolute; inset: 0; z-index: 9; display: none;
@@ -1171,6 +1315,17 @@
                   <span class="wxch-dots" id="stkDots"></span>
                 </div>
               </div>
+              <div class="eqch" id="eqChView" aria-hidden="true">
+                <div class="wxc-head">
+                  <span class="wxc-title">地震情報</span>
+                  <span class="wxc-sub" id="eqChSub">最新の地震</span>
+                </div>
+                <div class="eqch-body" id="eqChBody"></div>
+                <div class="eqch-foot">
+                  <span id="eqChFoot">地震情報を受信中…</span>
+                  <span class="wxch-dots" id="eqChDots"></span>
+                </div>
+              </div>
               <div class="epg" id="epg" aria-hidden="true">
                 <div class="epg-head">
                   <span class="epg-tuner">地デジ</span>
@@ -1306,7 +1461,7 @@
                   <button type="button" class="set-opt sel" data-setremote="classic">標準リモコン<span>今までのテレビリモコン</span></button>
                   <button type="button" class="set-opt" data-setremote="mobile">スマホ向け<span>大きなボタンでタップしやすい</span></button>
                 </div>
-                <p class="set-note">ブラウン管モードでは、データ放送（dボタン）は使えません。チャンネル表示は右上に番号だけの緑色ドット文字になり、リモコンからは色ボタンと地デジ／BS／CSボタンが消えて、数字ボタンで直接選局する当時風の構成になります。最新型テレビでは、極薄ベゼルの本体と専用のシンプルなリモコンに切り替わり、電源を入れるとスマートTV風のホーム画面が開きます（チャンネル・ニュース・天気などの放送の機能は薄型テレビと同じです）。</p>
+                <p class="set-note">ブラウン管モードでは、放送は当時のアナログ放送（12チャンネル）になり、地デジと同じ番組内容を放送します（8chだけは砂嵐です）。データ放送（dボタン）と番組表は使えません。チャンネル表示は右上に番号だけの緑色ドット文字になり、リモコンからは色ボタンと地デジ／BS／CSボタンが消えて、数字ボタンで直接選局する当時風の構成になります。最新型テレビでは、極薄ベゼルの本体と専用のシンプルなリモコンに切り替わり、電源を入れるとスマートTV風のホーム画面が開きます（チャンネル・ニュース・天気などの放送の機能は薄型テレビと同じです）。</p>
                 <button type="button" class="set-close" id="setClose">閉じる</button>
               </div>
             </div>
@@ -1541,6 +1696,78 @@
 
           <div class="r-foot">XR-K200　スマートリモコン</div>
         </div>
+        <div class="xmremote" id="xmremote" aria-label="最新型テレビ用スマホリモコン">
+          <div class="r-led" id="xmled"></div>
+
+          <div class="m-sec m-row">
+            <button type="button" class="mbtn power" data-act="power">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+              電源
+            </button>
+            <button type="button" class="mbtn" data-act="home">ホーム</button>
+          </div>
+
+          <div class="m-sec m-row tuner-sec">
+            <button type="button" class="mbtn" data-act="tuner">地デジ</button>
+            <button type="button" class="mbtn" data-act="bs">BS</button>
+            <button type="button" class="mbtn" data-act="cs">CS</button>
+          </div>
+
+          <div class="m-sec m-row">
+            <button type="button" class="mbtn" data-act="input">入力切換</button>
+            <button type="button" class="mbtn" data-act="mute">消音</button>
+          </div>
+
+          <div class="m-sec m-stack">
+            <div class="m-step">
+              <button type="button" class="mbtn" data-act="vol-" aria-label="音量を下げる">−</button>
+              <span class="cap">音量</span>
+              <button type="button" class="mbtn" data-act="vol+" aria-label="音量を上げる">＋</button>
+            </div>
+            <div class="m-step">
+              <button type="button" class="mbtn" data-act="ch-" aria-label="チャンネルを下げる">∨</button>
+              <span class="cap">選局</span>
+              <button type="button" class="mbtn" data-act="ch+" aria-label="チャンネルを上げる">∧</button>
+            </div>
+          </div>
+
+          <div class="m-sec m-stack m-cross-sec">
+            <div class="m-cross">
+              <span class="sp"></span>
+              <button type="button" class="mbtn" data-act="arrow" data-dir="up" aria-label="上">▲</button>
+              <span class="sp"></span>
+              <button type="button" class="mbtn" data-act="arrow" data-dir="left" aria-label="左">◀</button>
+              <button type="button" class="mbtn ok" data-act="ok">決定</button>
+              <button type="button" class="mbtn" data-act="arrow" data-dir="right" aria-label="右">▶</button>
+              <span class="sp"></span>
+              <button type="button" class="mbtn" data-act="arrow" data-dir="down" aria-label="下">▼</button>
+              <span class="sp"></span>
+            </div>
+          </div>
+
+          <div class="m-sec m-row">
+            <button type="button" class="mbtn" data-act="back">戻る</button>
+            <button type="button" class="mbtn" data-act="epg">番組表</button>
+          </div>
+
+          <div class="m-sec d-sec">
+            <button type="button" class="mbtn d-btn" data-act="data"><span class="dmark">d</span>データ放送</button>
+          </div>
+
+          <div class="m-sec m-row colors">
+            <button type="button" class="mbtn cbtn c-blue" data-act="color" data-color="blue">青</button>
+            <button type="button" class="mbtn cbtn c-red" data-act="color" data-color="red">赤</button>
+            <button type="button" class="mbtn cbtn c-green" data-act="color" data-color="green">緑</button>
+            <button type="button" class="mbtn cbtn c-yellow" data-act="color" data-color="yellow">黄</button>
+          </div>
+
+          <div class="m-sec m-row">
+            <button type="button" class="mbtn" data-act="display">画面表示</button>
+            <button type="button" class="mbtn" data-act="subtitle">字幕</button>
+          </div>
+
+          <div class="r-foot">XR-K200　スマホリモコン</div>
+        </div>
         <p class="hint">リモコンのボタンで操作できます</p>
       </aside>
     </main>
@@ -1558,7 +1785,7 @@
             { n: 2,  name: "教育テレビ", mark: "教", color: "#1d9e57", pic: "bars",     osd: true,  wx: true,  msg: "放送休止中です",               sound: "tone"   },
             { n: 3,  name: "スポーツテレビ", mark: "ス", color: "#1c6fc4", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 4,  name: "株チャンネル",   mark: "株", color: "#0b7a43", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
-            { n: 5,  name: "テレビ中央",     mark: "中", color: "#ef8f1d", pic: "bars",     osd: true,  wx: true,  msg: "",                               sound: "tone"   },
+            { n: 5,  name: "地震チャンネル", mark: "震", color: "#a93226", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
             { n: 6,  name: "ひまわりテレビ", mark: "向", color: "#d9a40a", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 7,  name: "テレビ首都",     mark: "首", color: "#0e9aa7", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 8,  name: "ゆうひテレビ",   mark: "夕", color: "#e2703a", pic: "black",    osd: true,  wx: false, msg: "信号がありません",               sound: "silent" },
@@ -1576,11 +1803,39 @@
             { n: 1, name: "CS小池チャンネル", mark: "C", color: "#7a4fa0", pic: "bars",     osd: true,  wx: true,  msg: "契約されていないチャンネルです", sound: "tone" },
             { n: 2, name: "CSスポーツ小池",   mark: "C", color: "#c0392b", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",     sound: "tone" },
             { n: 3, name: "CSシネマ小池",     mark: "C", color: "#2c3e70", pic: "bars",     osd: false, wx: false, msg: "",                             sound: "tone" }
+          ] },
+          /* analog terrestrial (アナログ放送): the CRT form's
+             tuner. Per the user's instruction it carries exactly
+             the same programmes as the digital 地デジ group above
+             — same stations on the same numbers, same pictures,
+             and the same content channels (1/2/3ch news, 4ch
+             stocks, 5ch earthquakes, 10ch weather; the *Active()
+             checks below accept "ana" alongside "tdt"). The one
+             CRT-only difference the user asked for stays: 8ch is
+             砂嵐 (static with hiss) here, where 地デジ 8ch is a
+             black no-signal screen. What analog still lacks is
+             the digital extras: no data broadcasting (d button)
+             and no EPG, and the on-screen display is the channel
+             number only (see showBanner's CRT branch). */
+          ana: { label: "アナログ", prefix: "", channels: [
+            { n: 1,  name: "総合テレビ",     mark: "総", color: "#d92323", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
+            { n: 2,  name: "教育テレビ",     mark: "教", color: "#1d9e57", pic: "bars",     osd: true,  wx: true,  msg: "放送休止中です",               sound: "tone"   },
+            { n: 3,  name: "スポーツテレビ", mark: "ス", color: "#1c6fc4", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
+            { n: 4,  name: "株チャンネル",   mark: "株", color: "#0b7a43", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 5,  name: "地震チャンネル", mark: "震", color: "#a93226", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 6,  name: "ひまわりテレビ", mark: "向", color: "#d9a40a", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
+            { n: 7,  name: "テレビ首都",     mark: "首", color: "#0e9aa7", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
+            { n: 8,  name: "ゆうひテレビ",   mark: "夕", color: "#e2703a", pic: "noise",    osd: true,  wx: false, msg: "",                               sound: "hiss"   },
+            { n: 9,  name: "みらいテレビ",   mark: "未", color: "#3f7fbf", pic: "bars",     osd: false, wx: true,  msg: "",                               sound: "tone"   },
+            { n: 10, name: "天気チャンネル", mark: "天", color: "#2d9bcb", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 11, name: "テレビはるかぜ", mark: "春", color: "#2e9e6b", pic: "bars",     osd: true,  wx: true,  msg: "",                               sound: "tone"   },
+            { n: 12, name: "ほしぞらテレビ", mark: "星", color: "#3a4a8c", pic: "bars",     osd: true,  wx: false, msg: "深夜のため放送休止中です",       sound: "tone"   }
           ] }
         };
         /* clock design per station (applied to the frameless clock text) */
         var CLK_STYLES = {
           tdt: { 1: "clk-boldblk", 2: "clk-plain", 3: "clk-thin", 4: "clk-italic", 5: "clk-blue", 6: "clk-blue", 7: "clk-boldblk2", 8: "clk-thin", 9: "clk-italic", 10: "clk-thin", 11: "clk-plain", 12: "clk-italic" },
+          ana: { 1: "clk-boldblk", 2: "clk-plain", 3: "clk-thin", 4: "clk-italic", 5: "clk-blue", 6: "clk-blue", 7: "clk-boldblk2", 8: "clk-thin", 9: "clk-italic", 10: "clk-thin", 11: "clk-plain", 12: "clk-italic" },
           bs:  { 1: "clk-boldblk", 2: "clk-thin", 3: "clk-plain" },
           cs:  { 1: "clk-blue", 2: "clk-boldblk2", 3: "clk-plain" }
         };
@@ -1590,7 +1845,7 @@
           { id: "hdmi2", label: "HDMI2",  mark: "H" },
           { id: "video", label: "ビデオ入力", mark: "V" }
         ];
-        var state = { power: false, tuner: "tdt", chBy: { tdt: 1, bs: 1, cs: 1 }, vol: 15, muted: false, dmode: false, inputIdx: 0, crt: false, form: "flat", remote: "classic" };
+        var state = { power: false, tuner: "tdt", chBy: { tdt: 1, bs: 1, cs: 1, ana: 1 }, vol: 15, muted: false, dmode: false, inputIdx: 0, crt: false, form: "flat", remote: "classic" };
         var MAXVOL = 30;
 
         var screenEl = document.getElementById("screen");
@@ -1615,6 +1870,7 @@
         var rled = document.getElementById("rled");
         var mrled = document.getElementById("mrled");
         var xrled = document.getElementById("xrled");
+        var xmled = document.getElementById("xmled");
         var blackoutEl = document.getElementById("blackout");
         var crtNoiseEl = document.getElementById("crtNoise");
         var crtNoiseCv = document.getElementById("crtNoiseCv");
@@ -1718,15 +1974,17 @@
         }
         function renderPicture() {
           stopNoise();
-          /* clock+weather widget: terrestrial (地デジ) channels only —
-             never on BS/CS */
-          var wxOn = state.power && !booting && input().id === "tv" && state.tuner === "tdt" && ch().wx !== false;
+          /* clock+weather widget: terrestrial channels only —
+             never on BS/CS (the analog group counts as terrestrial) */
+          var wxOn = state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && ch().wx !== false;
           wxWidget.classList.toggle("show", wxOn);
           picture.classList.toggle("news-on", newsActive());
           picture.classList.toggle("wxch-on", wxChActive());
           syncWxCh();
           picture.classList.toggle("stk-on", stkChActive());
           syncStk();
+          picture.classList.toggle("eqch-on", eqChActive());
+          syncEqCh();
           if (input().id === "tv") {
             var clkMap = CLK_STYLES[state.tuner] || {};
             wwTime.className = "ww-time " + (clkMap[curChNum()] || "clk-plain");
@@ -2398,7 +2656,9 @@
            2ch (教育テレビ) = education + sports news only,
            3ch (スポーツテレビ) = sports news only */
         function newsKind() {
-          if (state.tuner !== "tdt" || input().id !== "tv") return null;
+          /* terrestrial only — the analog group carries the same
+             programmes as 地デジ, so it counts as terrestrial too */
+          if ((state.tuner !== "tdt" && state.tuner !== "ana") || input().id !== "tv") return null;
           if (curChNum() === 1) return "general";
           if (curChNum() === 2) return "edu";
           if (curChNum() === 3) return "sports";
@@ -3340,7 +3600,8 @@
            Five channels are listed — 総合テレビ (1ch) and 教育テレビ
            (2ch), whose programmes are ニュース all day, スポーツテレビ
            (3ch), whose programmes are スポーツニュース all day,
-           株チャンネル (4ch), whose programmes are 株価情報 all day, and
+           株チャンネル (4ch), whose programmes are 株価情報 all day,
+           地震チャンネル (5ch), whose programmes are 地震情報 all day, and
            天気チャンネル (10ch), whose programmes are 天気予報 all day.
            The broadcast day runs 5:00–29:00 and the cell for the
            current hour is highlighted as 放送中.
@@ -3384,6 +3645,7 @@
           { ch: GROUPS.tdt.channels[1], code: "021", title: "ニュース" },
           { ch: GROUPS.tdt.channels[2], code: "031", title: "スポーツニュース" },
           { ch: GROUPS.tdt.channels[3], code: "041", title: "株価情報" },
+          { ch: GROUPS.tdt.channels[4], code: "051", title: "地震情報" },
           { ch: GROUPS.tdt.channels[9], code: "101", title: "天気予報" }
         ];
         function epgBaseDate() {
@@ -3484,6 +3746,9 @@
           else epgScroll.scrollTop = 0;
         }
         function openEpg() {
+          /* analog broadcasts have no programme guide: the EPG
+             can never open in CRT form (flat / modern unchanged) */
+          if (state.crt) return;
           if (state.dmode) setDataMode(false);
           closeHome();
           hideSponsor(); hideWxCorner();
@@ -3555,7 +3820,7 @@
           { name: "シドニー",     lat: -33.8688, lon: 151.2093 }
         ];
         function wxChActive() {
-          return state.power && !booting && input().id === "tv" && state.tuner === "tdt" && curChNum() === 10;
+          return state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 10;
         }
         var wxChBody = document.getElementById("wxChBody");
         var wxChSub = document.getElementById("wxChSub");
@@ -3927,7 +4192,7 @@
            the data time. Up moves are red and down moves are blue,
            the Japanese market convention. */
         function stkChActive() {
-          return state.power && !booting && input().id === "tv" && state.tuner === "tdt" && curChNum() === 4;
+          return state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 4;
         }
         var stkBody = document.getElementById("stkBody");
         var stkSub = document.getElementById("stkSub");
@@ -4399,6 +4664,14 @@
         var dEqCountEl = document.getElementById("dEqCount");
         var dEqOpen = false;
         var eqData = [], eqState = "loading", eqFetchedAt = 0, eqLoading = false;
+        /* the eleven newest distinct quakes (with their per-area
+           intensity points attached) for the 地震チャンネル (5ch):
+           its list page shows the newest ten, and the featured
+           quake the other pages show steps back through all
+           eleven (the latest, then ten steps back, then the
+           latest again). eqData above stays the latest three
+           for d-data */
+        var eqHist = [];
         function eqScaleInfo(s) {
           switch (s) {
             case 10: return { t: "1", c: "#7a828c" };
@@ -4431,7 +4704,7 @@
           if (eqLoading) return;
           eqLoading = true;
           if (eqState !== "ok") { eqState = "loading"; renderEq(); }
-          fetch("https://api.p2pquake.net/v2/history?codes=551&limit=10").then(function (r) {
+          fetch("https://api.p2pquake.net/v2/history?codes=551&limit=20").then(function (r) {
             if (!r.ok) throw new Error("http " + r.status);
             return r.json();
           }).then(function (arr) {
@@ -4439,10 +4712,23 @@
             (Array.isArray(arr) ? arr : []).forEach(function (it) {
               if (!it || !it.earthquake || !it.earthquake.hypocenter) return;
               var key = it.earthquake.time + "|" + it.earthquake.hypocenter.name;
-              if (seen[key]) return;
-              seen[key] = 1;
+              if (seen[key]) {
+                /* a later report of the same quake may carry the
+                   intensity points the kept one lacks (e.g. the
+                   震度速報 arriving after a 震源-only report) —
+                   merge them in so the 地震チャンネル map and
+                   areas pages can still show the distribution */
+                var prev = out[seen[key] - 1];
+                if (prev && !(prev.points && prev.points.length) && it.points && it.points.length) prev.points = it.points;
+                return;
+              }
+              seen[key] = out.length + 1;
+              /* keep the per-area intensity points on the quake so
+                 the 地震チャンネル can show 各地の震度 for it */
+              it.earthquake.points = it.points || [];
               out.push(it.earthquake);
             });
+            eqHist = out.slice(0, 11);
             eqData = out.slice(0, 3);
             eqState = "ok"; eqFetchedAt = Date.now(); eqLoading = false;
             renderEq();
@@ -4515,6 +4801,9 @@
             });
           });
           if (dEqCountEl) dEqCountEl.textContent = eqState === "ok" && eqData.length ? "最新" + eqData.length + "件" : "";
+          /* fresh data also refreshes the 地震チャンネル (5ch)
+             while it is on screen */
+          renderEqCh();
         }
         function openDEq() {
           closeDNews();
@@ -4527,6 +4816,395 @@
           if (!dEqOpen) return;
           dEqOpen = false;
           dPanel.classList.remove("dquake");
+        }
+
+        /* ---------- earthquake channel (地デジ5ch 地震チャンネル) ----------
+           A full-screen earthquake-only channel, built like the
+           stock channel (4ch): four pages — the featured quake in
+           large type (with its tsunami note when the report
+           carries one), 震度分布マップ (that quake's own map as
+           it was when it struck: its hypocenter marked × and one
+           dot per prefecture that felt it, coloured and sized by
+           that prefecture's strongest intensity), 各地の震度
+           (the areas that felt that quake, strongest first) and
+           最近の地震 (the recent-quake list) — rotate every 12
+           seconds. The featured quake starts as the latest one;
+           each time the four pages have flowed by it steps one
+           quake further back, and after ten steps back it returns
+           to the latest (eqChQuakeIdx, 0 = latest). The data is
+           the P2P地震情報 history fetched above for d-data
+           (eqHist: the eleven newest distinct quakes with their
+           intensity points); renderEq calls renderEqCh whenever
+           fresh data lands, so an open channel updates in place,
+           and tuning in refetches when the data is missing or
+           older than five minutes. */
+        function eqChActive() {
+          return state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 5;
+        }
+        var eqChBody = document.getElementById("eqChBody");
+        var eqChSub = document.getElementById("eqChSub");
+        var eqChFootEl = document.getElementById("eqChFoot");
+        var eqChDotsEl = document.getElementById("eqChDots");
+        var EQCH_SUBS = ["最新の地震", "震度分布マップ", "各地の震度", "最近の地震（10件）"];
+        var EQCH_PAGE_MS = 12000;
+        var eqChOn = false;
+        var eqChPage = 0;
+        /* which quake the detail / map / areas pages feature:
+           0 is the latest; steps back by one after each full
+           four-page cycle, up to ten steps back, then returns
+           to 0 (see scheduleEqChPage) */
+        var eqChQuakeIdx = 0;
+        var eqChTimer = null;
+        function eqChBadge(scale, cls) {
+          var info = eqScaleInfo(scale);
+          var b = document.createElement("span");
+          b.className = "eqch-badge" + (cls ? " " + cls : "");
+          b.style.background = info.c;
+          b.textContent = info.t;
+          return b;
+        }
+        function eqTsunamiText(q) {
+          switch (q.domesticTsunami) {
+            case "None": return "津波の心配はありません";
+            case "Checking": return "津波の有無を調査中です";
+            case "NonEffective": return "若干の海面変動があるかもしれませんが、被害の心配はありません";
+            case "Watch": return "津波注意報が発表されています";
+            case "Warning": return "津波警報が発表されています";
+            default: return "";
+          }
+        }
+        function ensureEqChData() {
+          if (eqState === "err" || Date.now() - eqFetchedAt > 300000) fetchQuakes();
+        }
+        function eqChMsg(text) {
+          var st = document.createElement("div");
+          st.className = "eqch-msg";
+          st.textContent = text;
+          eqChBody.appendChild(st);
+        }
+        /* project a hypocenter latitude / longitude onto the
+           zoom-6 tile map used below (x 54–57, y 22–27, the same
+           Japan-wide window as the weather channel's rain radar).
+           Returns the position as percentages of the map, or null
+           when the coordinates are missing or fall outside the
+           map window (e.g. a far-overseas hypocenter). */
+        function eqMapPos(lat, lon) {
+          if (lat === null || lat === undefined || lon === null || lon === undefined) return null;
+          lat = Number(lat); lon = Number(lon);
+          if (isNaN(lat) || isNaN(lon)) return null;
+          var n = 64; /* 2^6 tiles */
+          var xt = (lon + 180) / 360 * n;
+          var latRad = lat * Math.PI / 180;
+          var yt = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n;
+          var left = (xt - 54) / 4 * 100;
+          var top = (yt - 22) / 6 * 100;
+          if (left < 0 || left > 100 || top < 0 || top > 100) return null;
+          return { left: left, top: top };
+        }
+        /* prefecture positions (prefectural-capital latitude /
+           longitude): the P2P report's intensity points carry no
+           coordinates of their own, so each prefecture's dot on
+           the map page sits at its capital */
+        var EQ_PREF_POS = {
+          "北海道": [43.06, 141.35], "青森県": [40.82, 140.74], "岩手県": [39.70, 141.15],
+          "宮城県": [38.27, 140.87], "秋田県": [39.72, 140.10], "山形県": [38.24, 140.36],
+          "福島県": [37.75, 140.47], "茨城県": [36.34, 140.45], "栃木県": [36.57, 139.88],
+          "群馬県": [36.39, 139.06], "埼玉県": [35.86, 139.65], "千葉県": [35.61, 140.12],
+          "東京都": [35.69, 139.69], "神奈川県": [35.45, 139.64], "新潟県": [37.90, 139.02],
+          "富山県": [36.70, 137.21], "石川県": [36.59, 136.63], "福井県": [36.07, 136.22],
+          "山梨県": [35.66, 138.57], "長野県": [36.65, 138.18], "岐阜県": [35.39, 136.72],
+          "静岡県": [34.98, 138.38], "愛知県": [35.18, 136.91], "三重県": [34.73, 136.51],
+          "滋賀県": [35.00, 135.87], "京都府": [35.02, 135.76], "大阪府": [34.69, 135.50],
+          "兵庫県": [34.69, 135.18], "奈良県": [34.69, 135.83], "和歌山県": [34.23, 135.17],
+          "鳥取県": [35.50, 134.24], "島根県": [35.47, 133.05], "岡山県": [34.66, 133.92],
+          "広島県": [34.40, 132.46], "山口県": [34.19, 131.47], "徳島県": [34.07, 134.56],
+          "香川県": [34.34, 134.04], "愛媛県": [33.84, 132.77], "高知県": [33.55, 133.53],
+          "福岡県": [33.61, 130.42], "佐賀県": [33.25, 130.30], "長崎県": [32.74, 129.87],
+          "熊本県": [32.79, 130.74], "大分県": [33.24, 131.61], "宮崎県": [31.91, 131.42],
+          "鹿児島県": [31.56, 130.56], "沖縄県": [26.21, 127.68]
+        };
+        function eqDotSize(scale) {
+          switch (scale) {
+            case 70: return 4.4; case 60: return 4.0; case 55: return 3.7;
+            case 50: return 3.4; case 45: return 3.1; case 40: return 2.8;
+            case 30: return 2.5; case 20: return 2.1; default: return 1.8;
+          }
+        }
+        /* 震度分布マップ page: the map of the featured quake as it
+           was when that quake struck — not a combined map of the
+           past 10. The hypocenter is marked with a red ×, and
+           every prefecture that felt the quake gets one dot,
+           coloured and sized by the strongest intensity observed
+           in that prefecture (the report's points are aggregated
+           per prefecture). Beside the map: that quake's details,
+           its tsunami note when present, and a legend of the
+           intensity colours actually shown. */
+        function renderEqChMap(q) {
+          var hc = q.hypocenter || {};
+          var wrap = document.createElement("div");
+          wrap.className = "eqch-map-wrap";
+          var map = document.createElement("div");
+          map.className = "eqch-map";
+          map.setAttribute("role", "img");
+          map.setAttribute("aria-label", (hc.name || "震源不明") + "の震度分布マップ");
+          var tiles = document.createElement("div");
+          tiles.className = "eqch-map-tiles";
+          for (var ty = 22; ty <= 27; ty++) {
+            for (var tx = 54; tx <= 57; tx++) {
+              /* each tile goes in its own cell div (min-width /
+                 min-height 0, img absolutely positioned) — the
+                 same construction as the weather radar's map. A
+                 bare img as a grid item keeps its intrinsic
+                 256px minimum and blows the tile grid up, which
+                 is what left the tiles missing and misaligned */
+              var cell = document.createElement("div");
+              cell.className = "eqch-map-cell";
+              var tim = document.createElement("img");
+              tim.alt = "";
+              tim.src = "https://www.jma.go.jp/tile/gsi/pale/6/" + tx + "/" + ty + ".png";
+              cell.appendChild(tim);
+              tiles.appendChild(cell);
+            }
+          }
+          map.appendChild(tiles);
+          var marks = document.createElement("div");
+          marks.className = "eqch-map-marks";
+          /* the strongest intensity observed in each prefecture */
+          var prefMax = {};
+          (q.points || []).forEach(function (p) {
+            if (!p || !p.pref || !(p.scale > 0)) return;
+            if (!prefMax[p.pref] || p.scale > prefMax[p.pref]) prefMax[p.pref] = p.scale;
+          });
+          var plotted = 0;
+          Object.keys(prefMax).forEach(function (pref) {
+            var ll = EQ_PREF_POS[pref];
+            if (!ll) return;
+            var pos = eqMapPos(ll[0], ll[1]);
+            if (!pos) return;
+            plotted++;
+            var sc = prefMax[pref];
+            var info = eqScaleInfo(sc);
+            var dot = document.createElement("span");
+            dot.className = "eqch-dot";
+            var sz = eqDotSize(sc);
+            dot.style.width = sz + "cqw";
+            dot.style.height = sz + "cqw";
+            dot.style.left = pos.left + "%";
+            dot.style.top = pos.top + "%";
+            dot.style.background = info.c;
+            dot.style.fontSize = (sz * (info.t.length > 1 ? 0.34 : 0.44)) + "cqw";
+            if (sc >= 30) dot.textContent = info.t;
+            dot.title = pref + " 最大震度" + info.t;
+            marks.appendChild(dot);
+          });
+          /* the hypocenter goes on top of the intensity dots */
+          var epos = eqMapPos(hc.latitude, hc.longitude);
+          if (epos) {
+            var epi = document.createElement("span");
+            epi.className = "eqch-epi";
+            epi.style.left = epos.left + "%";
+            epi.style.top = epos.top + "%";
+            epi.textContent = "×";
+            epi.title = "震源：" + (hc.name || "震源不明");
+            marks.appendChild(epi);
+          }
+          map.appendChild(marks);
+          wrap.appendChild(map);
+          var side = document.createElement("div");
+          side.className = "eqch-map-side";
+          var topRow = document.createElement("div");
+          topRow.className = "eqch-map-top";
+          topRow.appendChild(eqChBadge(q.maxScale, ""));
+          var nm = document.createElement("div");
+          nm.className = "eqch-map-name"; nm.textContent = hc.name || "震源不明";
+          topRow.appendChild(nm);
+          side.appendChild(topRow);
+          var meta = document.createElement("div");
+          meta.className = "eqch-map-meta";
+          meta.textContent = eqTimeText(q.time) + "発生　最大震度" + eqScaleInfo(q.maxScale).t + "　" + eqMagText(hc.magnitude) + "　" + eqDepthText(hc.depth);
+          side.appendChild(meta);
+          var ts = eqTsunamiText(q);
+          if (ts) {
+            var tn = document.createElement("div");
+            tn.className = "eqch-tsunami";
+            tn.textContent = ts;
+            side.appendChild(tn);
+          }
+          var note = document.createElement("div");
+          note.className = "eqch-map-note";
+          note.textContent = plotted ?
+            "×が震源、丸は都道府県ごとの最大震度（県庁所在地の位置に表示）　地図：地理院地図" :
+            (epos ? "この地震の各地の震度情報がないため、震源のみ表示しています　地図：地理院地図" :
+                    "震源の位置情報がないため、地図には表示できません");
+          side.appendChild(note);
+          if (plotted) {
+            var seenScale = {}, scales = [];
+            Object.keys(prefMax).forEach(function (pref) {
+              if (!seenScale[prefMax[pref]]) { seenScale[prefMax[pref]] = 1; scales.push(prefMax[pref]); }
+            });
+            scales.sort(function (a, b) { return b - a; });
+            var legend = document.createElement("div");
+            legend.className = "eqch-legend";
+            scales.forEach(function (sc) {
+              var info = eqScaleInfo(sc);
+              var item = document.createElement("span");
+              item.className = "lg-item";
+              var ld = document.createElement("span");
+              ld.className = "lg-dot";
+              ld.style.background = info.c;
+              item.appendChild(ld);
+              item.appendChild(document.createTextNode("震度" + info.t));
+              legend.appendChild(item);
+            });
+            side.appendChild(legend);
+          }
+          wrap.appendChild(side);
+          eqChBody.appendChild(wrap);
+        }
+        function renderEqCh() {
+          if (!eqChOn || !eqChBody) return;
+          /* the detail page's sub names the featured quake: the
+             latest one, or how many quakes back it is */
+          if (eqChSub) eqChSub.textContent = eqChPage === 0
+            ? (eqChQuakeIdx === 0 ? EQCH_SUBS[0] : eqChQuakeIdx + "件前の地震")
+            : EQCH_SUBS[eqChPage];
+          if (eqChDotsEl) {
+            eqChDotsEl.innerHTML = "";
+            EQCH_SUBS.forEach(function (s, i) {
+              var dEl = document.createElement("span");
+              dEl.className = "wxch-dot" + (i === eqChPage ? " on" : "");
+              eqChDotsEl.appendChild(dEl);
+            });
+          }
+          eqChBody.innerHTML = "";
+          if (eqState === "loading") {
+            if (eqChFootEl) eqChFootEl.textContent = "地震情報を受信中…";
+            eqChMsg("地震情報を受信中…");
+            return;
+          }
+          if (eqState === "err") {
+            if (eqChFootEl) eqChFootEl.textContent = "地震情報を受信できません";
+            eqChMsg("地震情報を受信できません");
+            return;
+          }
+          if (eqChFootEl) eqChFootEl.textContent = "地震情報はP2P地震情報より取得（気象庁発表）";
+          if (!eqHist.length) { eqChMsg("最近の地震情報はありません"); return; }
+          if (eqChQuakeIdx >= eqHist.length) eqChQuakeIdx = 0;
+          var q = eqHist[eqChQuakeIdx];
+          var hc = q.hypocenter || {};
+          if (eqChPage === 0) {
+            var wrap = document.createElement("div");
+            wrap.className = "eqch-latest";
+            var top = document.createElement("div");
+            top.className = "eqch-latest-top";
+            top.appendChild(eqChBadge(q.maxScale, "big"));
+            var nameBox = document.createElement("div");
+            nameBox.className = "eqch-latest-names";
+            var nm = document.createElement("div");
+            nm.className = "eqch-latest-name"; nm.textContent = hc.name || "震源不明";
+            var sc = document.createElement("div");
+            sc.className = "eqch-latest-scale"; sc.textContent = "最大震度" + eqScaleInfo(q.maxScale).t;
+            nameBox.appendChild(nm); nameBox.appendChild(sc);
+            top.appendChild(nameBox);
+            wrap.appendChild(top);
+            var meta = document.createElement("div");
+            meta.className = "eqch-latest-meta";
+            meta.textContent = eqTimeText(q.time) + "発生　" + eqMagText(hc.magnitude) + "　" + eqDepthText(hc.depth);
+            wrap.appendChild(meta);
+            var ts = eqTsunamiText(q);
+            if (ts) {
+              var tn = document.createElement("div");
+              tn.className = "eqch-tsunami";
+              tn.textContent = ts;
+              wrap.appendChild(tn);
+            }
+            eqChBody.appendChild(wrap);
+          } else if (eqChPage === 1) {
+            renderEqChMap(q);
+          } else if (eqChPage === 2) {
+            var head = document.createElement("div");
+            head.className = "eqch-areas-head";
+            head.textContent = (hc.name || "震源不明") + "　" + eqTimeText(q.time) + "発生・最大震度" + eqScaleInfo(q.maxScale).t;
+            eqChBody.appendChild(head);
+            /* area points （震度速報） when the report has them,
+               otherwise the observation points （震度詳細） — both
+               name the places that felt the quake */
+            var pts = (q.points || []).filter(function (p) { return p && p.scale > 0; });
+            var areaPts = pts.filter(function (p) { return p.isArea; });
+            var areas = (areaPts.length ? areaPts : pts).slice();
+            areas.sort(function (a, b) { return (b.scale || 0) - (a.scale || 0); });
+            if (!areas.length) { eqChMsg("この地震の各地の震度情報はありません"); return; }
+            var grid = document.createElement("div");
+            grid.className = "eqch-areas";
+            areas.slice(0, 28).forEach(function (p) {
+              var chip = document.createElement("div");
+              chip.className = "eqch-area";
+              chip.appendChild(eqChBadge(p.scale, "sm"));
+              var an = document.createElement("span");
+              an.className = "ea-name"; an.textContent = p.addr || p.pref || "";
+              chip.appendChild(an);
+              grid.appendChild(chip);
+            });
+            eqChBody.appendChild(grid);
+          } else {
+            /* the recent list: always the newest ten quakes,
+               in their own wrapper so the rows share the body
+               height between themselves (see .eqch-list) */
+            var listEl = document.createElement("div");
+            listEl.className = "eqch-list";
+            eqHist.slice(0, 10).forEach(function (qq) {
+              var hq = qq.hypocenter || {};
+              var row = document.createElement("div");
+              row.className = "eqch-row";
+              row.appendChild(eqChBadge(qq.maxScale, "sm"));
+              var main = document.createElement("div");
+              main.className = "eqch-row-main";
+              var rn = document.createElement("div");
+              rn.className = "eqch-row-name"; rn.textContent = hq.name || "震源不明";
+              var rm = document.createElement("div");
+              rm.className = "eqch-row-meta";
+              rm.textContent = eqTimeText(qq.time) + "発生　最大震度" + eqScaleInfo(qq.maxScale).t + "　" + eqMagText(hq.magnitude) + "　" + eqDepthText(hq.depth);
+              main.appendChild(rn); main.appendChild(rm);
+              row.appendChild(main);
+              listEl.appendChild(row);
+            });
+            eqChBody.appendChild(listEl);
+          }
+        }
+        function syncEqCh() {
+          var active = eqChActive();
+          if (active && !eqChOn) {
+            eqChOn = true;
+            eqChPage = 0;
+            eqChQuakeIdx = 0;
+            ensureEqChData();
+            renderEqCh();
+            scheduleEqChPage();
+          } else if (!active && eqChOn) {
+            eqChOn = false;
+            if (eqChTimer) { clearTimeout(eqChTimer); eqChTimer = null; }
+          }
+        }
+        function scheduleEqChPage() {
+          if (eqChTimer) { clearTimeout(eqChTimer); eqChTimer = null; }
+          if (!eqChOn) return;
+          eqChTimer = setTimeout(function () {
+            eqChTimer = null;
+            if (!eqChOn) return;
+            eqChPage = (eqChPage + 1) % EQCH_SUBS.length;
+            if (eqChPage === 0) {
+              /* the four pages have flowed by: feature the
+                 quake that struck just before the current one.
+                 After ten steps back, return to the latest
+                 quake (also when fewer than eleven quakes are
+                 on record, step back only as far as they go) */
+              eqChQuakeIdx++;
+              if (eqChQuakeIdx > 10 || eqChQuakeIdx >= eqHist.length) eqChQuakeIdx = 0;
+            }
+            ensureEqChData();
+            renderEqCh();
+            scheduleEqChPage();
+          }, EQCH_PAGE_MS);
         }
 
         /* ---------- smart-TV home screen (最新型テレビ) ----------
@@ -4607,28 +5285,29 @@
 
         /* ---------- actions ---------- */
         function flashLed() {
-          [rled, mrled, xrled].forEach(function (el) {
+          [rled, mrled, xrled, xmled].forEach(function (el) {
             if (!el) return;
             el.classList.add("flash");
             setTimeout(function () { el.classList.remove("flash"); }, 130);
           });
         }
         /* remote style: "classic" is the original remote (always kept);
-           "mobile" swaps in the big-button smartphone remote. Both
+           "mobile" swaps in the big-button smartphone remote. All
            remotes carry the same data-act buttons, so every function
-           works identically in either style. */
-        /* The smartphone remote's stacked, full-viewport layout
-           (body.mremote-on) is built for the flat / CRT layout.
-           The modern form has its own slim remote and keeps the
-           side-by-side layout, so the class must never be applied
-           while modern is selected — otherwise the mremote-on rules
-           (100dvh height, overflow hidden, the stage width meant
-           for the stacked layout) push the TV and the modern remote
-           off-screen and clip them. The スマホ向け choice itself is
-           kept in state.remote and takes effect again as soon as
-           the form switches back to flat / CRT. */
+           works identically in any style. */
+        /* Each form has its own smartphone remote and its own
+           stacked-layout body class: flat / CRT use .mremote under
+           body.mremote-on, the modern form uses .xmremote under
+           body.xm-on (its stage-width rule is the 16:9 one, and
+           body.modern's side-by-side overrides key off mremote-on,
+           so the two classes must never be mixed). Exactly one of
+           the two classes is applied, matching the current form,
+           so the stacked layout can never leak into the wrong
+           form and push the TV or a remote off-screen. */
         function applyRemoteLayout() {
-          document.body.classList.toggle("mremote-on", state.remote === "mobile" && state.form !== "modern");
+          var mobile = state.remote === "mobile";
+          document.body.classList.toggle("mremote-on", mobile && state.form !== "modern");
+          document.body.classList.toggle("xm-on", mobile && state.form === "modern");
         }
         function setRemoteStyle(style) {
           state.remote = style;
@@ -4655,7 +5334,15 @@
           cancelBoot();
           cancelBlackout(); stopCrtNoise();
           if (state.crt && state.dmode) setDataMode(false);
-          if (state.crt && state.tuner !== "tdt") { state.tuner = "tdt"; state.inputIdx = 0; }
+          if (state.crt) closeEpg();
+          /* the CRT is an analog set: entering CRT switches the
+             tuner to the analog group (12 channels carrying the
+             same programmes as 地デジ — no 地デジ/BS/CS
+             distinction, no data broadcasting, no EPG),
+             and leaving CRT restores the digital tuner; each
+             side remembers its own channel in chBy */
+          if (state.crt && state.tuner !== "ana") { state.tuner = "ana"; state.inputIdx = 0; }
+          if (!state.crt && state.tuner === "ana") { state.tuner = "tdt"; }
           /* CRT mode has no HDMI: if an HDMI input was selected, fall back to TV */
           if (state.crt && input().id !== "tv" && input().id !== "video") state.inputIdx = 0;
           var mdl = document.querySelector(".bezel .model");
@@ -4793,9 +5480,13 @@
               }
               renderPicture(); updateAudio(); showBanner();
               break;
-            case "tuner": setTuner("tdt"); break;
-            case "bs": setTuner("bs"); break;
-            case "cs": setTuner("cs"); break;
+            case "tuner":
+            case "bs":
+            case "cs":
+              /* the analog set has no digital tuners to switch to */
+              if (state.crt) { toast("ブラウン管モードではアナログ放送のみです"); break; }
+              setTuner(act === "tuner" ? "tdt" : act);
+              break;
             case "data":
               if (state.crt) { toast("ブラウン管モードではデータ放送は使えません"); break; }
               if (input().id !== "tv") { toast("テレビ放送でのみ表示できます"); break; }
@@ -4821,7 +5512,10 @@
               else if (dNewsMode === "detail") { /* already reading the story */ }
               else showBanner();
               break;
-            case "epg": if (epgOpen) closeEpg(); else openEpg(); break;
+            case "epg":
+              if (state.crt) { toast("ブラウン管モードでは番組表は使えません"); break; }
+              if (epgOpen) closeEpg(); else openEpg();
+              break;
             case "subtitle": toast("字幕情報がありません"); break;
             case "color":
               if (epgOpen) {
@@ -4910,6 +5604,7 @@
         document.getElementById("remote").addEventListener("click", onRemoteClick);
         document.getElementById("mremote").addEventListener("click", onRemoteClick);
         document.getElementById("xremote").addEventListener("click", onRemoteClick);
+        document.getElementById("xmremote").addEventListener("click", onRemoteClick);
         document.querySelectorAll("[data-tvk]").forEach(function (b) {
           b.addEventListener("click", function () {
             var k = b.getAttribute("data-tvk");
