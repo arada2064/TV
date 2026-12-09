@@ -408,6 +408,13 @@
       .sponsor.show { display: flex; }
       .sp-label { font-size: 9cqw; font-weight: 900; color: #fff; letter-spacing: .5em; text-indent: .5em; text-align: center; line-height: 1.2; }
       .sp-names { margin-top: 3.4cqw; font-size: 3.1cqw; color: #dbe6f7; text-align: center; letter-spacing: .14em; line-height: 2; }
+      /* ---------- sign-off / sign-on cards (放送終了・開始の挨拶) ---------- */
+      .signcard { position: absolute; inset: 0; z-index: 6; display: none; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, #123a6e, #081c3a); color: #fff; text-align: center; padding: 4cqw; }
+      .signcard.show { display: flex; }
+      .sc-name { font-size: 6.2cqw; font-weight: 900; letter-spacing: .14em; text-indent: .14em; line-height: 1.3; }
+      .sc-msg { margin-top: 3.2cqw; font-size: 3.5cqw; font-weight: 700; letter-spacing: .08em; line-height: 1.8; }
+      .sc-test { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%); font-size: 2cqw; font-weight: 700; letter-spacing: .1em; color: #ffd76a; border: 1px solid rgba(255,215,106,.65); border-radius: .6cqw; padding: .5cqw 1.4cqw; display: none; white-space: nowrap; }
+      .signcard.test .sc-test { display: block; }
       /* ---------- weather corner (天気コーナー, inserted during news) ---------- */
       /* compact sizing: all 6 location rows + header + footer must fit
          inside the 16:9 picture (56.25cqw tall) without overflowing —
@@ -657,6 +664,49 @@
       .eqch-legend { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: .7cqw 1.4cqw; align-items: center; }
       .eqch-legend .lg-item { display: flex; align-items: center; gap: .5cqw; font-size: 1.9cqw; font-weight: 700; color: #e8ded6; white-space: nowrap; }
       .eqch-legend .lg-dot { width: 2.1cqw; height: 2.1cqw; min-width: 11px; min-height: 11px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); display: inline-block; flex: 0 0 auto; }
+      /* ---------- info channels (地デジ6/9/11/12ch) ----------
+         One shared full-screen view for the four API-fed info
+         channels — 交通テレビ (6ch, railway delay information),
+         教養テレビ (9ch, Wikipedia: 今日は何の日 + よく読まれた
+         記事), 料理テレビ (11ch, TheMealDB 世界の料理) and
+         ほしぞらテレビ (12ch, the ISS position + 東京の空) —
+         built like the stock / earthquake channels: pages rotate
+         every 12 seconds through list / card / photo layouts.
+         Each channel keeps its own background tint via the
+         data-ch attribute set from JS. */
+      .ifch { position: absolute; inset: 0; z-index: 1; display: none; flex-direction: column; background: linear-gradient(180deg, #232038, #12101e); color: #fff; padding: 1.2cqw 2.6cqw 1cqw; overflow: hidden; }
+      .ifch .wxc-head { padding-left: 46cqw; padding-bottom: .5cqw; }
+      .ifch[data-ch="6"] { background: linear-gradient(180deg, #2c2752, #171430); }
+      .ifch[data-ch="9"] { background: linear-gradient(180deg, #173d5c, #0b2237); }
+      .ifch[data-ch="11"] { background: linear-gradient(180deg, #4a2c14, #2a1808); }
+      .ifch[data-ch="12"] { background: linear-gradient(180deg, #131a36, #070b1d); }
+      .picture.info-on .ifch { display: flex; }
+      .picture.info-on canvas { display: none; }
+      .ifch-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: .35cqw; min-height: 0; padding-top: .5cqw; }
+      .ifch-body.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1cqw; }
+      .ifch-card { background: rgba(255,255,255,.07); border-radius: .8cqw; padding: .9cqw 1.5cqw; display: flex; flex-direction: column; justify-content: center; gap: .25cqw; min-width: 0; overflow: hidden; }
+      .ifch-card .ic-name { font-size: 2.2cqw; font-weight: 700; color: #c9d4ea; letter-spacing: .04em; white-space: nowrap; }
+      .ifch-card .ic-val { font-size: 4.6cqw; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+      .ifch-card .ic-sub { font-size: 2cqw; font-weight: 700; color: #aebadd; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .ifch-row { flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 1.6cqw; background: rgba(255,255,255,.05); border-radius: .6cqw; padding: .2cqw 1.5cqw; overflow: hidden; }
+      .ifch-row .ir-tag { flex: 0 0 auto; font-size: 1.8cqw; font-weight: 900; color: #ffd9a8; background: rgba(255,190,60,.14); border: 1px solid rgba(255,190,60,.4); border-radius: .5cqw; padding: .3cqw .9cqw; white-space: nowrap; max-width: 22cqw; overflow: hidden; text-overflow: ellipsis; }
+      .ifch-row .ir-rank { flex: 0 0 5.4cqw; font-size: 2.5cqw; font-weight: 900; color: #ffd94d; font-variant-numeric: tabular-nums; text-align: right; }
+      .ifch-row .ir-main { flex: 1 1 auto; min-width: 0; font-size: 2.05cqw; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .ifch-row .ir-main.wrap { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .ifch-row .ir-side { flex: 0 0 auto; font-size: 1.9cqw; font-weight: 700; color: #b9c6d8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .ifch-msg { font-size: 3cqw; font-weight: 700; text-align: center; margin: auto; line-height: 1.6; padding: 0 4cqw; }
+      .ifch-photo { flex: 1 1 auto; display: flex; gap: 2.6cqw; min-height: 0; align-items: stretch; }
+      .ifch-photo-img { flex: 0 0 42%; border-radius: .8cqw; overflow: hidden; background: #0c1420; }
+      .ifch-photo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .ifch-photo-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .8cqw; min-height: 0; }
+      .ifch-meal-name { font-size: 4.4cqw; font-weight: 900; line-height: 1.25; }
+      .ifch-meal-meta { font-size: 2.5cqw; font-weight: 700; color: #ffd9a8; }
+      .ifch-ing-title { font-size: 2.1cqw; font-weight: 900; color: #c9d4ea; letter-spacing: .08em; margin-top: .4cqw; }
+      .ifch-ings { display: grid; grid-template-columns: 1fr 1fr; gap: .35cqw 2cqw; }
+      .ifch-ing { font-size: 2cqw; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+      .ifch-ing .im { color: #aebadd; font-weight: 500; }
+      .ifch-how { font-size: 1.95cqw; font-weight: 500; line-height: 1.5; color: #dfe6f5; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+      .ifch-foot { flex: 0 0 auto; margin-top: .5cqw; display: flex; align-items: center; gap: 2cqw; font-size: 1.85cqw; font-weight: 500; color: #b9c6d8; letter-spacing: .05em; white-space: nowrap; }
       /* ---------- program guide (番組表): 地デジ-style grid like a real
          TV guide — channel columns across the top, hours down the left.
          For now only 総合テレビ / 教育テレビ are listed and every
@@ -1284,6 +1334,11 @@
                   <div class="sp-names">小池電機株式会社<br />こいけ百貨店<br />小池モータース</div>
                 </div>
               </div>
+              <div class="signcard" id="signCard" aria-hidden="true">
+                <div class="sc-name" id="scName"></div>
+                <div class="sc-msg" id="scMsg"></div>
+                <div class="sc-test">テスト表示中（決定か戻るで終了）</div>
+              </div>
               <div class="wxcorner" id="wxCorner" aria-hidden="true">
                 <div class="wxc-head">
                   <span class="wxc-title">天気コーナー</span>
@@ -1324,6 +1379,17 @@
                 <div class="eqch-foot">
                   <span id="eqChFoot">地震情報を受信中…</span>
                   <span class="wxch-dots" id="eqChDots"></span>
+                </div>
+              </div>
+              <div class="ifch" id="infoView" aria-hidden="true">
+                <div class="wxc-head">
+                  <span class="wxc-title" id="infoTitle">交通情報</span>
+                  <span class="wxc-sub" id="infoSub"></span>
+                </div>
+                <div class="ifch-body" id="infoBody"></div>
+                <div class="ifch-foot">
+                  <span id="infoFoot">情報を受信中…</span>
+                  <span class="wxch-dots" id="infoDots"></span>
                 </div>
               </div>
               <div class="epg" id="epg" aria-hidden="true">
@@ -1461,7 +1527,7 @@
                   <button type="button" class="set-opt sel" data-setremote="classic">標準リモコン<span>今までのテレビリモコン</span></button>
                   <button type="button" class="set-opt" data-setremote="mobile">スマホ向け<span>大きなボタンでタップしやすい</span></button>
                 </div>
-                <p class="set-note">ブラウン管モードでは、放送は当時のアナログ放送（12チャンネル）になり、地デジと同じ番組内容を放送します（8chだけは砂嵐です）。データ放送（dボタン）と番組表は使えません。チャンネル表示は右上に番号だけの緑色ドット文字になり、リモコンからは色ボタンと地デジ／BS／CSボタンが消えて、数字ボタンで直接選局する当時風の構成になります。最新型テレビでは、極薄ベゼルの本体と専用のシンプルなリモコンに切り替わり、電源を入れるとスマートTV風のホーム画面が開きます（チャンネル・ニュース・天気などの放送の機能は薄型テレビと同じです）。</p>
+                <p class="set-note">ブラウン管モードでは、放送は当時のアナログ放送（12チャンネル）になり、地デジと同じ番組内容を放送します。データ放送（dボタン）と番組表は使えません。チャンネル表示は右上に番号だけの緑色ドット文字になり、リモコンからは色ボタンと地デジ／BS／CSボタンが消えて、数字ボタンで直接選局する当時風の構成になります。最新型テレビでは、極薄ベゼルの本体と専用のシンプルなリモコンに切り替わり、電源を入れるとスマートTV風のホーム画面が開きます（チャンネル・ニュース・天気などの放送の機能は薄型テレビと同じです）。</p>
                 <button type="button" class="set-close" id="setClose">閉じる</button>
               </div>
             </div>
@@ -1772,6 +1838,9 @@
       </aside>
     </main>
 
+    <!-- SGP4 orbit propagation for 12ch: the ISS position is
+         computed in-page from CelesTrak TLE data (see fetchSpace) -->
+    <script src="https://cdn.jsdelivr.net/npm/satellite.js@4.1.4/dist/satellite.min.js"></script>
     <script>
       (function () {
         "use strict";
@@ -1786,13 +1855,13 @@
             { n: 3,  name: "スポーツテレビ", mark: "ス", color: "#1c6fc4", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 4,  name: "株チャンネル",   mark: "株", color: "#0b7a43", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
             { n: 5,  name: "地震チャンネル", mark: "震", color: "#a93226", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
-            { n: 6,  name: "ひまわりテレビ", mark: "向", color: "#d9a40a", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
-            { n: 7,  name: "テレビ首都",     mark: "首", color: "#0e9aa7", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
-            { n: 8,  name: "ゆうひテレビ",   mark: "夕", color: "#e2703a", pic: "black",    osd: true,  wx: false, msg: "信号がありません",               sound: "silent" },
-            { n: 9,  name: "みらいテレビ",   mark: "未", color: "#3f7fbf", pic: "bars",     osd: false, wx: true,  msg: "",                               sound: "tone"   },
+            { n: 6,  name: "交通テレビ",     mark: "交", color: "#6558b8", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 7,  name: "国際テレビ",     mark: "国", color: "#0e9aa7", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 8,  name: "映画テレビ",     mark: "映", color: "#b03a6e", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 9,  name: "教養テレビ",     mark: "養", color: "#3f7fbf", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
             { n: 10, name: "天気チャンネル", mark: "天", color: "#2d9bcb", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
-            { n: 11, name: "テレビはるかぜ", mark: "春", color: "#2e9e6b", pic: "bars",     osd: true,  wx: true,  msg: "",                               sound: "tone"   },
-            { n: 12, name: "ほしぞらテレビ", mark: "星", color: "#3a4a8c", pic: "bars",     osd: true,  wx: false, msg: "深夜のため放送休止中です",       sound: "tone"   }
+            { n: 11, name: "料理テレビ",     mark: "料", color: "#2e9e6b", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 12, name: "ほしぞらテレビ", mark: "星", color: "#3a4a8c", pic: "blue",     osd: true,  wx: false, msg: "",                               sound: "silent", e202: false }
           ] },
           bs: { label: "BS", prefix: "BS", channels: [
             { n: 1, name: "BS小池",           mark: "B", color: "#5a6068", pic: "bars",  osd: true,  wx: true,  msg: "番組情報を受信できません", sound: "tone"   },
@@ -1808,28 +1877,31 @@
              tuner. Per the user's instruction it carries exactly
              the same programmes as the digital 地デジ group above
              — same stations on the same numbers, same pictures,
-             and the same content channels (1/2/3ch news, 4ch
-             stocks, 5ch earthquakes, 10ch weather; the *Active()
-             checks below accept "ana" alongside "tdt"). The one
-             CRT-only difference the user asked for stays: 8ch is
-             砂嵐 (static with hiss) here, where 地デジ 8ch is a
-             black no-signal screen. What analog still lacks is
-             the digital extras: no data broadcasting (d button)
-             and no EPG, and the on-screen display is the channel
-             number only (see showBanner's CRT branch). */
+             and the same content channels (1/2/3/7ch news, 4ch
+             stocks, 5ch earthquakes, 6ch traffic, 8ch entertainment
+             news, 9ch Wikipedia, 10ch weather, 11ch cooking, 12ch
+             space; the *Active()
+             checks below accept "ana" alongside "tdt"). 8ch is
+             included in that sameness: the entertainment news
+             airs here exactly as on 地デジ (an earlier CRT-only
+             static override for 8ch was removed at the user's
+             request). What analog still lacks is the digital
+             extras: no data broadcasting (d button) and no EPG,
+             and the on-screen display is the channel number only
+             (see showBanner's CRT branch). */
           ana: { label: "アナログ", prefix: "", channels: [
             { n: 1,  name: "総合テレビ",     mark: "総", color: "#d92323", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 2,  name: "教育テレビ",     mark: "教", color: "#1d9e57", pic: "bars",     osd: true,  wx: true,  msg: "放送休止中です",               sound: "tone"   },
             { n: 3,  name: "スポーツテレビ", mark: "ス", color: "#1c6fc4", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
             { n: 4,  name: "株チャンネル",   mark: "株", color: "#0b7a43", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
             { n: 5,  name: "地震チャンネル", mark: "震", color: "#a93226", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
-            { n: 6,  name: "ひまわりテレビ", mark: "向", color: "#d9a40a", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
-            { n: 7,  name: "テレビ首都",     mark: "首", color: "#0e9aa7", pic: "bars",     osd: true,  wx: true,  msg: "番組情報を受信できません",       sound: "tone"   },
-            { n: 8,  name: "ゆうひテレビ",   mark: "夕", color: "#e2703a", pic: "noise",    osd: true,  wx: false, msg: "",                               sound: "hiss"   },
-            { n: 9,  name: "みらいテレビ",   mark: "未", color: "#3f7fbf", pic: "bars",     osd: false, wx: true,  msg: "",                               sound: "tone"   },
+            { n: 6,  name: "交通テレビ",     mark: "交", color: "#6558b8", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 7,  name: "国際テレビ",     mark: "国", color: "#0e9aa7", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 8,  name: "映画テレビ",     mark: "映", color: "#b03a6e", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 9,  name: "教養テレビ",     mark: "養", color: "#3f7fbf", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
             { n: 10, name: "天気チャンネル", mark: "天", color: "#2d9bcb", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
-            { n: 11, name: "テレビはるかぜ", mark: "春", color: "#2e9e6b", pic: "bars",     osd: true,  wx: true,  msg: "",                               sound: "tone"   },
-            { n: 12, name: "ほしぞらテレビ", mark: "星", color: "#3a4a8c", pic: "bars",     osd: true,  wx: false, msg: "深夜のため放送休止中です",       sound: "tone"   }
+            { n: 11, name: "料理テレビ",     mark: "料", color: "#2e9e6b", pic: "blue",     osd: true,  wx: true,  msg: "",                               sound: "silent", e202: false },
+            { n: 12, name: "ほしぞらテレビ", mark: "星", color: "#3a4a8c", pic: "blue",     osd: true,  wx: false, msg: "",                               sound: "silent", e202: false }
           ] }
         };
         /* clock design per station (applied to the frameless clock text) */
@@ -1892,6 +1964,44 @@
         function curChNum() { return state.chBy[state.tuner]; }
         function ch() { return group().channels[curChNum() - 1]; }
         function input() { return INPUTS[state.inputIdx]; }
+
+        /* ---------- off-air hours (停波: 0:00–5:00) ----------
+           Every TV form (flat / CRT / modern) and every tuner
+           group (地デジ / BS / CS / アナログ): from 0:00 until
+           5:00 local time every broadcast channel is completely
+           off air — the picture is colour bars only (with the
+           usual 1kHz bars tone) on the flat and modern forms,
+           while the CRT form shows static with hiss instead, the
+           way an analog set looked with no signal; none of the
+           content channels
+           (news / stocks / earthquakes / weather) air, the
+           clock+weather widget stays off, no E202 is shown, and
+           data broadcasting (d button) does not function at all.
+           HDMI / video inputs are not broadcast channels and are
+           unaffected. tickClock watches for the 0:00 / 5:00
+           boundaries and re-renders, so a TV left on across the
+           boundary switches by itself. */
+        function isOffAir() { return new Date().getHours() < 5; }
+        var offAirPrev = isOffAir();
+
+        /* ---------- sign-off / sign-on announcements ----------
+           Just before the off-air hours, at 23:59, the current
+           station shows a sign-off card — its name plus
+           「この後5:00まで放送を停止します」 — for 30 seconds.
+           At 5:00, as broadcasting resumes, a sign-on card greets
+           viewers with 「おはようございます。○○です。」 (the
+           current station's name) for 30 seconds. Both cards cover
+           the whole picture on every TV form and tuner, and the
+           sound is muted while a card is up. Test mode: pressing
+           決定 three times in quick succession during normal
+           viewing plays the sign-off card and then the sign-on
+           card back to back (30 seconds each) so both can be
+           checked without waiting for the real times; 決定 or
+           戻る ends the test early. */
+        var signMode = null;        /* "off" | "on" | null: card on screen */
+        var signTest = false;       /* test playback in progress */
+        var signTestTimer = null;
+        var okPressTimes = [];
 
         /* ---------- noise / bars rendering ---------- */
         var NW = 240, NH = 135;
@@ -1976,7 +2086,7 @@
           stopNoise();
           /* clock+weather widget: terrestrial channels only —
              never on BS/CS (the analog group counts as terrestrial) */
-          var wxOn = state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && ch().wx !== false;
+          var wxOn = state.power && !booting && !isOffAir() && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && ch().wx !== false;
           wxWidget.classList.toggle("show", wxOn);
           picture.classList.toggle("news-on", newsActive());
           picture.classList.toggle("wxch-on", wxChActive());
@@ -1985,6 +2095,8 @@
           syncStk();
           picture.classList.toggle("eqch-on", eqChActive());
           syncEqCh();
+          picture.classList.toggle("info-on", infoActive());
+          syncInfo();
           if (input().id === "tv") {
             var clkMap = CLK_STYLES[state.tuner] || {};
             wwTime.className = "ww-time " + (clkMap[curChNum()] || "clk-plain");
@@ -1992,6 +2104,16 @@
           if (!state.power || booting) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 960, 540); picture.classList.remove("nosig"); return; }
           if (input().id !== "tv") { picture.classList.add("nosig"); return; }
           picture.classList.remove("nosig");
+          if (isOffAir()) {
+            /* off-air hours: no content channel, no inserts, no
+               E202 — colour bars on the digital forms, static on
+               the CRT (analog) form */
+            hideSponsor(); hideWxCorner();
+            errOsd.classList.remove("show");
+            if (state.crt) { picMode = "noise"; startNoise(); }
+            else drawBars();
+            return;
+          }
           if (newsActive()) { maybeFetchNews(); fillNews(); return; }
           var pic = ch().pic;
           if (pic === "bars") drawBars();
@@ -2026,9 +2148,9 @@
         }
         function updateAudio() {
           if (!AC) return;
-          var base = (!state.power || state.muted || isBlackout || booting || sponsorOn || input().id !== "tv") ? 0 : state.vol / MAXVOL;
+          var base = (!state.power || state.muted || isBlackout || booting || sponsorOn || signMode || input().id !== "tv") ? 0 : state.vol / MAXVOL;
           var t = AC.currentTime;
-          var snd = newsActive() ? "silent" : ch().sound;
+          var snd = (isOffAir() && input().id === "tv") ? (state.crt ? "hiss" : "tone") : newsActive() ? "silent" : ch().sound;
           if (noiseGain) noiseGain.gain.setTargetAtTime(base > 0 && snd === "hiss" ? base * (ch().pic === "weak" ? 0.05 : 0.11) : 0, t, 0.05);
           if (toneGain) toneGain.gain.setTargetAtTime(base > 0 && snd === "tone" ? base * 0.018 : 0, t, 0.05);
         }
@@ -2255,7 +2377,7 @@
             /* The E202 centre display is only for true no-signal pictures
                (black / blue-back). Colour-bar and static/noise channels show
                just the channel UI (plus clock/weather where present). */
-            var e202 = (c.pic === "black" || c.pic === "blue") && c.e202 !== false;
+            var e202 = !isOffAir() && (c.pic === "black" || c.pic === "blue") && c.e202 !== false;
             /* the channel UI disappears after about 5 seconds */
             bannerTimer = setTimeout(hideBannerUi, 5000);
             if (e202) {
@@ -2473,6 +2595,27 @@
           dClock.textContent = t;
           dDate.textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）";
           if (epgOpen) refreshEpgNow();
+          /* off-air boundary (0:00 in / 5:00 out): a TV left on
+             across the boundary switches by itself — entering the
+             off-air hours closes d-data (silently) and any news
+             inserts and re-renders as colour bars; leaving them
+             restores the current channel's normal broadcast */
+          var offNow = isOffAir();
+          if (offNow !== offAirPrev) {
+            offAirPrev = offNow;
+            if (state.power && !booting) {
+              if (offNow) {
+                if (state.dmode) setDataMode(false, true);
+                hideSponsor(); hideWxCorner();
+                errOsd.classList.remove("show");
+              }
+              renderPicture(); updateAudio();
+            }
+          }
+          /* sign-off (23:59) / sign-on (5:00) cards follow the
+             wall clock — checked every second alongside the
+             off-air boundary above */
+          syncSignCard();
         }
 
         /* ---------- channel-change transition ----------
@@ -2603,6 +2746,28 @@
             { url: "https://rss.asahi.com/rss/asahi/sports.rdf", source: "朝日新聞スポーツ" },
             { url: "https://the-ans.jp/feed/", source: "THE ANSWER" },
             { url: "https://www3.nhk.or.jp/rss/news/cat7.xml", source: "NHKスポーツ" }
+          ],
+          /* world (7ch 国際テレビ): Japanese-language sources
+             only, per the user's instruction — BBCニュース
+             (the BBC's Japanese edition; items carry a summary +
+             photo) + NHK国際 (cat6). The English BBC World feed
+             used before was replaced: the channel must read in
+             Japanese. NHK's feeds are stale as noted above, so
+             until NHK serves fresh items the 48-hour rule leaves
+             the BBC to carry the channel — the same pattern as
+             cat7 on the sports line-up. */
+          world: [
+            { url: "https://feeds.bbci.co.uk/japanese/rss.xml", source: "BBCニュース" },
+            { url: "https://www3.nhk.or.jp/rss/news/cat6.xml", source: "NHK国際" }
+          ],
+          /* ent (8ch 映画テレビ, aired on the analog group
+             too): 音楽ナタリー + 映画ナタリー (Atom feeds with
+             summaries + photos, verified fresh) + NHK文化・
+             エンタメ (cat2, stale like the other NHK feeds). */
+          ent: [
+            { url: "https://natalie.mu/music/feed/news", source: "音楽ナタリー" },
+            { url: "https://natalie.mu/eiga/feed/news", source: "映画ナタリー" },
+            { url: "https://www3.nhk.or.jp/rss/news/cat2.xml", source: "NHK文化・エンタメ" }
           ]
         };
         var NEWS_ROTATE_MS = 15000;
@@ -2627,7 +2792,9 @@
         function makeNewsCtx() {
           return { state: "idle", queue: [], current: null, shown: {}, shownCount: 0, loading: false, fetchedAt: 0, attemptAt: 0 };
         }
-        var newsCtx = { general: makeNewsCtx(), edu: makeNewsCtx(), sports: makeNewsCtx() };
+        var newsCtx = { general: makeNewsCtx(), edu: makeNewsCtx(), sports: makeNewsCtx(), world: makeNewsCtx(), ent: makeNewsCtx() };
+        /* on-screen heading per line-up */
+        var NEWS_LABELS = { general: "ニュース", edu: "ニュース", sports: "スポーツニュース", world: "国際ニュース", ent: "エンタメニュース" };
         var newsLastKind = null;
         var newsItemElapsed = 0;
         /* wall-clock insert schedule: the 10-minute block index of the
@@ -2650,11 +2817,17 @@
         var newsProgFill = document.getElementById("newsProgFill");
         var newsHlabel = document.getElementById("newsHlabel");
         var sponsorEl = document.getElementById("sponsor");
+        var signCardEl = document.getElementById("signCard");
+        var scNameEl = document.getElementById("scName");
+        var scMsgEl = document.getElementById("scMsg");
         if (newsImg) newsImg.onerror = function () { newsPhoto.classList.remove("has"); };
 
         /* which news the current channel carries: 1ch = general news,
            2ch (教育テレビ) = education + sports news only,
-           3ch (スポーツテレビ) = sports news only */
+           3ch (スポーツテレビ) = sports news only,
+           7ch (国際テレビ) = world news,
+           8ch (映画テレビ) = entertainment news — the analog
+           group airs it too, exactly like 地デジ */
         function newsKind() {
           /* terrestrial only — the analog group carries the same
              programmes as 地デジ, so it counts as terrestrial too */
@@ -2662,10 +2835,12 @@
           if (curChNum() === 1) return "general";
           if (curChNum() === 2) return "edu";
           if (curChNum() === 3) return "sports";
+          if (curChNum() === 7) return "world";
+          if (curChNum() === 8) return "ent";
           return null;
         }
         function newsActive() {
-          return state.power && !booting && newsKind() !== null;
+          return state.power && !booting && !isOffAir() && newsKind() !== null;
         }
         function curNewsCtx() {
           var k = newsKind();
@@ -2767,13 +2942,17 @@
            「ニュースを受信できません」. cors.dev (verified live,
            fast, key-free for GET) is now raced alongside
            allorigins so a single proxy outage can no longer take
-           every source down together. */
+           every source down together. The proxy timeouts were
+           later raised from 9s to 15s: allorigins regularly needs
+           6+ seconds for a feed, and on a slow connection the 9s
+           cap cut off responses that were about to land, leaving
+           a channel with no stories at all. */
         function fetchFeedText(f) {
           var enc = encodeURIComponent(f.url);
           return firstOkBytes([
             function () { return fetchBytesT(f.url, 7000); },
-            function () { return fetchBytesT("https://proxy.cors.dev/" + f.url, 9000); },
-            function () { return fetchBytesT("https://api.allorigins.win/raw?url=" + enc, 9000); }
+            function () { return fetchBytesT("https://proxy.cors.dev/" + f.url, 15000); },
+            function () { return fetchBytesT("https://api.allorigins.win/raw?url=" + enc, 15000); }
           ]).then(function (buf) { return decodeBytes(buf); });
         }
         function tagText(el, names) {
@@ -3117,6 +3296,8 @@
           if (newsCtx.general.state === "idle") fetchNews("general");
           if (newsCtx.edu.state === "idle") fetchNews("edu");
           if (newsCtx.sports.state === "idle") fetchNews("sports");
+          if (newsCtx.world.state === "idle") fetchNews("world");
+          if (newsCtx.ent.state === "idle") fetchNews("ent");
           /* archive stories that arrived earlier without a body
              (e.g. via the other line-up) get preloaded too */
           newsArchive.forEach(function (it) { if (needsBody(it)) enrichItem(it, false); });
@@ -3154,7 +3335,7 @@
         });
         function fillNews() {
           if (!newsHeadline) return;
-          if (newsHlabel) newsHlabel.textContent = newsKind() === "sports" ? "スポーツニュース" : "ニュース";
+          if (newsHlabel) newsHlabel.textContent = NEWS_LABELS[newsKind()] || "ニュース";
           var ctx = curNewsCtx();
           newsPhoto.classList.remove("has");
           resetNewsScroll();
@@ -3263,6 +3444,88 @@
           sponsorOn = false;
           sponsorEl.classList.remove("show");
           updateAudio();
+        }
+        /* ---------- sign-off / sign-on cards ----------
+           The wording follows the broadcast custom: at 23:59 the
+           station name plus 「この後5:00まで放送を停止します」,
+           at 5:00 「おはようございます。○○です。」 — each shown
+           for the first 30 seconds of the minute. The station is
+           whichever channel is tuned at that moment, so the text
+           is refreshed while a card is up (a channel change during
+           the 30 seconds re-names the card within a second). */
+        function signClockMode(d) {
+          var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+          if (h === 23 && m === 59 && s < 30) return "off";
+          if (h === 5 && m === 0 && s < 30) return "on";
+          return null;
+        }
+        function fillSignCard(mode) {
+          var name = ch().name;
+          if (mode === "off") {
+            scNameEl.textContent = name;
+            scMsgEl.textContent = "この後5:00まで放送を停止します";
+          } else {
+            scNameEl.textContent = "おはようございます";
+            scMsgEl.textContent = name + "です。";
+          }
+        }
+        function showSignCard(mode) {
+          signMode = mode;
+          fillSignCard(mode);
+          signCardEl.classList.toggle("test", signTest);
+          signCardEl.classList.add("show");
+          wxWidget.classList.remove("show");
+          updateAudio();
+        }
+        function hideSignCard() {
+          if (!signMode) return;
+          signMode = null;
+          signCardEl.classList.remove("show");
+          signCardEl.classList.remove("test");
+          updateAudio();
+          renderPicture();
+        }
+        function syncSignCard() {
+          if (signTest) {
+            /* the test runs on its own timers; abandon it if the
+               TV was switched off or away from a broadcast input */
+            if (!state.power || booting || input().id !== "tv") stopSignTest();
+            return;
+          }
+          var mode = (state.power && !booting && input().id === "tv") ? signClockMode(new Date()) : null;
+          if (mode !== signMode) {
+            if (mode) showSignCard(mode); else hideSignCard();
+          } else if (mode) {
+            fillSignCard(mode);
+          }
+        }
+        /* test playback: 決定 ×3 in quick succession during normal
+           viewing (not in d-data / the guide / the home screen)
+           plays the sign-off card, then the sign-on card, 30 s
+           each — the same durations as the real broadcasts */
+        function noteOkPress() {
+          var now = Date.now();
+          okPressTimes = okPressTimes.filter(function (t) { return now - t < 1500; });
+          okPressTimes.push(now);
+          if (okPressTimes.length >= 3) { okPressTimes = []; startSignTest(); return true; }
+          return false;
+        }
+        function startSignTest() {
+          if (!state.power || booting || input().id !== "tv") return;
+          signTest = true;
+          showSignCard("off");
+          clearTimeout(signTestTimer);
+          signTestTimer = setTimeout(function () {
+            if (!signTest) return;
+            showSignCard("on");
+            signTestTimer = setTimeout(function () { stopSignTest(); }, 30000);
+          }, 30000);
+        }
+        function stopSignTest() {
+          if (!signTest) return;
+          signTest = false;
+          clearTimeout(signTestTimer); signTestTimer = null;
+          hideSignCard();
         }
         /* ---------- weather corner (天気コーナー) ----------
            During a news broadcast, a weather corner is inserted on the
@@ -3597,12 +3860,12 @@
         /* ---------- program guide (番組表) ----------
            A 地デジ-style EPG like a real TV's: channel columns across
            the top, hours down the left side, one programme per cell.
-           Five channels are listed — 総合テレビ (1ch) and 教育テレビ
-           (2ch), whose programmes are ニュース all day, スポーツテレビ
-           (3ch), whose programmes are スポーツニュース all day,
-           株チャンネル (4ch), whose programmes are 株価情報 all day,
-           地震チャンネル (5ch), whose programmes are 地震情報 all day, and
-           天気チャンネル (10ch), whose programmes are 天気予報 all day.
+           All twelve terrestrial channels are listed, each with
+           its all-day programme: ニュース (1/2ch), スポーツニュース
+           (3ch), 株価情報 (4ch), 地震情報 (5ch), 交通情報 (6ch),
+           国際ニュース (7ch), エンタメニュース (8ch), 今日は何の日
+           (9ch), 天気予報 (10ch), 世界の料理 (11ch), 宇宙・星空
+           (12ch).
            The broadcast day runs 5:00–29:00 and the cell for the
            current hour is highlighted as 放送中.
            The grid shows a window of EPG_CH_WIN channel columns at a
@@ -3646,7 +3909,13 @@
           { ch: GROUPS.tdt.channels[2], code: "031", title: "スポーツニュース" },
           { ch: GROUPS.tdt.channels[3], code: "041", title: "株価情報" },
           { ch: GROUPS.tdt.channels[4], code: "051", title: "地震情報" },
-          { ch: GROUPS.tdt.channels[9], code: "101", title: "天気予報" }
+          { ch: GROUPS.tdt.channels[5], code: "061", title: "交通情報" },
+          { ch: GROUPS.tdt.channels[6], code: "071", title: "国際ニュース" },
+          { ch: GROUPS.tdt.channels[7], code: "081", title: "エンタメニュース" },
+          { ch: GROUPS.tdt.channels[8], code: "091", title: "今日は何の日" },
+          { ch: GROUPS.tdt.channels[9], code: "101", title: "天気予報" },
+          { ch: GROUPS.tdt.channels[10], code: "111", title: "世界の料理" },
+          { ch: GROUPS.tdt.channels[11], code: "121", title: "宇宙・星空" }
         ];
         function epgBaseDate() {
           var now = new Date();
@@ -3820,7 +4089,7 @@
           { name: "シドニー",     lat: -33.8688, lon: 151.2093 }
         ];
         function wxChActive() {
-          return state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 10;
+          return state.power && !booting && !isOffAir() && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 10;
         }
         var wxChBody = document.getElementById("wxChBody");
         var wxChSub = document.getElementById("wxChSub");
@@ -4192,7 +4461,7 @@
            the data time. Up moves are red and down moves are blue,
            the Japanese market convention. */
         function stkChActive() {
-          return state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 4;
+          return state.power && !booting && !isOffAir() && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 4;
         }
         var stkBody = document.getElementById("stkBody");
         var stkSub = document.getElementById("stkSub");
@@ -4372,8 +4641,8 @@
             "&range=1d&interval=5m";
           var enc = encodeURIComponent(raw);
           return firstOkBytes([
-            function () { return fetchBytesT("https://proxy.cors.dev/" + raw, 12000); },
-            function () { return fetchBytesT("https://api.allorigins.win/raw?url=" + enc, 12000); }
+            function () { return fetchBytesT("https://proxy.cors.dev/" + raw, 15000); },
+            function () { return fetchBytesT("https://api.allorigins.win/raw?url=" + enc, 15000); }
           ]).then(function (buf) {
             var j = JSON.parse(decodeBytes(buf));
             var res = j && j.spark && j.spark.result;
@@ -4839,7 +5108,7 @@
            and tuning in refetches when the data is missing or
            older than five minutes. */
         function eqChActive() {
-          return state.power && !booting && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 5;
+          return state.power && !booting && !isOffAir() && input().id === "tv" && (state.tuner === "tdt" || state.tuner === "ana") && curChNum() === 5;
         }
         var eqChBody = document.getElementById("eqChBody");
         var eqChSub = document.getElementById("eqChSub");
@@ -5207,6 +5476,948 @@
           }, EQCH_PAGE_MS);
         }
 
+        /* ---------- info channels (地デジ6/9/11/12ch) ----------
+           Four more full-screen channels fed by key-free APIs,
+           sharing one view (see the .ifch styles) and the stock /
+           earthquake channels' pattern: pages rotate every 12
+           seconds, data is fetched on tune-in and refreshed while
+           watching, and the analog group airs the same programmes
+           (its *Active check accepts "ana" like the others).
+             6ch 交通テレビ: railway delay information from
+               live official sources — JR West's own train-guide
+               API (train-guide.westjr.co.jp, all five areas, with
+               line names resolved from each area's master file),
+               Tokyo's Toei lines via the keyless ODPT public
+               host (api-public.odpt.org), and JR East's Kanto
+               area operation page (traininfo.jreast.co.jp,
+               HTML parsed in-page; Kanto JR lines only). The
+               previous source, the RTI GIKEN free delay feed,
+               stopped answering altogether (empty replies /
+               timeouts on every route), so it was replaced.
+               Each source is fetched independently: whichever
+               answers are merged into one list, one page per
+               nine disrupted lines; when no source lists a
+               disruption, the channel says so instead of
+               inventing delays, and when every source fails the
+               channel shows 受信できません with the last-check
+               time — stale traffic data is never shown.
+             9ch 教養テレビ: Wikipedia (日本語版) — 今日は何の日
+               (the date article's できごと / 記念日・年中行事 /
+               誕生日 sections, via the MediaWiki extracts API)
+               and the most-read articles ranking (Wikimedia
+               pageviews, two days back — the freshest day the
+               API has loaded).
+             11ch 料理テレビ: Japanese dishes from the
+               Japanese Wikipedia REST API lead (summary extract
+               + photo, Japanese from the source), followed by
+               TheMealDB — eight random world dishes, one page
+               each with photo, area / category, the ingredient
+               list and a 作り方 (instructions) excerpt.
+               TheMealDB is English-only, so the dish name,
+               ingredients, measures and instructions are
+               translated to Japanese at fetch time (MyMemory,
+               cached per string for the session) and then run
+               through the built-in dictionaries, so when
+               MyMemory's free quota runs out the ingredients,
+               measures and common cooking terms still display
+               in Japanese instead of falling back to English.
+             12ch ほしぞらテレビ: the ISS's live position and
+               today's Tokyo sky — sunrise / sunset / daylight
+               length and the moon's phase from
+               sunrise-sunset.org v2 (credited in the footer).
+               The ISS position used
+               to come from wheretheiss.at, which regularly took
+               6–10 seconds (and its fellow free ISS API,
+               open-notify, has stopped answering entirely); it
+               is now computed in-page from CelesTrak's official
+               TLE orbit elements via satellite.js, which answers
+               in well under a second and stays valid for days —
+               wheretheiss.at remains only as a fallback.
+           All four APIs send CORS headers of their own, so the
+           fetches are direct (through the shared byte fetcher,
+           which also handles the decoding). */
+        function infoChNum() {
+          if ((state.tuner !== "tdt" && state.tuner !== "ana") || input().id !== "tv") return 0;
+          var n = curChNum();
+          return (n === 6 || n === 9 || n === 11 || n === 12) ? n : 0;
+        }
+        function infoActive() {
+          return state.power && !booting && !isOffAir() && infoChNum() !== 0;
+        }
+        var infoView = document.getElementById("infoView");
+        var infoTitleEl = document.getElementById("infoTitle");
+        var infoSubEl = document.getElementById("infoSub");
+        var infoBody = document.getElementById("infoBody");
+        var infoFootEl = document.getElementById("infoFoot");
+        var infoDotsEl = document.getElementById("infoDots");
+        var INFO_TITLES = { 6: "交通情報", 9: "今日は何の日", 11: "世界の料理", 12: "宇宙・星空" };
+        var INFO_FOOTS = {
+          6: "出典：JR東日本 関東エリア運行情報／JR西日本 列車走行位置／東京都交通局（ODPT）",
+          9: "出典：Wikipedia（日本語版）",
+          11: "出典：TheMealDB（世界の料理レシピ）・Wikipedia（日本料理）／日本語訳：MyMemory・内蔵辞書",
+          12: "ISS位置：CelesTrakの軌道要素（TLE）から算出／日の出・日の入り・月のデータ：sunrise-sunset.org（東京）"
+        };
+        var INFO_PAGE_MS = 12000;
+        var infoOn = false;
+        var infoCh = 0;
+        var infoPage = 0;
+        var infoTimer = null;
+        var infoCache = {
+          6: { state: "idle", at: 0, loading: false, data: null },
+          9: { state: "idle", at: 0, loading: false, data: null },
+          11: { state: "idle", at: 0, loading: false, data: null },
+          12: { state: "idle", at: 0, loading: false, data: null }
+        };
+        /* JSON fetch for the info channels (6/9/11/12ch): the
+           direct fetch and both CORS proxies race in parallel and
+           the first success wins — the same pattern as the news
+           feeds. This used to be a single direct fetch with no
+           fallback, and whole channels went dark whenever their
+           one source had no usable CORS header (the Wikipedia API
+           only answers CORS when asked with origin=*), ran slowly
+           (wheretheiss.at regularly takes 7+ seconds) or was down
+           — the viewer reported too many channels receiving
+           nothing at all. */
+        function fetchJsonRace(url) {
+          var enc = encodeURIComponent(url);
+          return firstOkBytes([
+            function () { return fetchBytesT(url, 12000); },
+            function () { return fetchBytesT("https://proxy.cors.dev/" + url, 15000); },
+            function () { return fetchBytesT("https://api.allorigins.win/raw?url=" + enc, 15000); }
+          ]).then(function (b) { return JSON.parse(decodeBytes(b)); });
+        }
+        /* same three-route race, for plain-text payloads
+           (the CelesTrak TLE file 12ch propagates the ISS from) */
+        function fetchTextRace(url) {
+          var enc = encodeURIComponent(url);
+          return firstOkBytes([
+            function () { return fetchBytesT(url, 12000); },
+            function () { return fetchBytesT("https://proxy.cors.dev/" + url, 15000); },
+            function () { return fetchBytesT("https://api.allorigins.win/raw?url=" + enc, 15000); }
+          ]).then(function (b) { return decodeBytes(b); });
+        }
+        function infoFmtMD(d) {
+          return (d.getMonth() + 1) + "月" + d.getDate() + "日";
+        }
+        function infoFmtHM(d) {
+          var mm = d.getMinutes();
+          return d.getHours() + ":" + (mm < 10 ? "0" + mm : mm);
+        }
+        function infoTrunc(s, n) {
+          s = String(s || "");
+          return s.length > n ? s.slice(0, n - 1) + "…" : s;
+        }
+        /* ----- 6ch: railway delays (JR West API + Toei ODPT + JR East Kanto page) -----
+           The old RTI GIKEN free delay feed (tetsudo.rti-giken.jp)
+           no longer answers at all — direct requests get an empty
+           reply and the proxies time out — so 6ch now merges two
+           live official sources, each fetched on its own so one
+           being down never darkens the channel:
+             - JR West train-guide API: per-area traffic info for
+               近畿 / 北陸 / 岡山 / 広島 / 山陰, line names resolved
+               from each area's master file (fetched once, then
+               kept in memory). Entries carry status, cause and
+               the affected section; express entries carry the
+               train names.
+             - Toei (Tokyo) via the keyless ODPT public host,
+               which answers CORS itself: every line whose status
+               text is not the all-clear message is listed with
+               the operator's own wording.
+           Items are normalised to { company, name, status,
+           cause, section, text } for the page builder. */
+        var JRW_AREAS = ["kinki", "hokuriku", "okayama", "hiroshima", "sanin"];
+        var jrwLineNames = {};
+        var toeiLineNames = null;
+        function jrwMaster(area) {
+          if (jrwLineNames[area]) return Promise.resolve(jrwLineNames[area]);
+          return fetchJsonRace("https://www.train-guide.westjr.co.jp/api/v3/area_" + area + "_master.json").then(function (m) {
+            var map = {}, lines = (m && m.lines) || {};
+            Object.keys(lines).forEach(function (k) { map[k] = (lines[k] && lines[k].name) || k; });
+            if (Object.keys(map).length) jrwLineNames[area] = map;
+            return map;
+          }).catch(function () { return {}; });
+        }
+        function jrwAreaItems(area) {
+          return Promise.all([
+            fetchJsonRace("https://www.train-guide.westjr.co.jp/api/v3/area_" + area + "_trafficinfo.json"),
+            jrwMaster(area)
+          ]).then(function (r) {
+            var info = r[0] || {}, names = r[1] || {}, out = [];
+            Object.keys(info.lines || {}).forEach(function (k) {
+              var it = info.lines[k] || {};
+              var sec = "";
+              if (it.section && (it.section.from || it.section.to)) sec = String(it.section.from || "") + "～" + String(it.section.to || "");
+              out.push({ company: "JR西日本", name: names[k] || k, status: it.status || "", cause: it.cause || "", section: sec, text: "" });
+            });
+            Object.keys(info.express || {}).forEach(function (k) {
+              var it = info.express[k] || {};
+              var ln = names[k] || "";
+              out.push({ company: "JR西日本", name: (ln ? ln + "　" : "") + (it.name || ""), status: it.status || "", cause: it.cause || "", section: "", text: "" });
+            });
+            return out;
+          });
+        }
+        function toeiItems() {
+          var namesP = toeiLineNames ? Promise.resolve(toeiLineNames)
+            : fetchJsonRace("https://api-public.odpt.org/api/v4/odpt:Railway?odpt:operator=odpt.Operator:Toei").then(function (j) {
+                var map = {};
+                (j || []).forEach(function (rw) { if (rw["owl:sameAs"]) map[rw["owl:sameAs"]] = rw["dc:title"] || ""; });
+                if (Object.keys(map).length) toeiLineNames = map;
+                return map;
+              }).catch(function () { return {}; });
+          var infoP = fetchJsonRace("https://api-public.odpt.org/api/v4/odpt:TrainInformation?odpt:operator=odpt.Operator:Toei");
+          return Promise.all([infoP, namesP]).then(function (r) {
+            if (!Array.isArray(r[0])) throw new Error("bad toei feed");
+            var out = [];
+            r[0].forEach(function (it) {
+              var txt = ((it["odpt:trainInformationText"] || {}).ja || "").trim();
+              if (!txt || /遅延はありません/.test(txt)) return;
+              var rw = it["odpt:railway"] || "";
+              out.push({ company: "都営", name: r[1][rw] || rw.replace("odpt.Railway:Toei.", ""), status: "", cause: "", section: "", text: txt });
+            });
+            return out;
+          });
+        }
+        /* JR East — Kanto area operation information page
+           (traininfo.jreast.co.jp/train_info/kanto.aspx). The
+           page is plain HTML with no API, so it is fetched
+           through the same three-route race as everything else
+           and parsed in-page: for each known Kanto line name,
+           the text right after the name is checked for the
+           earliest status keyword — a disruption keyword
+           （見合わせ／運休／遅延） makes the line an item with
+           that status and the following detail text, 平常 means
+           the line is running normally and is not listed, and
+           no keyword means nothing is guessed. Coverage is JR
+           East Kanto only (no metro / private railways). The
+           page sits behind a bot wall for some networks: an
+           "Access Denied" answer counts as this source failing,
+           never as data. (At build time the page itself was
+           confirmed live with real statuses — 武蔵野線 遅延,
+           久留里線 運休, 山手線 平常 — while direct fetches
+           from the build server were refused, so whether the
+           proxy routes pass the wall can only be seen on the
+           viewer's network; the other sources still carry the
+           channel when it does not.) */
+        var JRE_LINES = ["山手線", "京浜東北線", "根岸線", "横浜線", "南武線", "鶴見線", "相模線", "中央線快速", "中央線", "中央・総武線各駅停車", "総武線快速", "総武線", "横須賀線", "京葉線", "武蔵野線", "埼京線", "川越線", "東海道線", "伊東線", "宇都宮線", "高崎線", "湘南新宿ライン", "上野東京ライン", "常磐線快速", "常磐線各駅停車", "常磐線", "常磐特別快速", "青梅線", "五日市線", "八高線", "内房線", "外房線", "総武本線", "成田線", "成田エクスプレス", "鹿島線", "久留里線", "東金線", "水戸線", "日光線", "烏山線", "両毛線", "吾妻線", "上越線", "信越本線"];
+        function jreastItems() {
+          return fetchTextRace("https://traininfo.jreast.co.jp/train_info/kanto.aspx").then(function (html) {
+            if (!html || /Access Denied|edgesuite/i.test(html)) throw new Error("jreast unreachable");
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var text = ((doc.body && doc.body.textContent) || "").replace(/\s+/g, " ");
+            if (text.indexOf("関東") < 0 && text.indexOf("山手線") < 0) throw new Error("jreast unexpected page");
+            var out = [];
+            JRE_LINES.forEach(function (ln) {
+              var idx = text.indexOf(ln);
+              if (idx < 0) return;
+              var win = text.slice(idx + ln.length, idx + ln.length + 240);
+              var keys = [["運転見合わせ", "運転見合わせ"], ["運休", "運休"], ["遅延", "遅延"], ["平常", null]];
+              var best = null, bestAt = -1;
+              keys.forEach(function (k) {
+                var at = win.indexOf(k[0]);
+                if (at >= 0 && (bestAt < 0 || at < bestAt)) { bestAt = at; best = k[1]; }
+              });
+              if (!best) return;
+              var detail = win.slice(bestAt, bestAt + 110);
+              /* the detail text ends where the next line's
+                 entry begins */
+              JRE_LINES.forEach(function (other) {
+                if (other === ln) return;
+                var p = detail.indexOf(other, 4);
+                if (p > 0) detail = detail.slice(0, p);
+              });
+              detail = detail.replace(/\s*[>＞»]+\s*$/, "").trim();
+              out.push({ company: "JR東日本", name: ln, status: "", cause: "", section: "", text: detail });
+            });
+            return out;
+          });
+        }
+        function fetchTraffic() {
+          var jobs = JRW_AREAS.map(function (a) { return jrwAreaItems(a).catch(function () { return null; }); });
+          jobs.push(toeiItems().catch(function () { return null; }));
+          jobs.push(jreastItems().catch(function () { return null; }));
+          return Promise.all(jobs).then(function (rs) {
+            var items = [], ok = false;
+            rs.forEach(function (r) { if (r) { ok = true; items = items.concat(r); } });
+            if (!ok) throw new Error("traffic sources unreachable");
+            return { items: items, at: Date.now() };
+          });
+        }
+        /* ----- 9ch: Wikipedia 今日は何の日 + most-read ----- */
+        function wikiSections(extract) {
+          var secs = {}, cur = null;
+          String(extract || "").split("\n").forEach(function (line) {
+            var m = line.match(/^==\s*(.+?)\s*==\s*$/);
+            if (m) { cur = m[1]; if (!secs[cur]) secs[cur] = []; return; }
+            var t = line.trim();
+            if (!cur || !t || t.charAt(0) === "=") return;
+            secs[cur].push(t);
+          });
+          return secs;
+        }
+        function fetchWiki() {
+          var now = new Date();
+          var title = (now.getMonth() + 1) + "月" + now.getDate() + "日";
+          var p1 = fetchJsonRace("https://ja.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&formatversion=2&origin=*&titles=" + encodeURIComponent(title))
+            .then(function (j) {
+              var pages = j && j.query && j.query.pages;
+              var ex = pages && pages[0] && pages[0].extract;
+              if (!ex) throw new Error("no date article");
+              return wikiSections(ex);
+            });
+          function pvUrl(daysAgo) {
+            var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
+            function p2(x) { return (x < 10 ? "0" : "") + x; }
+            return "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ja.wikipedia/all-access/" +
+              d.getFullYear() + "/" + p2(d.getMonth() + 1) + "/" + p2(d.getDate());
+          }
+          function pvFetch(daysAgo) {
+            return fetchJsonRace(pvUrl(daysAgo)).then(function (j) {
+              var arts = j && j.items && j.items[0] && j.items[0].articles;
+              if (!arts || !arts.length) throw new Error("no pageviews");
+              var out = [];
+              arts.forEach(function (a) {
+                var t = String(a.article || "").replace(/_/g, " ");
+                if (!t || t === "メインページ" || /^(特別|ファイル|Wikipedia|ヘルプ|Template|カテゴリ|プロジェクト|ノート|利用者|MediaWiki):/.test(t)) return;
+                if (out.length < 10) out.push({ title: t, views: a.views || 0 });
+              });
+              if (!out.length) throw new Error("no usable articles");
+              var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
+              return { list: out, date: d };
+            });
+          }
+          /* the pageviews API loads data with a lag: yesterday is
+             usually not there yet, so start two days back and
+             fall further back if needed */
+          var p2 = pvFetch(2).catch(function () { return pvFetch(3); }).catch(function () { return pvFetch(4); })
+            .catch(function () { return { list: [], date: null }; });
+          return Promise.all([p1, p2]).then(function (r) {
+            return { secs: r[0], top: r[1], at: Date.now() };
+          });
+        }
+        /* ----- 11ch: TheMealDB world dishes ----- */
+        var MEAL_AREAS = { "Italian": "イタリア料理", "Japanese": "日本料理", "Mexican": "メキシコ料理", "Chinese": "中国料理", "Indian": "インド料理", "French": "フランス料理", "American": "アメリカ料理", "British": "イギリス料理", "Thai": "タイ料理", "Spanish": "スペイン料理", "Greek": "ギリシャ料理", "Turkish": "トルコ料理", "Moroccan": "モロッコ料理", "Egyptian": "エジプト料理", "Filipino": "フィリピン料理", "Vietnamese": "ベトナム料理", "Malaysian": "マレーシア料理", "Indonesian": "インドネシア料理", "Russian": "ロシア料理", "Ukrainian": "ウクライナ料理", "Polish": "ポーランド料理", "Irish": "アイルランド料理", "Canadian": "カナダ料理", "Dutch": "オランダ料理", "Croatian": "クロアチア料理", "Kenyan": "ケニア料理", "Jamaican": "ジャマイカ料理", "Tunisian": "チュニジア料理", "Portuguese": "ポルトガル料理", "Argentinian": "アルゼンチン料理", "Saudi Arabian": "サウジアラビア料理", "Syrian": "シリア料理", "Pakistani": "パキスタン料理", "Persian": "ペルシャ料理", "Norwegian": "ノルウェー料理", "Swedish": "スウェーデン料理" };
+        var MEAL_CATS = { "Beef": "牛肉料理", "Chicken": "鶏肉料理", "Dessert": "デザート", "Lamb": "ラム料理", "Pasta": "パスタ", "Pork": "豚肉料理", "Seafood": "シーフード", "Side": "副菜", "Starter": "前菜", "Vegan": "ヴィーガン", "Vegetarian": "ベジタリアン", "Breakfast": "朝食", "Goat": "ヤギ肉料理", "Miscellaneous": "その他" };
+        /* English → Japanese translation for 11ch (TheMealDB is
+           English-only). Provider: MyMemory's keyless API, the
+           one free translation API that both answers from a
+           browser (CORS *) and returns usable Japanese; Google
+           Translate's unofficial endpoint rate-limits callers
+           away and the LibreTranslate / Lingva public instances
+           were all unreachable when checked. Results are cached
+           per source string for the whole session (ingredient
+           and measure strings repeat heavily between dishes),
+           a daily-quota answer from the provider stops further
+           requests for the session, and any string that cannot
+           be translated simply stays in English — the channel
+           never blocks on translation.
+           Built-in dictionary fallback: MyMemory's free quota
+           runs out partway through a fetch (or is already gone),
+           and until now everything after that point fell back
+           to raw English, so the channel flipped back to
+           English mid-list. Every string — translated or not —
+           now also passes through the built-in dictionaries
+           below: ingredient names (exact match, then word by
+           word), measures (units and quantity words) and common
+           cooking terms (verbs, tools, heat levels) for dish
+           names and instructions. The dictionaries only rewrite
+           text that is still English, so when the quota is dead
+           the ingredients, measures and frequent cooking words
+           stay in Japanese; only words the dictionary does not
+           know (mostly proper dish names) remain in English. */
+        var trCache = {};
+        var trQuotaDead = false;
+        function trJa(text) {
+          var src = String(text || "").trim();
+          if (!src || trQuotaDead) return Promise.resolve(src);
+          if (Object.prototype.hasOwnProperty.call(trCache, src)) return Promise.resolve(trCache[src]);
+          var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(src) + "&langpair=en%7Cja";
+          return fetchJsonRace(url).then(function (j) {
+            var t = j && j.responseData && j.responseData.translatedText;
+            if (!t || /MYMEMORY WARNING|QUOTA|INVALID E-MAIL|NO QUERY SPECIFIED/i.test(t)) {
+              trQuotaDead = true;
+              throw new Error("translation quota");
+            }
+            trCache[src] = t;
+            return t;
+          }).catch(function () { return src; });
+        }
+        /* --- built-in EN→JA dictionaries (quota fallback) --- */
+        var MEAL_DICT_ING = {
+          "chicken": "鶏肉", "chicken breast": "鶏むね肉", "chicken breasts": "鶏むね肉", "chicken thighs": "鶏もも肉", "chicken leg": "鶏もも肉", "chicken wings": "手羽先", "whole chicken": "丸鶏",
+          "beef": "牛肉", "beef steak": "牛肉ステーキ", "minced beef": "牛ひき肉", "ground beef": "牛ひき肉", "beef mince": "牛ひき肉", "stewing beef": "牛肉（煮込み用）", "beef stock": "ビーフストック",
+          "pork": "豚肉", "pork chops": "豚ロース肉", "minced pork": "豚ひき肉", "ground pork": "豚ひき肉", "bacon": "ベーコン", "ham": "ハム", "sausages": "ソーセージ", "sausage": "ソーセージ", "chorizo": "チョリソー",
+          "lamb": "ラム肉", "lamb chops": "ラムチョップ", "minced lamb": "ラムひき肉", "goat meat": "ヤギ肉",
+          "duck": "鴨肉", "turkey": "七面鳥", "veal": "仔牛肉",
+          "salmon": "サーモン", "tuna": "マグロ", "cod": "タラ", "haddock": "コダラ", "sea bass": "スズキ", "mackerel": "サバ", "sardines": "イワシ", "anchovies": "アンチョビ", "anchovy": "アンチョビ",
+          "prawns": "エビ", "shrimp": "エビ", "shrimps": "エビ", "crab": "カニ", "lobster": "ロブスター", "mussels": "ムール貝", "clams": "アサリ", "oysters": "カキ", "scallops": "ホタテ", "squid": "イカ", "octopus": "タコ", "fish": "魚", "smoked salmon": "スモークサーモン", "fish sauce": "魚醤（ナンプラー）",
+          "egg": "卵", "eggs": "卵", "egg yolk": "卵黄", "egg yolks": "卵黄", "egg white": "卵白", "egg whites": "卵白",
+          "milk": "牛乳", "cream": "生クリーム", "double cream": "生クリーム", "single cream": "生クリーム", "sour cream": "サワークリーム", "whipping cream": "ホイップクリーム",
+          "butter": "バター", "unsalted butter": "無塩バター", "cheese": "チーズ", "cheddar cheese": "チェダーチーズ", "parmesan": "パルメザンチーズ", "parmesan cheese": "パルメザンチーズ", "mozzarella": "モッツァレラチーズ", "cream cheese": "クリームチーズ", "feta cheese": "フェタチーズ", "goat cheese": "ヤギチーズ", "yogurt": "ヨーグルト", "yoghurt": "ヨーグルト", "greek yogurt": "ギリシャヨーグルト",
+          "flour": "小麦粉", "plain flour": "薄力粉", "self-raising flour": "ベーキングパウダー入り小麦粉", "bread flour": "強力粉", "corn flour": "コーンフラワー", "cornflour": "コーンスターチ", "cornstarch": "コーンスターチ", "rice flour": "米粉",
+          "sugar": "砂糖", "caster sugar": "グラニュー糖", "granulated sugar": "グラニュー糖", "brown sugar": "ブラウンシュガー", "icing sugar": "粉砂糖", "powdered sugar": "粉砂糖", "demerara sugar": "デメララ糖", "honey": "はちみつ", "maple syrup": "メープルシロップ", "golden syrup": "ゴールデンシロップ", "molasses": "糖蜜",
+          "salt": "塩", "sea salt": "海塩", "black pepper": "黒こしょう", "pepper": "こしょう", "white pepper": "白こしょう", "cayenne pepper": "カイエンペッパー", "chilli powder": "チリパウダー", "chili powder": "チリパウダー", "paprika": "パプリカ（粉）", "smoked paprika": "スモークパプリカ",
+          "cumin": "クミン", "ground cumin": "クミン（粉）", "coriander": "コリアンダー", "ground coriander": "コリアンダー（粉）", "fresh coriander": "パクチー", "cilantro": "パクチー", "turmeric": "ターメリック", "cinnamon": "シナモン", "cinnamon stick": "シナモンスティック", "nutmeg": "ナツメグ", "ginger": "ショウガ", "ground ginger": "ショウガ（粉）", "fresh ginger": "生ショウガ", "garam masala": "ガラムマサラ", "curry powder": "カレー粉", "cardamom": "カルダモン", "cloves": "クローブ", "bay leaves": "ローリエ", "bay leaf": "ローリエ", "thyme": "タイム", "rosemary": "ローズマリー", "oregano": "オレガノ", "basil": "バジル", "fresh basil": "バジル", "parsley": "パセリ", "fresh parsley": "パセリ", "mint": "ミント", "fresh mint": "ミント", "dill": "ディル", "sage": "セージ", "tarragon": "タラゴン", "chives": "チャイブ", "saffron": "サフラン", "vanilla": "バニラ", "vanilla extract": "バニラエッセンス", "star anise": "八角", "fennel seeds": "フェンネルシード", "mustard seeds": "マスタードシード", "mustard": "マスタード", "dijon mustard": "ディジョンマスタード",
+          "olive oil": "オリーブオイル", "vegetable oil": "サラダ油", "sunflower oil": "ひまわり油", "sesame oil": "ごま油", "coconut oil": "ココナッツオイル", "oil": "油", "vinegar": "酢", "red wine vinegar": "赤ワインビネガー", "white wine vinegar": "白ワインビネガー", "balsamic vinegar": "バルサミコ酢", "rice vinegar": "米酢", "apple cider vinegar": "リンゴ酢",
+          "soy sauce": "しょうゆ", "dark soy sauce": "濃口しょうゆ", "light soy sauce": "薄口しょうゆ", "oyster sauce": "オイスターソース", "worcestershire sauce": "ウスターソース", "tomato sauce": "トマトソース", "tomato puree": "トマトピューレ", "tomato paste": "トマトペースト", "passata": "トマトパッサータ", "ketchup": "ケチャップ", "mayonnaise": "マヨネーズ", "hot sauce": "ホットソース", "sriracha": "シラチャーソース", "miso": "味噌", "mirin": "みりん", "sake": "酒", "dashi": "だし",
+          "onion": "玉ねぎ", "onions": "玉ねぎ", "red onion": "赤玉ねぎ", "red onions": "赤玉ねぎ", "spring onions": "青ねぎ", "spring onion": "青ねぎ", "green onions": "青ねぎ", "shallots": "エシャロット", "shallot": "エシャロット", "leek": "リーキ（西洋ねぎ）", "leeks": "リーキ（西洋ねぎ）",
+          "garlic": "にんにく", "garlic clove": "にんにく", "garlic cloves": "にんにく", "ginger root": "ショウガ",
+          "potato": "じゃがいも", "potatoes": "じゃがいも", "sweet potato": "さつまいも", "sweet potatoes": "さつまいも", "new potatoes": "新じゃがいも",
+          "carrot": "にんじん", "carrots": "にんじん", "tomato": "トマト", "tomatoes": "トマト", "cherry tomatoes": "ミニトマト", "chopped tomatoes": "カットトマト", "tinned tomatoes": "トマト缶", "canned tomatoes": "トマト缶",
+          "bell pepper": "パプリカ", "red pepper": "赤パプリカ", "green pepper": "ピーマン", "yellow pepper": "黄パプリカ", "peppers": "パプリカ", "chilli": "唐辛子", "chillies": "唐辛子", "red chilli": "赤唐辛子", "green chilli": "青唐辛子", "jalapeno": "ハラペーニョ",
+          "cucumber": "きゅうり", "courgette": "ズッキーニ", "zucchini": "ズッキーニ", "aubergine": "なす", "eggplant": "なす", "squash": "かぼちゃ", "butternut squash": "バターナッツかぼちゃ", "pumpkin": "かぼちゃ",
+          "cabbage": "キャベツ", "lettuce": "レタス", "spinach": "ほうれん草", "kale": "ケール", "broccoli": "ブロッコリー", "cauliflower": "カリフラワー", "celery": "セロリ", "mushrooms": "きのこ", "mushroom": "きのこ", "button mushrooms": "マッシュルーム", "shiitake mushrooms": "しいたけ", "corn": "とうもろこし", "sweetcorn": "スイートコーン", "peas": "グリーンピース", "green beans": "さやいんげん", "beans": "豆", "kidney beans": "キドニービーンズ", "black beans": "黒豆（ブラックビーンズ）", "chickpeas": "ひよこ豆", "lentils": "レンズ豆", "red lentils": "赤レンズ豆", "bean sprouts": "もやし", "bamboo shoots": "たけのこ", "water chestnuts": "くわい", "tofu": "豆腐", "avocado": "アボカド", "avocados": "アボカド", "olives": "オリーブ", "black olives": "黒オリーブ", "green olives": "グリーンオリーブ", "capers": "ケッパー", "pickles": "ピクルス", "gherkins": "ピクルス",
+          "lemon": "レモン", "lemons": "レモン", "lemon juice": "レモン汁", "lemon zest": "レモンの皮", "lime": "ライム", "limes": "ライム", "lime juice": "ライム汁", "orange": "オレンジ", "oranges": "オレンジ", "orange juice": "オレンジジュース", "orange zest": "オレンジの皮",
+          "apple": "りんご", "apples": "りんご", "banana": "バナナ", "bananas": "バナナ", "strawberries": "いちご", "strawberry": "いちご", "blueberries": "ブルーベリー", "raspberries": "ラズベリー", "cherries": "さくらんぼ", "grapes": "ぶどう", "peach": "桃", "peaches": "桃", "pear": "洋梨", "pears": "洋梨", "mango": "マンゴー", "pineapple": "パイナップル", "coconut": "ココナッツ", "coconut milk": "ココナッツミルク", "coconut cream": "ココナッツクリーム", "desiccated coconut": "ココナッツフレーク", "raisins": "レーズン", "dates": "デーツ", "figs": "いちじく", "almonds": "アーモンド", "ground almonds": "アーモンドパウダー", "walnuts": "くるみ", "pecans": "ピーカンナッツ", "cashews": "カシューナッツ", "cashew nuts": "カシューナッツ", "peanuts": "ピーナッツ", "peanut butter": "ピーナッツバター", "hazelnuts": "ヘーゼルナッツ", "pistachios": "ピスタチオ", "pine nuts": "松の実", "sesame seeds": "ごま", "sunflower seeds": "ひまわりの種",
+          "rice": "米", "basmati rice": "バスマティライス", "jasmine rice": "ジャスミンライス", "arborio rice": "アルボリオ米", "brown rice": "玄米", "long grain rice": "長粒米", "rice noodles": "ライスヌードル", "noodles": "麺", "egg noodles": "中華麺", "pasta": "パスタ", "spaghetti": "スパゲッティ", "penne": "ペンネ", "macaroni": "マカロニ", "lasagne sheets": "ラザニアシート", "couscous": "クスクス", "quinoa": "キヌア", "bulgur wheat": "ブルグル", "oats": "オーツ麦", "breadcrumbs": "パン粉", "bread": "パン", "bread rolls": "ロールパン", "tortillas": "トルティーヤ", "flour tortillas": "トルティーヤ", "puff pastry": "パイシート", "filo pastry": "フィロ生地", "shortcrust pastry": "タルト生地", "pizza base": "ピザ生地",
+          "water": "水", "stock": "だし汁", "chicken stock": "チキンストック", "vegetable stock": "野菜ストック", "beef stock cube": "ビーフストック（固形）", "stock cube": "固形ストック", "red wine": "赤ワイン", "white wine": "白ワイン", "wine": "ワイン", "beer": "ビール", "brandy": "ブランデー", "vodka": "ウォッカ", "rum": "ラム酒",
+          "chocolate": "チョコレート", "dark chocolate": "ダークチョコレート", "milk chocolate": "ミルクチョコレート", "white chocolate": "ホワイトチョコレート", "cocoa powder": "ココアパウダー", "cocoa": "ココア", "coffee": "コーヒー", "tea": "紅茶", "green tea": "緑茶", "matcha": "抹茶",
+          "baking powder": "ベーキングパウダー", "baking soda": "重曹", "bicarbonate of soda": "重曹", "yeast": "イースト", "gelatine": "ゼラチン", "gelatin": "ゼラチン", "corn syrup": "コーンシロップ", "jam": "ジャム", "custard": "カスタード", "ice cream": "アイスクリーム", "whipped cream": "ホイップクリーム",
+          "mixed herbs": "ミックスハーブ", "italian seasoning": "イタリアンシーズニング", "herbs": "ハーブ", "spices": "スパイス", "seasoning": "調味料", "salt and pepper": "塩こしょう"
+        };
+        function mealDictIng(s) {
+          var src = String(s || "").trim();
+          if (!src) return src;
+          var hit = MEAL_DICT_ING[src.toLowerCase()];
+          if (hit) return hit;
+          /* no exact match: translate word by word so compounds
+             like "Smoked Haddock" or "Baby Potatoes" still come
+             out mostly Japanese */
+          var words = src.split(/([\s\-\/]+)/).map(function (w) {
+            if (/^[\s\-\/]+$/.test(w) || !w) return w;
+            var lw = w.toLowerCase().replace(/[,.;]+$/, "");
+            var suffix = w.slice(lw.length);
+            var jw = MEAL_DICT_ING[lw];
+            if (!jw && /s$/.test(lw)) jw = MEAL_DICT_ING[lw.replace(/ies$/, "y").replace(/es$/, "").replace(/s$/, "")] || MEAL_DICT_ING[lw.replace(/s$/, "")];
+            if (!jw) {
+              var tw = MEAL_TERM_MAP[lw];
+              if (tw) jw = tw;
+            }
+            return jw ? jw + suffix : w;
+          });
+          return words.join("");
+        }
+        /* measures: units and quantity words. g / ml / kg stay as
+           they are — they are the normal Japanese recipe units —
+           while spoon / cup / count units become Japanese. */
+        var MEAL_MEASURE_RES = [
+          [/\btablespoons?\b/gi, "大さじ"], [/\btbsp\b\.?/gi, "大さじ"],
+          [/\bteaspoons?\b/gi, "小さじ"], [/\btsp\b\.?/gi, "小さじ"],
+          [/\bcups?\b/gi, "カップ"],
+          [/\bounces?\b/gi, "オンス"], [/\boz\b\.?/gi, "オンス"],
+          [/\bpounds?\b/gi, "ポンド"], [/\blbs?\b\.?/gi, "ポンド"],
+          [/\blitres?\b/gi, "L"], [/\bliters?\b/gi, "L"],
+          [/\bpinch(?:es)?\b/gi, "ひとつまみ"],
+          [/\bdash(?:es)?\b/gi, "少々"],
+          [/\bcans?\b/gi, "缶"], [/\btins?\b/gi, "缶"],
+          [/\bcloves?\b/gi, "片"],
+          [/\bslices?\b/gi, "枚"],
+          [/\bsheets?\b/gi, "枚"],
+          [/\bbunch(?:es)?\b/gi, "束"],
+          [/\bsprigs?\b/gi, "枝"],
+          [/\bstalks?\b/gi, "本"],
+          [/\bheads?\b/gi, "個"],
+          [/\bpieces?\b/gi, "個"],
+          [/\bpackets?\b/gi, "袋"], [/\bpacks?\b/gi, "袋"], [/\bbags?\b/gi, "袋"],
+          [/\bbottles?\b/gi, "本"],
+          [/\bbox(?:es)?\b/gi, "箱"],
+          [/\bdrops?\b/gi, "滴"],
+          [/\bhandful\b/gi, "ひとつかみ"],
+          [/\bwhole\b/gi, "丸ごと"],
+          [/\bto taste\b/gi, "適量"],
+          [/\bfor serving\b/gi, "盛り付け用"],
+          [/\bfor garnish\b/gi, "飾り用"],
+          [/\bhalf\b/gi, "1/2"], [/\bquarter\b/gi, "1/4"]
+        ];
+        function mealDictMeasure(s) {
+          var t = String(s || "").trim();
+          if (!t) return t;
+          MEAL_MEASURE_RES.forEach(function (pair) { t = t.replace(pair[0], pair[1]); });
+          /* whatever words remain get the ingredient dictionary
+             treatment ("1 can Chopped Tomatoes" → トマト缶…) */
+          if (/[A-Za-z]/.test(t)) t = mealDictIng(t);
+          return t.replace(/\s+/g, " ").trim();
+        }
+        /* common cooking terms for dish names and instructions:
+           phrase pairs, longest first, word-boundary matched */
+        var MEAL_TERMS = [
+          ["salt and pepper", "塩こしょう"], ["olive oil", "オリーブオイル"], ["vegetable oil", "サラダ油"], ["sesame oil", "ごま油"],
+          ["soy sauce", "しょうゆ"], ["fish sauce", "魚醤"], ["tomato sauce", "トマトソース"], ["cream cheese", "クリームチーズ"],
+          ["baking powder", "ベーキングパウダー"], ["baking soda", "重曹"], ["lemon juice", "レモン汁"], ["lime juice", "ライム汁"],
+          ["coconut milk", "ココナッツミルク"], ["peanut butter", "ピーナッツバター"], ["spring onions", "青ねぎ"], ["bell pepper", "パプリカ"],
+          ["bring to the boil", "沸騰させる"], ["bring to a boil", "沸騰させる"], ["reduce the heat", "弱火にする"],
+          ["medium heat", "中火"], ["low heat", "弱火"], ["high heat", "強火"], ["medium-high heat", "中強火"], ["medium-low heat", "弱めの中火"],
+          ["frying pan", "フライパン"], ["baking tray", "天板"], ["baking dish", "耐熱皿"], ["large bowl", "大きめのボウル"], ["large pan", "大きめのフライパン"], ["large pot", "大きな鍋"],
+          ["set aside", "取り置く"], ["golden brown", "きつね色"], ["to taste", "適量"], ["on top of", "の上に"], ["in half", "半分に"],
+          ["preheat", "予熱する"], ["oven", "オーブン"], ["saucepan", "鍋"], ["skillet", "フライパン"], ["wok", "中華鍋"], ["grill", "グリル"], ["freezer", "冷凍庫"], ["fridge", "冷蔵庫"], ["refrigerator", "冷蔵庫"],
+          ["add", "加える"], ["stir", "混ぜる"], ["mix", "混ぜる"], ["whisk", "泡立てる"], ["beat", "混ぜる"], ["fold", "さっくり混ぜる"],
+          ["fry", "炒める"], ["stir-fry", "炒める"], ["deep-fry", "揚げる"], ["bake", "焼く"], ["roast", "ローストする"], ["boil", "茹でる"], ["simmer", "煮込む"], ["steam", "蒸す"], ["cook", "加熱する"], ["heat", "温める"], ["grilled", "グリルした"], ["roasted", "ローストした"], ["fried", "揚げた"], ["baked", "焼いた"], ["steamed", "蒸した"], ["boiled", "茹でた"],
+          ["chop", "刻む"], ["chopped", "刻んだ"], ["slice", "薄切りにする"], ["sliced", "薄切りの"], ["dice", "さいの目に切る"], ["diced", "さいの目切りの"], ["mince", "みじん切りにする"], ["minced", "みじん切りの"], ["finely", "細かく"], ["roughly", "粗く"],
+          ["peel", "皮をむく"], ["peeled", "皮をむいた"], ["grate", "すりおろす"], ["grated", "すりおろした"], ["crush", "つぶす"], ["crushed", "つぶした"], ["squeeze", "絞る"], ["drain", "水気を切る"], ["drained", "水気を切った"], ["rinse", "洗う"], ["wash", "洗う"], ["soak", "浸す"], ["marinate", "漬け込む"],
+          ["pour", "注ぐ"], ["sprinkle", "ふりかける"], ["season", "味付けする"], ["cover", "蓋をする"], ["remove", "取り除く"], ["cut", "切る"], ["place", "置く"], ["serve", "盛り付ける"], ["served", "盛り付けた"], ["garnish", "飾る"], ["toss", "和える"], ["knead", "こねる"], ["roll", "伸ばす"], ["stuff", "詰める"], ["wrap", "包む"], ["tie", "結ぶ"], ["cool", "冷ます"], ["chill", "冷やす"], ["rest", "休ませる"], ["leave", "置く"], ["return", "戻す"], ["turn", "返す"], ["stirring", "混ぜながら"], ["occasionally", "時々"], ["meanwhile", "その間に"], ["finally", "最後に"], ["then", "次に"], ["first", "最初に"],
+          ["minutes", "分"], ["minute", "分"], ["hours", "時間"], ["hour", "時間"], ["seconds", "秒"], ["degrees", "度"],
+          ["until", "まで"], ["tender", "柔らかく"], ["smooth", "なめらか"], ["thick", "とろみのある"], ["thin", "薄く"], ["crispy", "カリカリに"], ["soft", "柔らかく"], ["hot", "熱い"], ["cold", "冷たい"], ["warm", "温かい"], ["fresh", "新鮮な"], ["dried", "乾燥した"], ["raw", "生の"], ["cooked", "加熱した"], ["remaining", "残りの"], ["mixture", "混ぜ合わせたもの"], ["dough", "生地"], ["batter", "衣"], ["sauce", "ソース"], ["soup", "スープ"], ["salad", "サラダ"], ["stew", "シチュー"], ["curry", "カレー"], ["pie", "パイ"], ["cake", "ケーキ"], ["bread", "パン"], ["cheese", "チーズ"], ["butter", "バター"], ["cream", "クリーム"], ["milk", "牛乳"], ["water", "水"], ["oil", "油"], ["salt", "塩"], ["sugar", "砂糖"], ["flour", "小麦粉"],
+          ["chicken", "鶏肉"], ["beef", "牛肉"], ["pork", "豚肉"], ["lamb", "ラム肉"], ["fish", "魚"], ["egg", "卵"], ["eggs", "卵"], ["rice", "米"], ["potato", "じゃがいも"], ["potatoes", "じゃがいも"], ["onion", "玉ねぎ"], ["onions", "玉ねぎ"], ["garlic", "にんにく"], ["ginger", "ショウガ"], ["tomato", "トマト"], ["tomatoes", "トマト"], ["carrot", "にんじん"], ["carrots", "にんじん"], ["lemon", "レモン"], ["lime", "ライム"], ["orange", "オレンジ"], ["apple", "りんご"], ["herbs", "ハーブ"], ["spices", "スパイス"], ["leaves", "葉"], ["leaf", "葉"], ["skin", "皮"], ["bone", "骨"], ["seeds", "種"], ["juice", "汁"], ["zest", "皮"], ["pieces", "切れ"], ["piece", "切れ"], ["top", "上"], ["side", "横"], ["bowl", "ボウル"], ["pan", "フライパン"], ["pot", "鍋"], ["plate", "皿"], ["dish", "皿"]
+        ];
+        var MEAL_TERM_MAP = {};
+        var MEAL_TERM_RES = MEAL_TERMS.slice().sort(function (a, b) { return b[0].length - a[0].length; }).map(function (pair) {
+          if (pair[0].indexOf(" ") < 0 && !MEAL_TERM_MAP[pair[0]]) MEAL_TERM_MAP[pair[0]] = pair[1];
+          return [new RegExp("\\b" + pair[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi"), pair[1]];
+        });
+        function mealDictText(s) {
+          var t = String(s || "");
+          if (!/[A-Za-z]/.test(t)) return t;
+          MEAL_TERM_RES.forEach(function (pair) { t = t.replace(pair[0], pair[1]); });
+          return t;
+        }
+        function mealHowExcerpt(m) {
+          var s = String(m.strInstructions || "").replace(/\s+/g, " ").trim();
+          if (s.length <= 420) return s;
+          var cut = s.slice(0, 420);
+          var end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("。"));
+          return (end > 120 ? cut.slice(0, end + 1) : cut) + " …";
+        }
+        function translateMeal(meal) {
+          var jobs = [trJa(meal.name).then(function (t) { meal.name = mealDictText(t); })];
+          meal.ings.forEach(function (g) {
+            jobs.push(trJa(g.name).then(function (t) { g.name = mealDictIng(t); }));
+            if (g.measure) jobs.push(trJa(g.measure).then(function (t) { g.measure = mealDictMeasure(t); }));
+          });
+          if (meal.how) jobs.push(trJa(meal.how).then(function (t) { meal.how = mealDictText(t); }));
+          return Promise.all(jobs).then(function () { return meal; });
+        }
+        /* Japanese dishes from the Japanese Wikipedia REST API
+           (page summary: title / extract / photo). Verified by an
+           actual fetch at build time (寿司 returned a Japanese
+           extract and photo). These pages are Japanese from the
+           source, so they lead the channel: even when every other
+           route is having a bad day, the first pages the viewer
+           sees are proper Japanese. A dish whose summary cannot
+           be fetched is simply skipped. */
+        var WIKI_DISHES = ["寿司", "ラーメン", "天ぷら", "すき焼き", "お好み焼き", "親子丼", "カレーライス", "味噌汁", "焼き鳥", "うどん"];
+        function fetchWikiDishes() {
+          var jobs = WIKI_DISHES.map(function (name) {
+            return fetchJsonRace("https://ja.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(name)).then(function (j) {
+              if (!j || !j.extract) return null;
+              var img = (j.thumbnail && j.thumbnail.source) || (j.originalimage && j.originalimage.source) || "";
+              return {
+                name: name,
+                area: "日本料理",
+                cat: "",
+                img: img,
+                ings: [],
+                how: infoTrunc(String(j.extract).replace(/\s+/g, " ").trim(), 300),
+                howTitle: "説明"
+              };
+            }).catch(function () { return null; });
+          });
+          return Promise.all(jobs).then(function (rs) {
+            return rs.filter(function (m) { return m; });
+          });
+        }
+        function fetchMeals() {
+          var reqs = [fetchWikiDishes().catch(function () { return []; })];
+          for (var i = 0; i < 8; i++) {
+            reqs.push(fetchJsonRace("https://www.themealdb.com/api/json/v1/1/random.php").catch(function () { return null; }));
+          }
+          return Promise.all(reqs).then(function (all) {
+            var wikiMeals = all[0] || [];
+            var rs = all.slice(1);
+            var seen = {}, meals = [];
+            rs.forEach(function (j) {
+              var m = j && j.meals && j.meals[0];
+              if (!m || seen[m.idMeal]) return;
+              seen[m.idMeal] = true;
+              var ings = [];
+              for (var k = 1; k <= 20; k++) {
+                var ing = String(m["strIngredient" + k] || "").trim();
+                if (!ing) continue;
+                ings.push({ name: ing, measure: String(m["strMeasure" + k] || "").trim() });
+              }
+              meals.push({
+                name: m.strMeal || "",
+                area: MEAL_AREAS[m.strArea] || (m.strArea ? m.strArea + "料理" : ""),
+                cat: MEAL_CATS[m.strCategory] || m.strCategory || "",
+                img: m.strMealThumb || "",
+                ings: ings,
+                how: mealHowExcerpt(m)
+              });
+            });
+            if (!meals.length && !wikiMeals.length) throw new Error("no meals");
+            return Promise.all(meals.map(translateMeal)).then(function (ms) {
+              return { meals: wikiMeals.concat(ms), at: Date.now() };
+            });
+          });
+        }
+        /* ----- 12ch: ISS position + Tokyo sky -----
+           The ISS position is computed locally from CelesTrak's
+           TLE orbit elements (fetched once, then reused for six
+           hours — a TLE stays accurate for days), instead of the
+           wheretheiss.at API, which regularly needed 6–10
+           seconds per answer; wheretheiss.at is kept only as a
+           fallback for when the TLE route or the satellite.js
+           CDN script is unavailable. */
+        var issTle = null;
+        function issFromTle() {
+          function compute() {
+            var now = new Date();
+            var pv = satellite.propagate(issTle.satrec, now);
+            if (!pv || !pv.position || typeof pv.position.x !== "number") throw new Error("propagate failed");
+            var geo = satellite.eciToGeodetic(pv.position, satellite.gstime(now));
+            var v = pv.velocity;
+            return {
+              lat: satellite.degreesLat(geo.latitude),
+              lon: satellite.degreesLong(geo.longitude),
+              alt: geo.height,
+              vel: Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) * 3600
+            };
+          }
+          if (issTle && Date.now() - issTle.at < 6 * 3600 * 1000) return Promise.resolve(compute());
+          if (typeof satellite === "undefined") return Promise.reject(new Error("no satellite.js"));
+          return fetchTextRace("https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE").then(function (txt) {
+            var l1 = "", l2 = "";
+            String(txt).split(/\r?\n/).forEach(function (ln) {
+              var t = ln.replace(/\s+$/, "");
+              if (t.charAt(0) === "1" && t.charAt(1) === " ") l1 = t;
+              if (t.charAt(0) === "2" && t.charAt(1) === " ") l2 = t;
+            });
+            if (!l1 || !l2) throw new Error("no tle lines");
+            issTle = { at: Date.now(), satrec: satellite.twoline2satrec(l1, l2) };
+            return compute();
+          });
+        }
+        function fetchSpace() {
+          var pIss = issFromTle().catch(function () {
+            return fetchJsonRace("https://api.wheretheiss.at/v1/satellites/25544").then(function (j) {
+              if (!j || j.latitude == null) throw new Error("no iss");
+              return { lat: +j.latitude, lon: +j.longitude, alt: +j.altitude, vel: +j.velocity };
+            });
+          }).catch(function () { return null; });
+          /* sunrise / sunset / daylight length / moon phase for
+             Tokyo come from sunrise-sunset.org v2 (free, keyless,
+             CORS-enabled; verified by an actual fetch at build
+             time — it returned Tokyo sunrise 06:35:43, sunset
+             16:27:48 and moon phase "Waning Crescent" with
+             14.04% illumination). Times come back as ISO strings
+             in Asia/Tokyo, so the HH:MM part is used as-is.
+             Attribution to sunrise-sunset.org is required by the
+             service and is shown in the channel footer. */
+          var pSky = fetchJsonRace("https://api.sunrise-sunset.org/v2?lat=35.6762&lng=139.6503").then(function (j) {
+            if (!j || !j.sunrise || !j.sunset) throw new Error("no sky");
+            return {
+              sunrise: j.sunrise, sunset: j.sunset,
+              daylight: (typeof j.day_length === "number" ? j.day_length : null),
+              moonPhase: j.moon_phase || "",
+              moonIllum: (typeof j.moon_illumination === "number" ? j.moon_illumination : null)
+            };
+          }).catch(function () { return null; });
+          return Promise.all([pIss, pSky]).then(function (r) {
+            if (!r[0] && !r[1]) throw new Error("no space data");
+            return { iss: r[0], sky: r[1], at: Date.now() };
+          });
+        }
+        /* moon phase names as returned by sunrise-sunset.org,
+           shown in Japanese */
+        var MOON_PHASE_JA = {
+          "New Moon": "新月", "Waxing Crescent": "三日月", "First Quarter": "上弦の月",
+          "Waxing Gibbous": "満月に近づく月", "Full Moon": "満月", "Waning Gibbous": "満月を過ぎた月",
+          "Last Quarter": "下弦の月", "Waning Crescent": "有明の月"
+        };
+        var INFO_FETCHERS = { 6: fetchTraffic, 9: fetchWiki, 11: fetchMeals, 12: fetchSpace };
+        function ensureInfoData(chN) {
+          var c = infoCache[chN];
+          if (!c || c.loading) return;
+          var staleMs = chN === 12 ? 60000 : 300000;
+          if (c.state === "ok" && Date.now() - c.at < staleMs) return;
+          if (c.state === "err" && Date.now() - c.at < 60000) return;
+          c.loading = true;
+          if (c.state !== "ok") { c.state = "loading"; if (infoOn && infoCh === chN) renderInfo(); }
+          INFO_FETCHERS[chN]().then(function (data) {
+            c.loading = false;
+            c.state = "ok";
+            c.at = Date.now();
+            c.data = data;
+            if (infoOn && infoCh === chN) renderInfo();
+          }).catch(function () {
+            c.loading = false;
+            if (chN === 6) {
+              /* traffic never shows stale data: a failed refresh
+                 drops the old list and shows 受信できません with
+                 the time of this last check instead */
+              c.state = "err";
+              c.data = null;
+            } else if (c.state !== "ok") c.state = "err";
+            c.at = Date.now();
+            if (infoOn && infoCh === chN) renderInfo();
+          });
+        }
+        /* ----- page builders: cached data → pages ----- */
+        function infoChunkRows(rows, per, subBase) {
+          var pages = [];
+          for (var i = 0; i < rows.length; i += per) {
+            var part = rows.slice(i, i + per);
+            var sub = subBase;
+            if (rows.length > per) sub += "（" + (pages.length + 1) + "／" + Math.ceil(rows.length / per) + "）";
+            pages.push({ sub: sub, kind: "list", rows: part });
+          }
+          return pages;
+        }
+        function buildInfoPages(chN, data) {
+          if (chN === 6) {
+            if (!data.items.length) {
+              return [{ sub: "鉄道の遅延情報", kind: "msg", msg: "現在、遅延の情報はありません" }];
+            }
+            var rows = data.items.map(function (it) {
+              if (it.text) return { tag: it.company || "", main: (it.name || "") + "：" + it.text, wrap: true };
+              var bits = [];
+              if (it.status) bits.push(it.status);
+              if (it.section) bits.push(it.section);
+              if (it.cause) bits.push(it.cause);
+              var main = it.name || "";
+              if (bits.length) main += "：" + bits.join("　");
+              return { tag: it.company || "", main: main, wrap: true };
+            });
+            return infoChunkRows(rows, 9, "鉄道の遅延情報");
+          }
+          if (chN === 9) {
+            var pages = [];
+            var todaySub = "今日は何の日（" + infoFmtMD(new Date()) + "）";
+            var ev = (data.secs["できごと"] || []).slice(0, 14).map(function (t) { return { main: infoTrunc(t, 110), wrap: true }; });
+            if (ev.length) pages = pages.concat(infoChunkRows(ev, 7, todaySub + "・できごと"));
+            var an = (data.secs["記念日・年中行事"] || []).slice(0, 7).map(function (t) { return { main: infoTrunc(t, 110), wrap: true }; });
+            if (an.length) pages.push({ sub: todaySub + "・記念日", kind: "list", rows: an });
+            var bi = (data.secs["誕生日"] || []).slice(0, 7).map(function (t) { return { main: infoTrunc(t, 110), wrap: true }; });
+            if (bi.length) pages.push({ sub: todaySub + "・誕生日", kind: "list", rows: bi });
+            if (data.top && data.top.list.length) {
+              var trows = data.top.list.map(function (a, i) {
+                return { rank: (i + 1) + "位", main: a.title, side: a.views ? a.views.toLocaleString("ja-JP") + " 回" : "" };
+              });
+              pages.push({ sub: "よく読まれた記事（" + infoFmtMD(data.top.date) + "）", kind: "list", rows: trows });
+            }
+            if (!pages.length) pages.push({ sub: todaySub, kind: "msg", msg: "今日の情報を取得できませんでした" });
+            return pages;
+          }
+          if (chN === 11) {
+            return data.meals.map(function (m, i) {
+              return { sub: "世界の料理（" + (i + 1) + "／" + data.meals.length + "）", kind: "meal", meal: m };
+            });
+          }
+          /* 12ch */
+          var spages = [];
+          if (data.iss) {
+            var iss = data.iss;
+            spages.push({
+              sub: "国際宇宙ステーション（ISS）の現在位置", kind: "cards",
+              cards: [
+                { name: "緯度", val: (iss.lat >= 0 ? "北緯 " : "南緯 ") + Math.abs(iss.lat).toFixed(2) + "°", sub: "" },
+                { name: "経度", val: (iss.lon >= 0 ? "東経 " : "西経 ") + Math.abs(iss.lon).toFixed(2) + "°", sub: "" },
+                { name: "高度", val: iss.alt.toFixed(0) + " km", sub: "地球の上空を飛行中" },
+                { name: "速度", val: Math.round(iss.vel).toLocaleString("ja-JP") + " km/h", sub: "約90分で地球を1周" }
+              ]
+            });
+          }
+          if (data.sky) {
+            var dl = data.sky.daylight;
+            var dlTxt = dl ? Math.floor(dl / 3600) + "時間" + Math.round((dl % 3600) / 60) + "分" : "―";
+            function hmOf(iso) { var p = String(iso).split("T")[1]; return p ? p.slice(0, 5) : "―"; }
+            var phaseJa = MOON_PHASE_JA[data.sky.moonPhase] || data.sky.moonPhase || "―";
+            var illumTxt = data.sky.moonIllum != null ? "月の明るさ " + data.sky.moonIllum.toFixed(1) + "%" : "";
+            spages.push({
+              sub: "今日の空（東京）", kind: "cards",
+              cards: [
+                { name: "日の出", val: hmOf(data.sky.sunrise), sub: infoFmtMD(new Date()) },
+                { name: "日の入り", val: hmOf(data.sky.sunset), sub: infoFmtMD(new Date()) },
+                { name: "昼の長さ", val: dlTxt, sub: "日の出から日の入りまで" },
+                { name: "月の形", val: phaseJa, sub: illumTxt }
+              ]
+            });
+          }
+          if (!spages.length) spages.push({ sub: "宇宙・星空", kind: "msg", msg: "情報を受信できません" });
+          return spages;
+        }
+        /* ----- rendering / rotation (stk・eqchと同じ形) ----- */
+        function infoMsg(text) {
+          var st = document.createElement("div");
+          st.className = "ifch-msg";
+          st.textContent = text;
+          infoBody.appendChild(st);
+        }
+        function renderInfo() {
+          if (!infoBody || !infoOn) return;
+          var chN = infoCh;
+          if (infoTitleEl) infoTitleEl.textContent = INFO_TITLES[chN] || "";
+          if (infoView) infoView.setAttribute("data-ch", chN);
+          var c = infoCache[chN];
+          infoBody.innerHTML = "";
+          infoBody.className = "ifch-body";
+          if (!c || c.state === "loading" || c.state === "idle") {
+            if (infoSubEl) infoSubEl.textContent = "";
+            if (infoFootEl) infoFootEl.textContent = "情報を受信中…";
+            if (infoDotsEl) infoDotsEl.innerHTML = "";
+            infoMsg("情報を受信中…");
+            return;
+          }
+          if (c.state === "err") {
+            if (infoSubEl) infoSubEl.textContent = "";
+            if (infoFootEl) {
+              infoFootEl.textContent = "情報を受信できません";
+              if (chN === 6 && c.at) {
+                var ed = new Date(c.at);
+                infoFootEl.textContent += "　最終確認：" + infoFmtMD(ed) + " " + infoFmtHM(ed);
+              }
+            }
+            if (infoDotsEl) infoDotsEl.innerHTML = "";
+            infoMsg("情報を受信できません");
+            return;
+          }
+          var pages = buildInfoPages(chN, c.data);
+          if (infoPage >= pages.length) infoPage = 0;
+          var page = pages[infoPage];
+          if (infoSubEl) infoSubEl.textContent = page.sub || "";
+          if (infoFootEl) {
+            var foot = INFO_FOOTS[chN] || "";
+            if (chN === 6 && c.data.at) {
+              foot += "　" + infoFmtMD(new Date(c.data.at)) + " " + infoFmtHM(new Date(c.data.at)) + " 時点";
+            }
+            infoFootEl.textContent = foot;
+          }
+          if (infoDotsEl) {
+            infoDotsEl.innerHTML = "";
+            pages.forEach(function (p, i) {
+              var dEl = document.createElement("span");
+              dEl.className = "wxch-dot" + (i === infoPage ? " on" : "");
+              infoDotsEl.appendChild(dEl);
+            });
+          }
+          if (page.kind === "msg") { infoMsg(page.msg); return; }
+          if (page.kind === "cards") {
+            infoBody.classList.add("cards");
+            page.cards.forEach(function (cd) {
+              var card = document.createElement("div");
+              card.className = "ifch-card";
+              var nm = document.createElement("div");
+              nm.className = "ic-name"; nm.textContent = cd.name;
+              var vl = document.createElement("div");
+              vl.className = "ic-val"; vl.textContent = cd.val;
+              card.appendChild(nm); card.appendChild(vl);
+              if (cd.sub) {
+                var sb = document.createElement("div");
+                sb.className = "ic-sub"; sb.textContent = cd.sub;
+                card.appendChild(sb);
+              }
+              infoBody.appendChild(card);
+            });
+            return;
+          }
+          if (page.kind === "meal") {
+            var m = page.meal;
+            var wrap = document.createElement("div");
+            wrap.className = "ifch-photo";
+            var imWrap = document.createElement("div");
+            imWrap.className = "ifch-photo-img";
+            if (m.img) {
+              var im = document.createElement("img");
+              im.src = m.img;
+              im.alt = "";
+              im.onerror = function () { imWrap.style.display = "none"; };
+              imWrap.appendChild(im);
+            }
+            var tx = document.createElement("div");
+            tx.className = "ifch-photo-text";
+            var mn = document.createElement("div");
+            mn.className = "ifch-meal-name"; mn.textContent = m.name;
+            var mm = document.createElement("div");
+            mm.className = "ifch-meal-meta";
+            mm.textContent = [m.area, m.cat].filter(function (x) { return x; }).join("　・　");
+            var it2 = document.createElement("div");
+            it2.className = "ifch-ing-title"; it2.textContent = "材料";
+            var ig = document.createElement("div");
+            ig.className = "ifch-ings";
+            m.ings.slice(0, 10).forEach(function (g) {
+              var dEl = document.createElement("div");
+              dEl.className = "ifch-ing";
+              dEl.appendChild(document.createTextNode(g.name + " "));
+              if (g.measure) {
+                var ms = document.createElement("span");
+                ms.className = "im"; ms.textContent = g.measure;
+                dEl.appendChild(ms);
+              }
+              ig.appendChild(dEl);
+            });
+            tx.appendChild(mn); tx.appendChild(mm);
+            /* Wikipedia dishes carry no ingredient list — the
+               材料 block is only shown when there is one */
+            if (m.ings && m.ings.length) { tx.appendChild(it2); tx.appendChild(ig); }
+            if (m.how) {
+              var ht = document.createElement("div");
+              ht.className = "ifch-ing-title"; ht.textContent = m.howTitle || "作り方";
+              var hw = document.createElement("div");
+              hw.className = "ifch-how"; hw.textContent = m.how;
+              tx.appendChild(ht); tx.appendChild(hw);
+            }
+            wrap.appendChild(imWrap); wrap.appendChild(tx);
+            infoBody.appendChild(wrap);
+            return;
+          }
+          /* list */
+          page.rows.forEach(function (r) {
+            var row = document.createElement("div");
+            row.className = "ifch-row";
+            if (r.tag) {
+              var tg = document.createElement("span");
+              tg.className = "ir-tag"; tg.textContent = r.tag;
+              row.appendChild(tg);
+            }
+            if (r.rank) {
+              var rk = document.createElement("span");
+              rk.className = "ir-rank"; rk.textContent = r.rank;
+              row.appendChild(rk);
+            }
+            var mn2 = document.createElement("span");
+            mn2.className = "ir-main" + (r.wrap ? " wrap" : "");
+            mn2.textContent = r.main || "";
+            row.appendChild(mn2);
+            if (r.side) {
+              var sd = document.createElement("span");
+              sd.className = "ir-side"; sd.textContent = r.side;
+              row.appendChild(sd);
+            }
+            infoBody.appendChild(row);
+          });
+        }
+        function syncInfo() {
+          var active = infoActive();
+          var chN = active ? infoChNum() : 0;
+          if (active && (!infoOn || infoCh !== chN)) {
+            infoOn = true;
+            infoCh = chN;
+            infoPage = 0;
+            ensureInfoData(chN);
+            renderInfo();
+            scheduleInfoPage();
+          } else if (!active && infoOn) {
+            infoOn = false;
+            infoCh = 0;
+            if (infoTimer) { clearTimeout(infoTimer); infoTimer = null; }
+          }
+        }
+        function scheduleInfoPage() {
+          if (infoTimer) { clearTimeout(infoTimer); infoTimer = null; }
+          if (!infoOn) return;
+          infoTimer = setTimeout(function () {
+            infoTimer = null;
+            if (!infoOn) return;
+            var c = infoCache[infoCh];
+            if (c && c.state === "ok") {
+              var pages = buildInfoPages(infoCh, c.data);
+              infoPage = (infoPage + 1) % Math.max(1, pages.length);
+            }
+            ensureInfoData(infoCh);
+            renderInfo();
+            scheduleInfoPage();
+          }, INFO_PAGE_MS);
+        }
+
         /* ---------- smart-TV home screen (最新型テレビ) ----------
            Modern form only: opens by itself when the power-on
            sequence finishes (like a real smart TV booting to its
@@ -5352,6 +6563,14 @@
           if (state.power) showBanner();
         }
         function setDataMode(on, silentClose) {
+          if (on && isOffAir()) {
+            /* off-air hours (0:00–5:00): data broadcasting does
+               not function at all — the d button, the smart-TV
+               home's data tile and the keyboard shortcut all land
+               here and are refused */
+            toast("停波中はデータ放送は使えません");
+            return;
+          }
           if (on) closeEpg();
           if (!on) { closeDNews(); closeDEq(); }
           var wasOn = state.dmode;
@@ -5419,8 +6638,10 @@
                 bootTimer2 = setTimeout(function () {
                   booting = false;
                   renderPicture(); updateAudio();
-                  /* the modern TV boots to its home screen */
-                  if (state.form === "modern") openHome();
+                  /* the modern TV boots to its home screen — except
+                     in the off-air hours, when it boots straight to
+                     the colour bars like every other TV */
+                  if (state.form === "modern" && !isOffAir()) openHome();
                 }, 3000);
               }, 5000);
             } else {
@@ -5494,6 +6715,7 @@
               break;
             case "settings": /* リモコンの設定ボタンは無効（設定はページ上部のボタンから開きます） */ break;
             case "back":
+              if (signTest) { stopSignTest(); break; }
               /* stepping back inside d-data (quake view → weather,
                  news detail → list, news list → weather) plays the
                  d-data start sound as the back sound, so the press
@@ -5508,6 +6730,11 @@
               break;
             case "display": showBanner(); break;
             case "ok":
+              /* sign-card test playback: a press ends it early, and
+                 three presses in quick succession during normal
+                 viewing start it (see noteOkPress) */
+              if (signTest) { stopSignTest(); break; }
+              if (!state.dmode && !epgOpen && noteOkPress()) break;
               if (dNewsMode === "list") { openDNewsDetail(); playDDataCursorSound(); }
               else if (dNewsMode === "detail") { /* already reading the story */ }
               else showBanner();
